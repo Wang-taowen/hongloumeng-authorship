@@ -1,42 +1,82 @@
 {
  "guwen-dapt": {
+  "train_loss": 0.0014,
+  "n_test_z": 80,
+  "n_train_z": 130,
+  "n_test_neg": 35,
+  "n_train_neg": 141,
+  "cos_脂脂_同作者": 0.9716,
+  "cos_脂程": 0.297,
+  "cos_脂癸": -0.4256,
+  "cos_脂程_insample": 0.0633,
+  "cos_脂癸_insample": -0.3522,
+  "cos_脂前40_脂后40": 0.9787,
+  "verification_AUC": 0.9907,
+  "verification_AUC_ci": [
+   0.4846,
+   0.516
+  ],
+  "auc_脂vs程": 0.9825,
+  "auc_脂vs癸": 0.999
+ },
+ "small-scratch": {
+  "train_loss": 0.0027,
+  "n_test_z": 80,
+  "n_train_z": 130,
+  "n_test_neg": 35,
+  "n_train_neg": 141,
+  "cos_脂脂_同作者": 0.4908,
+  "cos_脂程": -0.2149,
+  "cos_脂癸": -0.3839,
+  "cos_脂程_insample": -0.2612,
+  "cos_脂癸_insample": -0.3973,
+  "cos_脂前40_脂后40": 0.5437,
+  "verification_AUC": 0.8534,
+  "verification_AUC_ci": [
+   0.4836,
+   0.515
+  ],
+  "auc_脂vs程": 0.8305,
+  "auc_脂vs癸": 0.8762
+ },
+ "guwen-base": {
   "train_loss": 0.0,
   "n_test_z": 80,
   "n_train_z": 130,
   "n_test_neg": 35,
   "n_train_neg": 141,
-  "cos_脂脂_同作者": 0.9362,
-  "cos_脂程": 0.0826,
-  "cos_脂癸": -0.4773,
-  "cos_脂程_insample": -0.1371,
-  "cos_脂癸_insample": -0.4435,
-  "cos_脂前40_脂后40": 0.9492,
-  "verification_AUC": 0.9913,
+  "cos_脂脂_同作者": 0.8959,
+  "cos_脂程": 0.3132,
+  "cos_脂癸": 0.106,
+  "cos_脂程_insample": 0.225,
+  "cos_脂癸_insample": 0.0622,
+  "cos_脂前40_脂后40": 0.9112,
+  "verification_AUC": 0.9793,
   "verification_AUC_ci": [
-   0.4833,
-   0.516
+   0.4847,
+   0.515
   ],
-  "auc_脂vs程": 0.9858,
-  "auc_脂vs癸": 0.9969
+  "auc_脂vs程": 0.9751,
+  "auc_脂vs癸": 0.9836
  },
- "guwen-base": {
-  "train_loss": 0.0001,
+ "bert-base": {
+  "train_loss": 0.0007,
   "n_test_z": 80,
   "n_train_z": 130,
   "n_test_neg": 35,
   "n_train_neg": 141,
-  "cos_脂脂_同作者": 0.9679,
-  "cos_脂程": 0.3626,
-  "cos_脂癸": 0.1626,
-  "cos_脂程_insample": 0.1596,
-  "cos_脂癸_insample": 0.0894,
-  "cos_脂前40_脂后40": 0.9713,
-  "verification_AUC": 0.9914,
+  "cos_脂脂_同作者": 0.9471,
+  "cos_脂程": 0.2409,
+  "cos_脂癸": 0.0234,
+  "cos_脂程_insample": 0.1763,
+  "cos_脂癸_insample": -0.0987,
+  "cos_脂前40_脂后40": 0.9573,
+  "verification_AUC": 0.9962,
   "verification_AUC_ci": [
-   0.4843,
-   0.5153
+   0.4847,
+   0.5146
   ],
-  "auc_脂vs程": 0.9901,
-  "auc_脂vs癸": 0.9926
+  "auc_脂vs程": 0.9936,
+  "auc_脂vs癸": 0.9987
  }
 }

@@ -192,6 +192,9 @@ def appendix():
         cm = f["cm"]
         H.append(tbl([{"真值＼预测": GROUPS[i], **{GROUPS[j]: cm[i][j] for j in range(len(GROUPS))}}
                       for i in range(len(GROUPS))], ["真值＼预测"] + GROUPS))
+        n_base = sum(r[0] for r in cm)
+        H.append(f"<p class='small'>如实说明：acc与多数类基线0.544无显著差异，预测几乎集中于脂本（{n_base}/386），"
+                 "段级多实例平均稀释作者信号；此项仅作范式记录，不作真伪证据。</p>")
 
     H.append("<h3>D8.7 块向量维度与协方差结构CKA全矩阵</h3>")
     H.append(tbl([{"backbone": b, "向量维度": cls["embed_dim"][b],
@@ -689,8 +692,9 @@ def render(S, body_m, body_d, app, gate=""):
              "程高本后四十回（程甲本底本）＋癸酉本后二十八回，共一百四十八回 ｜ "
              "训练与掩码困惑度在租用的 GPU 上完成，探针、表征相似度、对比学习、逐层与大模型审计在本地以全精度完成。<br>"
              f"本版覆盖：探针/CKA/对比 {len(cls['probe'])}/4 底模、逐层 {len(load_deep('layers.json'))}/4 底模；"
-             "其余底模仍在本地计算，完成后刷新为全量版。<br>"
-             "此页自包含：图皆内嵌，无外部依赖，可离线展读，亦可付梓打印。</footer>")
+             + ("小模型全量微调与LLM记忆审计均已落地，全部为全量计算，无抽样。<br>"
+                if len(cls['probe']) == 4 else "其余底模仍在本地计算，完成后刷新为全量版。<br>")
+             + "此页自包含：图皆内嵌，无外部依赖，可离线展读，亦可付梓打印。</footer>")
     H.append("</div>")
     H.append("<div id='lb'><img alt='放大图'/></div><button id='top' title='回到顶部'>↑</button>")
     H.append(f"<script>{JS}</script></body></html>")

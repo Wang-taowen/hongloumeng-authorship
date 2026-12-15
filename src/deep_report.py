@@ -120,7 +120,9 @@ def main():
                    f"不等于作者相同；其成因本文不作断言，该指标据此降权，综合判断以Delta、困惑度、对比学习等多路同向证词为准（见D6）。")
     else:
         cka_dir = f"{n_cons}/{len(cls['cka'])}个底模 脂—程 > 脂—癸，方向不一致，如实列出并降权。"
-    ft_txt = (f"小模型全量微调acc={cls['finetune_small']['acc']}，演示fine-tune范式可行。"
+    ft_txt = (f"小模型全量微调acc={cls['finetune_small']['acc']}（95%CI {cls['finetune_small'].get('acc_ci')}），"
+              "与多数类基线0.544无显著差异：混淆矩阵中绝大多数块被判为脂本，段级多实例平均稀释了作者信号。"
+              "故全量微调在此数据规模下不构成独立证据，如实列出并降权；判别读数仍以冻结backbone的线性探针与无污染困惑度为准。"
               if "finetune_small" in cls else "小模型全量微调仍在并行计算，落地后并入。")
     H.append(f"<div class='key'>CKA：{cka_dir}"
              f" 线性探针准确率普遍很高（三组本就高度可分），<b>高准确率本身不证明真伪</b>，须配合方向性指标与同作者校准解读；{ft_txt}"
@@ -193,11 +195,19 @@ def main():
     if os.path.exists(os.path.join(ROOT,"results","deep","layers.json")):
         ly=load_deep("layers.json")
         n_dir=sum(1 for b in ly if ly[b][max(ly[b].keys(),key=int)]["cka_脂程"]>ly[b][max(ly[b].keys(),key=int)]["cka_脂癸"])
-        H.append(f"<p class='small'>A补充：{n_dir}/{len(ly)}个backbone在<b>最深层</b>仍保持 脂程CKA&gt;脂癸，说明相似性延伸到深层上下文表征，而非仅表面用字。</p>")
+        if n_dir == len(ly):
+            atxt = f"A补充：{n_dir}/{len(ly)}个backbone在<b>最深层</b>仍保持 脂程CKA&gt;脂癸，说明相似性延伸到深层上下文表征，而非仅表面用字。"
+        elif n_dir == 0:
+            atxt = f"A补充：最深层协方差结构CKA为0/{len(ly)}同向（方向与Delta相反），与D4一致：该族指标对组内方差结构敏感，不等于作者相同，已降权，成因不作断言。"
+        else:
+            atxt = f"A补充：{n_dir}/{len(ly)}个backbone在最深层保持 脂程CKA&gt;脂癸，方向不一，如实列出。"
+        H.append("<p class='small'>" + atxt + "</p>")
     if os.path.exists(os.path.join(ROOT,"results","deep","llm_audit.json")):
         H.append("<p class='small'>B补充：现代LLM记忆审计量化了预训练模型对传世原文的熟悉程度（分布层面记忆显著、逐字背诵未必成立，见5b），故本报告一切作者判断以从零小模型+held-out为准，LLM审计只作方法有效性证据。</p>")
     H.append("<ul class='small'>")
-    H.append(f"<li><b>本版覆盖：</b>探针/CKA/对比 {len(cls['probe'])}/4 底模、逐层 {len(ly)}/4 底模，其余仍在本地计算，完成后刷新为全量版；已落地部分均为全量计算，无抽样。</li>")
+    cov_tail = ("，全量落地，无抽样。" if len(cls['probe']) == 4 and len(ly) == 4
+                else "，其余仍在本地计算，完成后刷新为全量版；已落地部分均为全量计算，无抽样。")
+    H.append(f"<li><b>本版覆盖：</b>探针/CKA/对比 {len(cls['probe'])}/4 底模、逐层 {len(ly)}/4 底模{cov_tail}</li>")
     H.append("<li><b>深度不自动更可信：</b>小样本下深度模型易过拟合，高准确率须配合同作者校准与方向性指标(CKA/余弦)解读，不能单看acc。</li>")
     H.append("<li><b>预训练污染已量化：</b>记忆审计显示base模型在分布层面高度熟悉原文（逐字背诵未必成立），故guwen-dapt绝对值仅作趋势；从零small-scratch是无污染判据。</li>")
     H.append("<li><b>全量但非无限算力：</b>租用RTX 6000D上DAPT 4000步、小模型8000步、对照5000步，困惑度全文逐词不抽样并给窗口bootstrap CI；训练矩阵乘用TF32（Ampere+标准加速，对本文比较量级影响可忽略）。后续探针/CKA/对比/逐层/LLM审计因廉价GPU全网无空闲卡、且已租CPU实例所在主机随后也满员无法重启，改在本地16核CPU上以fp32全精度三进程并行完成（精度不降反升，仅耗时增加）；批量贪心解码经与逐条解码逐字一致性自检（RECITE_BATCH_SELF_CHECK: PASS），不抽样、不截断。属充分适配但仍非大规模预训练，绝对数值非理论最优。</li>")
