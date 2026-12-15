@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+_chunks/
+_tools/
+results/deep/*.npy
+_qa*.png
+_qd*.png
+_sq*.png
+_g*.png
+_shot*.png
+_preview*.html
+preview_*.py
+log_*.txt
+*.zip

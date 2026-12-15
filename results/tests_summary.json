@@ -1,0 +1,34 @@
+{
+ "程高后40": {
+  "n_features": 248,
+  "n_FDR05": 101,
+  "n_FDR01": 64,
+  "n_large_effect": 35,
+  "n_very_large": 11,
+  "median_abs_d": 0.3646077014958435,
+  "mean_abs_z": 0.49589250504480153,
+  "作者层": {
+   "n": 223,
+   "n_FDR05": 93,
+   "n_large": 34,
+   "n_very_large": 11,
+   "median_abs_d": 0.39505850094113143
+  }
+ },
+ "癸酉后28": {
+  "n_features": 250,
+  "n_FDR05": 129,
+  "n_FDR01": 102,
+  "n_large_effect": 69,
+  "n_very_large": 35,
+  "median_abs_d": 0.49505667697911865,
+  "mean_abs_z": 0.8222324553831776,
+  "作者层": {
+   "n": 225,
+   "n_FDR05": 111,
+   "n_large": 57,
+   "n_very_large": 26,
+   "median_abs_d": 0.47641572616811795
+  }
+ }
+}

@@ -1,0 +1,10 @@
+D:\ana\Lib\site-packages\jieba\_compat.py:18: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+features: (148, 269)  probes: 148
+        n_chars  sent_mean  dlg_char_pct  ...  w_HDD  er_pct  zanmen_ratio
+group                                     ...                             
+癸酉后28  6724.750     26.971         0.421  ...  0.108   5.124         0.596
+程高后40  5854.125     20.947         0.514  ...  0.128   8.592         0.351
+脂本前80  6189.288     21.566         0.500  ...  0.122   8.153         0.317
+
+[3 rows x 8 columns]

@@ -1,0 +1,18 @@
+D:\ana\Lib\site-packages\jieba\_compat.py:18: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+D:\ana\Lib\site-packages\sklearn\svm\_base.py:1250: ConvergenceWarning: Liblinear failed to converge, increase the number of iterations.
+  warnings.warn(
+D:\ana\Lib\site-packages\sklearn\svm\_base.py:1250: ConvergenceWarning: Liblinear failed to converge, increase the number of iterations.
+  warnings.warn(
+块数: {'脂本前80': 210, '程高后40': 95, '癸酉后28': 81}
+SVM acc= 0.94 cm= [[201, 7, 2], [9, 85, 1], [2, 2, 77]]
+LogReg acc= 0.959 cm= [[204, 4, 2], [7, 87, 1], [1, 1, 79]]
+RF acc= 0.964 cm= [[208, 2, 0], [9, 86, 0], [3, 0, 78]]
+脂本前80vs程高后40→癸酉后28 {'cv_acc': 0.984, 'test_P脂_mean': 0.478, 'test_P脂_sd': 0.328, 'test_P脂_min': 0.002, 'test_P脂_max': 0.998, 'trainA_P脂_mean': 0.985, 'trainB_P脂_mean': 0.041}
+脂本前80vs癸酉后28→程高后40 {'cv_acc': 1.0, 'test_P脂_mean': 0.969, 'test_P脂_sd': 0.051, 'test_P脂_min': 0.717, 'test_P脂_max': 1.0, 'trainA_P脂_mean': 0.999, 'trainB_P脂_mean': 0.019}
+程高后40 跨组最近质心: Counter({'脂': 39, '癸酉': 1})
+癸酉后28 跨组最近质心: Counter({'脂': 23, '程高': 5})
+unmasking 脂本前80|程高后40 [0.689, 0.689, 0.689, 0.689, 0.689, 0.689, 0.689, 0.689, 0.689, 0.689, 0.689, 0.689, 0.689, 0.689, 0.689]
+unmasking 脂本前80|癸酉后28 [0.722, 0.722, 0.722, 0.722, 0.722, 0.722, 0.722, 0.722, 0.722, 0.722, 0.722, 0.722, 0.722, 0.722, 0.722]
+unmasking 程高后40|癸酉后28 [0.66, 0.54, 0.54, 0.54, 0.54, 0.54, 0.54, 0.54, 0.54, 0.54, 0.54, 0.54, 0.54, 0.54, 0.54]
+unmasking 脂前40|脂后40(同作者对照) [0.543, 0.538, 0.538, 0.538, 0.538, 0.538, 0.538, 0.538, 0.538, 0.538, 0.538, 0.538, 0.538, 0.538, 0.538]

@@ -1,0 +1,27 @@
+fig: 01_corpus.png
+fig: 02_sent.png
+fig: 03_dialogue.png
+fig: 04_richness.png
+fig: 05_delta_heat.png
+fig: 06_chapter_delta.png
+fig: 07_pca.png
+fig: 08_tsne.png
+fig: 09_dendrogram.png
+fig: 10_delta_matrix.png
+fig: 11_rolling.png
+fig: 12_funcword.png
+fig: 13_logodds_gui.png
+fig: 14_logodds_cheng.png
+fig: 15_probes.png
+fig: 16_modern.png
+fig: 17_fubi.png
+fig: 18_persons.png
+fig: 19_unmasking.png
+fig: 20_classifiers.png
+fig: 21_perplexity.png
+fig: 22_shingling.png
+fig: 24_forest.png
+fig: 25_radar.png
+fig: 26_zheat.png
+fig: 27_verse.png
+ALL FIGURES DONE

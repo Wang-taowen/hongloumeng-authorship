@@ -1,0 +1,42 @@
+{
+ "guwen-dapt": {
+  "train_loss": 0.0,
+  "n_test_z": 80,
+  "n_train_z": 130,
+  "n_test_neg": 35,
+  "n_train_neg": 141,
+  "cos_脂脂_同作者": 0.9362,
+  "cos_脂程": 0.0826,
+  "cos_脂癸": -0.4773,
+  "cos_脂程_insample": -0.1371,
+  "cos_脂癸_insample": -0.4435,
+  "cos_脂前40_脂后40": 0.9492,
+  "verification_AUC": 0.9913,
+  "verification_AUC_ci": [
+   0.4833,
+   0.516
+  ],
+  "auc_脂vs程": 0.9858,
+  "auc_脂vs癸": 0.9969
+ },
+ "guwen-base": {
+  "train_loss": 0.0001,
+  "n_test_z": 80,
+  "n_train_z": 130,
+  "n_test_neg": 35,
+  "n_train_neg": 141,
+  "cos_脂脂_同作者": 0.9679,
+  "cos_脂程": 0.3626,
+  "cos_脂癸": 0.1626,
+  "cos_脂程_insample": 0.1596,
+  "cos_脂癸_insample": 0.0894,
+  "cos_脂前40_脂后40": 0.9713,
+  "verification_AUC": 0.9914,
+  "verification_AUC_ci": [
+   0.4843,
+   0.5153
+  ],
+  "auc_脂vs程": 0.9901,
+  "auc_脂vs癸": 0.9926
+ }
+}

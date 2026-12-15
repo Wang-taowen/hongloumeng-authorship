@@ -1,0 +1,21 @@
+D:\ana\Lib\site-packages\jieba\_compat.py:18: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (6715 > 512). Running this sequence through the model will result in indexing errors
+窗口数 脂80(guwen)=3890 脂80(bert)=3890 脂40=1798
+Loading weights:   0%|          | 0/204 [00:00<?, ?it/s]Loading weights: 100%|██████████| 204/204 [00:00<00:00, 34261.15it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie lm_head.bias to lm_head.decoder.bias, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+[transformers] [1mRobertaForMaskedLM LOAD REPORT[0m from: C:\Users\admin\Documents\Qoder\2026-12-15\dc8f75d7\hlm\models\guwenbert-base
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+roberta.pooler.dense.weight | UNEXPECTED |  | 
+roberta.pooler.dense.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  [guwen-dapt] step 200/800 loss=3.332
+  [guwen-dapt] step 400/800 loss=2.978
+  [guwen-dapt] step 600/800 loss=2.894
+  [guwen-dapt] step 800/800 loss=2.790
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.66it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.65it/s]
+guwen-dapt 训练完成 loss=2.790 用时1758s
+  [small-scratch] step 500/2000 loss=6.332
