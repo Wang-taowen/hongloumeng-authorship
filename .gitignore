@@ -11,8 +11,9 @@ _shot*.png
 _preview*.html
 preview_*.py
 log_*.txt
-*.zipmodels/
+*.zip
+models/
 *.log
-*_log.txt
+*_log*.txt
 *_log_*.txt
 dbg.py
