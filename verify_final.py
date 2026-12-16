@@ -16,7 +16,9 @@ def chk(name, cond, detail=""):
     (ok if cond else bad).append(f"{name} {detail}")
 
 
-chk("文件体量", os.path.getsize(OUT) > 3e6, f"{os.path.getsize(OUT)/1e6:.2f}MB")
+fig_bytes = sum(os.path.getsize(os.path.join(FIGURES, f)) for f in os.listdir(FIGURES) if f.endswith(".png"))
+chk("文件体量", os.path.getsize(OUT) > 3e5 and fig_bytes > 3e6,
+    f"HTML {os.path.getsize(OUT)/1e6:.2f}MB + 图 {fig_bytes/1e6:.2f}MB")
 secs = re.findall(r"<section class='sec ([mdlx])' id='([^']+)'", h)
 chk("小节数", len(secs) == 59, f"{len(secs)}节")
 chk("三卷并列且王压轴", h.index("id='vol1'") < h.index("id='vol2'") < h.index("id='vol3'") < h.index("id='finale'"))
@@ -24,8 +26,10 @@ chk("卷一卷二署名", "执笔 <b>李若溪</b>" in h and "执笔 <b>熊吉�
 opts = re.findall(r"<option value='#([^']+)'", h)
 missing = [o for o in opts if f"id='{o}'" not in h]
 chk("跳转锚点齐全", not missing, str(missing))
-imgs = re.findall(r"<img src='data:image/png;base64,([^']{100,})'", h)
-chk("内嵌图数", len(imgs) >= 51, f"{len(imgs)}张")
+imgs = re.findall(r"<img src='figures/([^']+)'", h)
+chk("图数与文件齐全", len(imgs) >= 51 and all(os.path.exists(os.path.join(FIGURES, f)) for f in imgs),
+    f"{len(imgs)}张")
+chk("图懒加载", h.count("loading='lazy'") >= 51)
 chk("无占位文字", ("占位" not in h) and ("正在本地计算" not in h) and ("skip missing" not in h))
 chk("楷体正文", "font-family:'KaiTi'" in h)
 chk("开卷楷体", "'KaiTi','STKaiti'" in h)

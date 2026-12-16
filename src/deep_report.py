@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-"""深度模型补充报告（自包含HTML，图base64内嵌）。与主报告互证。"""
-import os, sys, base64
+"""深度模型补充报告（图片外链懒加载）。与主报告互证。"""
+import os, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import ROOT, FIGURES
@@ -9,8 +9,7 @@ from deep_common import load_deep
 def img(name, cap=""):
     p = os.path.join(FIGURES, name)
     if not os.path.exists(p): return f"<p>[图缺失:{name}]</p>"
-    b64 = base64.b64encode(open(p,"rb").read()).decode()
-    return f"<figure><img src='data:image/png;base64,{b64}'/><figcaption>{cap}</figcaption></figure>"
+    return f"<figure><img src='figures/{name}' loading='lazy' decoding='async'/><figcaption>{cap}</figcaption></figure>"
 
 def tbl(rows, cols):
     h = "<table class='data'><tr>" + "".join(f"<th>{c}</th>" for c in cols) + "</tr>"

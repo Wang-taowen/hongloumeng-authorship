@@ -2,7 +2,7 @@
 """合并交付：一个自包含、视觉统一的完整网页。
 经典文体测量/机器学习（S1–S21）＋深度模型（D0–D8）＋全部原始数值附录，无删节。
 所有数字在生成时从 results/ 现算，不写死。"""
-import os, sys, re, json, base64, datetime
+import os, sys, re, json, datetime
 import numpy as np
 import pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

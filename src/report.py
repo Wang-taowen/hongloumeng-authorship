@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-"""生成自包含 HTML 研究报告（图片 base64 内嵌）+ 结论摘要.md。"""
-import os, sys, json, base64, io
+"""生成 HTML 研究报告（图片外链懒加载）+ 结论摘要.md。"""
+import os, sys, json, io
 import numpy as np
 import pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -10,8 +10,7 @@ def img(name, caption=""):
     p = os.path.join(FIGURES, name)
     if not os.path.exists(p):
         return f"<p class='missing'>[图缺失: {name}]</p>"
-    b64 = base64.b64encode(open(p, "rb").read()).decode()
-    return (f"<figure><img src='data:image/png;base64,{b64}' alt='{name}'/>"
+    return (f"<figure><img src='figures/{name}' alt='{name}' loading='lazy' decoding='async'/>"
             f"<figcaption>{caption}</figcaption></figure>")
 
 ZH = {"group":"组","sent_mean":"平均句长","sent_sd":"句长标准差","long_sent_pct":"长句占比",
