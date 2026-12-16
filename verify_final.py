@@ -6,7 +6,7 @@ import pandas as pd
 from common import ROOT, RESULTS, FIGURES, load_json
 from deep_common import load_deep
 
-OUT = os.path.join(ROOT, "红楼梦完整研究报告.html")
+OUT = os.path.join(ROOT, "index.html")
 h = open(OUT, encoding="utf-8").read()
 ok, bad = [], []
 cls = load_deep("cls.json")

@@ -16,7 +16,7 @@ import team_data, team_li, team_xiong, team_join, team_ui
 
 MAIN_HTML = os.path.join(ROOT, "红楼梦癸酉本程高本文体测量报告.html")
 DEEP_HTML = os.path.join(ROOT, "深度模型补充报告.html")
-OUT = os.path.join(ROOT, "红楼梦完整研究报告.html")
+OUT = os.path.join(ROOT, "index.html")
 
 BLUE, RED, GREEN, GOLD = "#B5342A", "#2E5A63", "#B8863B", "#C9A227"
 
