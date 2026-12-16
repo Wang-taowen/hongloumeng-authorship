@@ -28,8 +28,11 @@ imgs = re.findall(r"<img src='data:image/png;base64,([^']{100,})'", h)
 chk("内嵌图数", len(imgs) >= 51, f"{len(imgs)}张")
 chk("无占位文字", ("占位" not in h) and ("正在本地计算" not in h) and ("skip missing" not in h))
 chk("楷体正文", "font-family:'KaiTi'" in h)
-chk("思源宋体子集", h.count("@font-face{font-family:'HeroSerif'") == 2)
-chk("开卷动画", all(k in h for k in ["id='gate'", "id='gFog'", "id='gInk'", "風月寶鑑", "id='gWash'"]))
+chk("开卷楷体", "'KaiTi','STKaiti'" in h)
+chk("云窗三卷开卷", all(k in h for k in ["id='gate'", "id='wSnow'", "id='wGust'", "云窗三卷",
+                                       "id='wSkip'", "推窗即入", "李若溪 · 众声泪银",
+                                       "熊吉彬 · 人情网络", "王韬雯 · 字里行间的指纹"]))
+chk("旧宝鉴门已除", "風月寶鑑" not in h and "id='gFog'" not in h)
 chk("无障碍/打印", "prefers-reduced-motion" in h and "@media print" in h)
 n_raw = h.count("<details class='raw'")
 chk("附录折叠块", n_raw == (10 if "finetune_small" in cls else 9), f"{n_raw}块")
@@ -125,6 +128,16 @@ chk("特异性前三", all(f"{r['spec01']:.3f}" in h for r in net["rel"]["top_sp
 chk("网络交互载荷", "id='nw-data'" in h and "id='lab-network'" in h and "id='nw-svg'" in h)
 chk("繁简分工", "人名简体" in h and "引文照录繁体" in h)
 chk("两套底本不可相加", "不可相加" in h or "不能相加" in h)
+for k in ["high_positive", "high_negative", "near_zero"]:
+    r = net["cases"][k][0]
+    chk(f"案例核验{k}", f"{r['NCAG']:+.2f}" in h and f"{r['N']:.0f}" in h
+        and r["sample_comments"][0]["comment_id"] in h)
+chk("跨群四桥", all(f"{r['external_share']*100:.2f}%" in h for r in net["interp"]["spanners_top12"][:4]))
+rd = net["interp"]["redundancy"]
+chk("冗余实测", f"{rd['multi_event_share']*100:.2f}%" in h and f"{rd['n_multi_groups']:,}" in h
+    and f"{rd['events_in_multi_groups']:,}" in h)
+chk("v30selective", pct(net["ceval3"]["summary"]["selective_accuracy"]))
+chk("两轴三附与结构性人物", all(k in h for k in ["两轴三附", "结构性人物", "权力轴", "情感轴", "弱残余"]))
 
 print(f"PASS {len(ok)} / FAIL {len(bad)}")
 for b in bad:

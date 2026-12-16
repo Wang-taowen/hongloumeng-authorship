@@ -262,12 +262,14 @@ def network():
                       hi=float(r["boot_ncag_hi"])) for r in wide_ncag]
     wide_rows.sort(key=lambda x: -x["NCAG"])
 
+    cases = jload(os.path.join(R, "e2", "case_details.json"))
+    ceval3 = jload(os.path.join(A, "recipient_eval_v3.json"))
     return dict(bundle=bundle, rel=rel, comm=comm, rel_edges=rel_edges, roster=roster,
                 e1=e1, e2=e2, e3=e3, person=ncag_rows, wide=wide_rows, over=over,
                 stage=stage, nsum=nsum, audit=audit, waudit=waudit, cont=cont,
-                cchar=cchar, ceval=ceval, caudit=caudit, human=human, llm=llm,
-                merge=merge, layers=layers, mgks=mgks, supp=supp, interp=interp,
-                gate31=gate31, gate2=gate2, payload=payload, name2i=name2i)
+                cchar=cchar, ceval=ceval, ceval3=ceval3, caudit=caudit, human=human,
+                llm=llm, merge=merge, layers=layers, mgks=mgks, supp=supp, interp=interp,
+                cases=cases, gate31=gate31, gate2=gate2, payload=payload, name2i=name2i)
 
 
 def corpus_counts():

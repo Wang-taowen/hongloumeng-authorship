@@ -11,7 +11,7 @@ from deep_common import load_deep
 import report as classic
 import deep_report as deep
 from deep_report import tbl
-import hero, hero_scene
+import hero_window
 import team_data, team_li, team_xiong, team_join, team_ui
 
 MAIN_HTML = os.path.join(ROOT, "红楼梦癸酉本程高本文体测量报告.html")
@@ -79,7 +79,7 @@ QUOTES = "“”‘’「」『』«»"
 
 
 def dequote(s):
-    parts = re.split(r"(<script.*?</script>|<style.*?</style>|<[^>]*>)", s, flags=re.S)
+    parts = re.split(r"(<script.*?</script>|<style.*?</style>|</?[a-zA-Z][^>]*>)", s, flags=re.S)
     tab = {ord(c): None for c in QUOTES}
     return "".join(p if p.startswith("<") else p.translate(tab) for p in parts)
 
@@ -533,11 +533,8 @@ def main():
 
 
 def build_gate():
-    d = hero.build_data()
-    shell = hero_scene.scene(d, "")
-    css, n = hero.font_css(d, extra=shell)
-    print(f"开卷动画：思源宋体子集 {n} 字形，内嵌 {len(css)//1024} KB", flush=True)
-    return hero_scene.scene(d, css)
+    print("开卷动画：云窗三卷（棂窗飘雪 · 三卷签 · 推窗而入）", flush=True)
+    return hero_window.scene()
 
 
 def render(S, body_m, body_d, app, gate="", D=None):
@@ -589,9 +586,10 @@ def render(S, body_m, body_d, app, gate="", D=None):
          gate,
          "<div id='bar'></div>",
          "<nav><div class='wrap'><span class='brand'><i></i>三人合卷</span>"
-         "<div class='links'><a href='#gate'>宝鉴</a><a href='#home'>合卷</a>"
-         "<a href='#vol1'>卷一 · 众声泪银</a><a href='#vol2'>卷二 · 人情网络</a>"
-         "<a href='#vol3'>卷三 · 续书疑云</a><a href='#finale'>卷终合案</a></div>"
+         "<div class='links'><a href='#gate'>云窗</a><a href='#home'>合卷</a>"
+         "<a href='#vol1' style='color:#2E5A63'>卷一 · 众声泪银</a>"
+         "<a href='#vol2' style='color:#B8863B'>卷二 · 人情网络</a>"
+         "<a href='#vol3' style='color:#B5342A'>卷三 · 续书疑云</a><a href='#finale'>卷终合案</a></div>"
          f"<select id='jump'><option value=''>翻到任意一节…</option>{opts}</select>"
          "</div></nav>",
          "<div id='home'></div>",

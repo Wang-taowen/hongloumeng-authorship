@@ -74,7 +74,7 @@ def network_lab(net):
   var svg=document.getElementById('nw-svg'),tip=document.getElementById('nw-tip'),
       side=document.getElementById('nw-side'),leg=document.getElementById('nw-legend');
   var view='comm',hops=1,focus=null,esel=null;
-  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/[「」『』“”‘’]/g,'');}
   function hx(c){return [parseInt(c.substr(1,2),16),parseInt(c.substr(3,2),16),parseInt(c.substr(5,2),16)];}
   function mix(a,b,t){var A=hx(a),B=hx(b);return 'rgb('+A.map(function(v,i){return Math.round(v+(B[i]-v)*t);}).join(',')+')';}
   function divcol(v){if(v==null)return '#C9C3B6';
@@ -314,6 +314,7 @@ def body(D):
              f"多人受话拆边 {st['llm_stats']['multi_recipient_events']} 事件→"
              f"{st['llm_stats']['multi_recipient_edges']} 边，fix 后受话人为空 {net['merge']['fix_empty']} 条。</p>")
 
+    rd = net["interp"]["redundancy"]
     H.append("<h2 id='x3'>X3. 边与权的称法</h2>"
              "<p>对话边：引号前二十字内的人名加说话动词，与同句其他人物（至多二人）连边。"
              "类型事件：去引号后在叙述句里找类型动词，取两侧最近两人；优先级冲突＞赠予/传话＞帮助/合作。"
@@ -325,7 +326,12 @@ def body(D):
              f"后续按 {meta['group_damp']} 阻尼并随次数对数递增。置信度 high=1.0 共 "
              f"{rel['confidence']['dist']['1.0']:,} 条、medium=0.6 共 {rel['confidence']['dist']['0.6']:,} 条。"
              f"种子 {meta['seed']}。</p>"
-             "<div class='warn'>这套称法是<b>算法建模</b>，不是专家逐对理解人物关系。"
+             + f"<p>阻尼不是多虑：v2 层 {rd['n_events']:,} 条事件里，同单元同人物对同类型共 "
+             f"{rd['n_unit_pair_type_groups']:,} 组，其中 {rd['n_multi_groups']:,} 组含多条，"
+             f"涉及 {rd['events_in_multi_groups']:,} 条、占 {rd['multi_event_share']*100:.2f}%；"
+             f"最大一组是第六十七回凤姐—兴儿对话 {rd['largest_groups'][0]['count']} 条。"
+             "不阻尼，重复的热闹会淹掉特异。</p>"
+             + "<div class='warn'>这套称法是<b>算法建模</b>，不是专家逐对理解人物关系。"
              "规则与权重之后仍可能再优化；凡引用边权，须连同层版本一起引用。</div>")
 
     rows = []
@@ -351,6 +357,29 @@ def body(D):
              + tbl(rows, ["人物", "正文度 N", "批语提及 C", "P_N", "P_C", "NCAG", "95%CI", "校正后"])
              + "<p>区间不跨零的六人：贾环、李纨、香菱、薛姨妈、尤氏、秦可卿——"
              "这六位的落差最经得起重抽样。其余诸人的区间多跨零，<b>不该逐个读成定论</b>。</p>")
+
+    cs = net["cases"]
+    crows = []
+    for k, lab in [("high_positive", "正端"), ("high_negative", "负端"), ("near_zero", "零端")]:
+        r = cs[k][0]
+        crows.append({"端": lab, "人物": T.s(r["character"]), "正文度 N": f"{r['N']:.0f}",
+                      "批语提及 C": r["C"], "NCAG": f"{r['NCAG']:+.2f}",
+                      "机会校正后": f"{r['NCAG_corrected']:+.2f}",
+                      "回查批语": f"{len(r['sample_comments'])} 条"})
+    q1 = cs["high_positive"][0]["sample_comments"][0]
+    q2 = cs["high_negative"][0]["sample_comments"][0]
+    q3 = cs["near_zero"][0]["sample_comments"][0]
+    H.append("<p><b>案例核验</b>（核心规则层，定向选例，种子 20261212；每条回查原文事件与批语原文）：</p>"
+             + tbl(crows, ["端", "人物", "正文度 N", "批语提及 C", "NCAG", "机会校正后", "回查批语"])
+             + f"<p>正端秦可卿：批语 {q1['comment_id']}（{q1['version']}·{q1['position']}）：{q1['comment']}"
+             f"其正文锚点：{q1['anchor_text']}</p>"
+             + f"<p>负端薛姨妈：正文度 {cs['high_negative'][0]['N']:.0f} 而批语仅 {cs['high_negative'][0]['C']} 次。"
+             f"批语 {q2['comment_id']}：{q2['comment']}"
+             f"而锚点落在黛玉冷笑一句：{q2['anchor_text']}"
+             "<b>批语提及锚在谁的对话上，与正文互动计在谁头上，是两本账</b>——C 与 N 不可混读。</p>"
+             + f"<p>零端宝玉：正文度 {cs['near_zero'][0]['N']:.0f}、批语 {cs['near_zero'][0]['C']} 次，两端皆满而落差为零。"
+             f"批语 {q3['comment_id']}：{q3['comment']}"
+             "零落差不是不重要，是两双眼睛同样盯着他。案例为定向选例，不作频率推断。</p>")
 
     H.append("<h2 id='x5'>X5. 校正、置换、换表示</h2>"
              "<p>落差会不会只是出场机会的假象？把批语提及按正文机会校正后再置换："
@@ -411,6 +440,23 @@ def body(D):
              f"{rel['top_relation'][0]['type_weighted']:.2f}、关系强度 {rel['top_relation'][0]['relation_strength']:.3f}。"
              f"换成关系强度排序后跌得最狠的是宝玉—藕官（{rel['movers'][0]['rank_change']} 名）与"
              f"宝玉—刘姥姥（{rel['movers'][1]['rank_change']} 名）：热闹不等于要紧。</p>")
+
+    ip = net["interp"]
+    spn = ip["spanners_top12"][:4]
+    pc = {c["name"]: c for c in net["payload"]["chars"]}
+    sizes = "/".join(str(ip["communities"][k]["size"])
+                     for k in sorted(ip["communities"], key=int))
+    H.append(f"<p><b>两轴三附</b>（v2 五群旧读法，Q={ip['community_modularity']:.4f}，规模 {sizes}）："
+             "最大两群，一为权力轴——凤姐、贾母、王夫人等当权与近侍；一为情感轴——宝黛钗湘及丫鬟诗侣。"
+             "其余三群是弱残余：政房庶支、薛蟠外路、理家诗社。轴名是人的解读，不是算法输出；"
+             "名册仍以上面 v3.1 六群共识为准，此处只存一种读法。</p>"
+             + "<p>跨群最勤的四位："
+             + "、".join(f"{T.s(r['name'])}（群外权重占 {r['external_share']*100:.2f}%）" for r in spn)
+             + "——贾政的往来九成在群外，礼法场面上的桥多由他搭；李纨、探春、宝琴则是理家与诗社的穿线人。</p>"
+             + "<p>还有一类<b>结构性人物</b>：戏份不多，批语却念念不忘——"
+             + "、".join(f"{n}（NCAG {pc[n]['ncag']:+.2f}，正文 {pc[n]['p_n']:.1f}／批语 {pc[n]['p_c']:.1f} 百分位）"
+                        for n in ["贾雨村", "甄士隐", "秦可卿", "贾元春"])
+             + "。他们是全书的骨架与收束：正文里出场少，批书人眼里分量重。</p>")
 
     H.append("<h2 id='x8'>X8. 人情网络交互台</h2>"
              "<p>八十人、四百一十一条正文边、三百三十七条批语投影边，全数可点。"
@@ -477,7 +523,9 @@ def body(D):
              + f"<p>最要紧的一格在同回目带控制里：21–40 带庚辰对蒙府，提及率 ρ="
              f"{layers['band_controlled']['21-40']['庚辰本 vs 蒙府本']['spearman_rate']:.3f} 而 NCAG ρ 仅 "
              f"{layers['band_controlled']['21-40']['庚辰本 vs 蒙府本']['spearman_ncag']:.3f}——"
-             "<b>谁被提得多对得上，谁被偏爱却对不上</b>，这是机会校正必要性的直接证据。</p>"
+             "<b>谁被提得多对得上，谁被偏爱却对不上</b>，这是机会校正必要性的直接证据。"
+             "负端也须连版本层一起读：薛姨妈、芳官、赵姨娘的批语多落在后段批语稀疏的回目，"
+             "冷遇里混着抄本保存的偶然，不全是批书人的偏心。</p>"
              + tbl([{"人物": T.s(r["name"]), "提及": r["c"], "机会": r["opp"],
                      "原 NCAG": r["ncag_orig"], "收缩后": r["ncag_bayes"], "名次变化": r["rank_change"]}
                     for r in layers["bayes_ncag"]["top10"][:5]],
@@ -512,7 +560,8 @@ def body(D):
              + f"<p>第三道，v3.1 全量复核后再验：200 条冻结评估（179 可评，LLM 参照非人工金标）"
              f"strict {ceval['summary']['strict_accuracy']*100:.2f}%／selective "
              f"{ceval['summary']['selective_accuracy']*100:.2f}%（v3.0 同批 strict "
-             f"{human['sensitivity_eval200']['old_strict_accuracy']*100:.2f}%，v2 同批 "
+             f"{net['ceval3']['summary']['strict_accuracy']*100:.2f}%／selective "
+             f"{net['ceval3']['summary']['selective_accuracy']*100:.2f}%，v2 同批 "
              f"{ceval['summary']['v2_recipient_accuracy_same']*100:.2f}%）。"
              f"按判定规则看，无规则命中的 __none__ 6 条 strict 全为 0。"
              f"另做 200 条随机盲审（种子 {caudit['summary']['seed']}）：clear {caudit['summary']['blind_status_counts']['clear']}／"

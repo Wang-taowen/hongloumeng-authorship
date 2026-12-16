@@ -85,7 +85,7 @@ def tears_lab(te):
   whoSel.onchange=function(){selWho=this.value;paint();};
   chSel.onchange=function(){selCh=this.value;paint();};
   document.getElementById('tm-reset').onclick=function(){selNode=null;selWho='';selCh='';whoSel.value='';chSel.value='';paint();};
-  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/[「」『』“”‘’]/g,'');}
   function paint(){
     box.querySelectorAll('.tm-node').forEach(function(b){b.classList.toggle('on',b.dataset.node===selNode);});
     var evs=D.events.filter(function(e){
@@ -144,7 +144,7 @@ def speaker_lab(sp):
   chs.forEach(function(c){var o=document.createElement('option');o.value=c;o.textContent='第'+c+'回';chSel.appendChild(o);});
   var whos=Array.from(new Set(D.items.map(function(e){return e.who;}))).sort();
   whos.forEach(function(w){var o=document.createElement('option');o.value=w;o.textContent=w;whoSel.appendChild(o);});
-  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/[「」『』“”‘’]/g,'');}
   function apply(){
     filtered=D.items.filter(function(e){
       if(chSel.value&&e.ch!==+chSel.value)return false;
