@@ -1,0 +1,49 @@
+{
+  "frame": "592 preselected rule-attributed holdout candidates; 3 per rule class; not natural-frequency estimate",
+  "reviewed": 66,
+  "excluded": 1,
+  "scored": 65,
+  "chapters": {
+    "32": 5,
+    "56": 6,
+    "43": 7,
+    "10": 3,
+    "42": 4,
+    "63": 9,
+    "30": 6,
+    "3": 3,
+    "67": 8,
+    "27": 2,
+    "72": 7,
+    "17": 5
+  },
+  "metrics": {
+    "frequency": {
+      "n": 65,
+      "top1_hits": 3,
+      "top1": 0.046153846153846156,
+      "top5_hits": 15,
+      "top5": 0.23076923076923078,
+      "macro_f1": 0.004010695187165776
+    },
+    "tfidf": {
+      "n": 65,
+      "top1_hits": 3,
+      "top1": 0.046153846153846156,
+      "top5_hits": 18,
+      "top5": 0.27692307692307694,
+      "macro_f1": 0.0055658627087198514
+    },
+    "tfidf_phrases": {
+      "n": 65,
+      "top1_hits": 3,
+      "top1": 0.046153846153846156,
+      "top5_hits": 18,
+      "top5": 0.27692307692307694,
+      "macro_f1": 0.0053475935828877
+    }
+  },
+  "wrong_to_right": 0,
+  "right_to_wrong": 0,
+  "paired_exact_p": 1.0
+}

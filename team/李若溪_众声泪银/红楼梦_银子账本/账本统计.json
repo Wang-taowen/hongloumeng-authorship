@@ -1,0 +1,27 @@
+{
+  "review_scope": "AI contextual review of all 300 rule-selected candidates plus one recovered amount; not exhaustive extraction and no independent human review",
+  "review_counts": {
+    "money": 253,
+    "non_money": 47,
+    "unresolved": 1
+  },
+  "ledger_items": 209,
+  "grouped_repeated_mentions": 44,
+  "by_state": {
+    "paid": 68,
+    "debt": 9,
+    "valuation": 15,
+    "proposed": 57,
+    "other": 18,
+    "balance": 10,
+    "allowance": 32
+  },
+  "by_currency": {
+    "silver": 167,
+    "copper_cash": 38,
+    "gold_silver": 1,
+    "gold": 3
+  },
+  "multi_mention_items": 34,
+  "mixed_state_items": []
+}

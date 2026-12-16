@@ -1,0 +1,272 @@
+{
+  "chapters_in_input": 80,
+  "skipped_criticism_paragraphs": 2,
+  "raw_pattern_hits": 566,
+  "candidates": 300,
+  "excluded": 266,
+  "by_status": {
+    "explicit": 141,
+    "review": 138,
+    "contextual": 21
+  },
+  "by_currency_rule": {
+    "silver_weight": 115,
+    "needs_review": 139,
+    "cash_candidate": 40,
+    "gold_weight": 3,
+    "silver_candidate": 3
+  },
+  "by_chapter": {
+    "1": {
+      "explicit": 1
+    },
+    "2": {
+      "explicit": 1
+    },
+    "3": {
+      "review": 1
+    },
+    "4": {},
+    "5": {},
+    "6": {
+      "explicit": 3,
+      "review": 1
+    },
+    "7": {
+      "review": 6
+    },
+    "8": {
+      "review": 1
+    },
+    "9": {},
+    "10": {
+      "explicit": 1,
+      "review": 5
+    },
+    "11": {},
+    "12": {
+      "review": 10,
+      "explicit": 1
+    },
+    "13": {
+      "explicit": 3,
+      "review": 1
+    },
+    "14": {},
+    "15": {
+      "review": 3,
+      "explicit": 1
+    },
+    "16": {
+      "review": 1,
+      "explicit": 1
+    },
+    "17": {
+      "explicit": 1
+    },
+    "18": {
+      "explicit": 5,
+      "review": 1
+    },
+    "19": {
+      "explicit": 3
+    },
+    "20": {
+      "review": 1,
+      "contextual": 1,
+      "explicit": 1
+    },
+    "21": {},
+    "22": {
+      "review": 2,
+      "explicit": 2
+    },
+    "23": {
+      "explicit": 1,
+      "review": 1
+    },
+    "24": {
+      "review": 6,
+      "explicit": 3
+    },
+    "25": {
+      "explicit": 1,
+      "contextual": 1,
+      "review": 2
+    },
+    "26": {},
+    "27": {
+      "review": 1,
+      "explicit": 1,
+      "contextual": 1
+    },
+    "28": {
+      "explicit": 2,
+      "review": 3
+    },
+    "29": {
+      "contextual": 1,
+      "explicit": 1
+    },
+    "30": {
+      "review": 1
+    },
+    "31": {},
+    "32": {
+      "explicit": 3
+    },
+    "33": {},
+    "34": {},
+    "35": {},
+    "36": {
+      "explicit": 14,
+      "contextual": 2,
+      "review": 6
+    },
+    "37": {
+      "explicit": 3,
+      "contextual": 3
+    },
+    "38": {},
+    "39": {
+      "review": 3,
+      "explicit": 3,
+      "contextual": 1
+    },
+    "40": {
+      "explicit": 2
+    },
+    "41": {},
+    "42": {
+      "explicit": 1,
+      "review": 7
+    },
+    "43": {
+      "review": 13,
+      "explicit": 1
+    },
+    "44": {
+      "review": 1
+    },
+    "45": {
+      "explicit": 3,
+      "review": 4,
+      "contextual": 1
+    },
+    "46": {},
+    "47": {
+      "explicit": 3,
+      "review": 1,
+      "contextual": 2
+    },
+    "48": {
+      "explicit": 1,
+      "review": 1
+    },
+    "49": {
+      "explicit": 2
+    },
+    "50": {
+      "explicit": 4,
+      "review": 2
+    },
+    "51": {
+      "explicit": 3,
+      "review": 4
+    },
+    "52": {},
+    "53": {
+      "explicit": 7
+    },
+    "54": {
+      "explicit": 3
+    },
+    "55": {
+      "explicit": 5,
+      "review": 13
+    },
+    "56": {
+      "contextual": 1,
+      "review": 4,
+      "explicit": 3
+    },
+    "57": {
+      "review": 3,
+      "explicit": 5
+    },
+    "58": {
+      "explicit": 3
+    },
+    "59": {
+      "contextual": 1
+    },
+    "60": {},
+    "61": {
+      "explicit": 1,
+      "contextual": 2
+    },
+    "62": {
+      "review": 2
+    },
+    "63": {
+      "explicit": 3,
+      "review": 1
+    },
+    "64": {
+      "explicit": 5,
+      "review": 3,
+      "contextual": 1
+    },
+    "65": {
+      "explicit": 1
+    },
+    "66": {
+      "explicit": 1
+    },
+    "67": {},
+    "68": {
+      "contextual": 1,
+      "explicit": 5
+    },
+    "69": {
+      "explicit": 5,
+      "review": 1
+    },
+    "70": {},
+    "71": {
+      "explicit": 1,
+      "review": 3
+    },
+    "72": {
+      "explicit": 9,
+      "review": 3
+    },
+    "73": {
+      "review": 5,
+      "explicit": 3
+    },
+    "74": {
+      "review": 1
+    },
+    "75": {
+      "review": 1,
+      "explicit": 1
+    },
+    "76": {},
+    "77": {
+      "review": 5,
+      "explicit": 2,
+      "contextual": 1
+    },
+    "78": {
+      "explicit": 1,
+      "review": 2,
+      "contextual": 1
+    },
+    "79": {},
+    "80": {
+      "explicit": 1,
+      "review": 2
+    }
+  }
+}

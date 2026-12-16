@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>眼泪地图 · 红楼梦</title>
+<style>
+:root{--paper:#fcf8ed;--ink:#302d27;--line:#d9cfb9;--accent:#315a51;--red:#953f32}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:clamp(16px,4vw,50px)}header{border-top:4px solid var(--red);padding-top:18px}h1,h2,h3{font-family:Songti SC,STSong,Noto Serif CJK SC,serif;margin:.2em 0}h1{font-size:clamp(2.6rem,7vw,5rem);letter-spacing:.08em;line-height:1.2}small,.muted{color:#675e51}.metric{font-weight:700;color:var(--accent)}.filters{display:flex;align-items:end;gap:12px;flex-wrap:wrap;padding:16px 0}label{display:grid;font-size:.88rem}button,select{font:inherit;background:#fffdf5;color:inherit;border:1px solid var(--line);border-radius:7px;padding:6px 10px}button{cursor:pointer}button:hover,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}button[aria-pressed=true]{background:var(--accent);color:white;border-color:var(--accent)}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}.panel{padding:16px;border:1px solid var(--line);border-radius:10px;background:#fffaf0}.region{border:1px dashed #c5b79b;border-radius:12px;margin:12px 0;padding:12px;background:#edf0e6}.region:nth-of-type(2){background:#f6eddf}.region:nth-of-type(3){background:#f2ebea}.nodes{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.mark strong{font-variant-numeric:tabular-nums;margin-left:.35em}.event{border-top:1px solid var(--line);padding:10px 0}.event:first-child{border-top:0}.event summary{cursor:pointer}.event p{margin:.3em 0}.event blockquote{margin:10px 0;padding:0 10px;border-left:3px solid var(--red);font-family:Songti SC,STSong,serif;font-size:1.12rem}.results{max-height:570px;overflow:auto;padding-right:7px;margin-top:8px}.tag{font-size:.78rem;color:var(--accent);font-weight:bold}.intro{margin-top:12px;max-width:42rem}@media(max-width:760px){.layout{grid-template-columns:1fr}.results{max-height:none}}
+</style></head><body><main><header><small>《红楼梦》前八十回 · 文本矿读</small><h1>眼泪地图</h1><p class="intro">同在一处，不一定为同一件事落泪。点一个地方，翻看是谁哭、为什么哭，以及原文怎么写。</p><p class="metric" id="metrics"></p></header>
+<div class="filters"><label>人物<select id="person"></select></label><label>章回<select id="chapter"></select></label><button id="clear" type="button">重置</button></div>
+<div class="layout"><section class="panel" aria-label="小说地点示意图"><h2>地点示意</h2><p class="muted">按小说空间分组，不代表方向、距离或建筑布局。</p><div id="map"></div><div class="nodes" id="extra"></div></section><section class="panel"><h2 id="resultTitle">落泪记录</h2><p id="count" aria-live="polite"></p><div class="results" id="list"></div></section></div>
+<p class="muted">每人每场最多记一次。同一场景的多人分别计；身份不明时保留原文可辨的称谓。诗句、梦境、笑出泪、假设和重复回述不另作事件。待定地点不会落到图上的具体节点。数据来自对规则候选的 AI 原文复核，不代表全文没有漏检。</p></main>
+<script type="application/json" id="dataset">__TEARS_DATA__</script>
+<script>
+'use strict';
+const {events,stats,nodeGroups}=JSON.parse(document.getElementById('dataset').textContent);
+const $=id=>document.getElementById(id);
+const make=(tag,text,css)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(css)e.className=css;return e;};
+function options(el,values,all){el.append(new Option(all,''),...values.map(v=>new Option(String(v),String(v))));}
+options($('person'),[...new Set(events.map(e=>e.人物))].sort((a,b)=>a.localeCompare(b,'zh-CN')),'全部人物');
+options($('chapter'),[...new Set(events.map(e=>e.章回))].sort((a,b)=>a-b),'全部章回');
+$('metrics').textContent=`已复核 ${stats.已复核}/${stats.候选数} 处候选 · ${stats.人物事件数} 条人物记录 · ${stats.场景数} 个场景 · ${stats.可定位事件数} 条上图${stats.待复核?' · 尚有候选待复核':''}`;
+let active='*'; const buttons=new Map();
+function button(id,text){const b=make('button',text,'mark');b.type='button';const num=make('strong');b.append(num);buttons.set(id,{b,num});b.addEventListener('click',()=>{active=id;render();});return b;}
+const built=new Set();
+for(const [group,nodes] of Object.entries(nodeGroups)){const section=make('section',undefined,'region'),wrap=make('div',undefined,'nodes');section.append(make('h3',group),wrap);for(const node of nodes){if(built.has(node)||!events.some(e=>e.示意节点===node))continue;built.add(node);wrap.append(button(node,node));}if(wrap.childElementCount)$('map').append(section);}
+$('extra').append(button('*','全部记录'),button('','未上图'));
+function render(){
+ const matching=events.filter(e=>(!$('person').value|| e.人物===$('person').value)&&(!$('chapter').value||String(e.章回)===$('chapter').value));
+ for(const [id,{b,num}] of buttons){b.setAttribute('aria-pressed',String(id===active));num.textContent=String(id==='*'?matching.length:matching.filter(e=>e.示意节点===id).length);}
+ const shown=active==='*'?matching:matching.filter(e=>e.示意节点===active);
+ $('resultTitle').textContent=active==='*'?'落泪记录':active||'未上图的记录';
+ $('count').textContent=`${shown.length} 条人物记录 · ${new Set(shown.map(e=>e.场景ID)).size} 个场景`;
+ $('list').replaceChildren();
+ if(!shown.length){$('list').append(make('p','当前筛选条件下没有记录。','muted'));return;}
+ for(const e of shown){const row=make('details',undefined,'event');row.append(make('summary',`第 ${e.章回} 回 · ${e.人物} · ${e.原因类别}`),make('p',`${e.地点} · ${e.地点证据}`,'tag'),make('blockquote',e.短引文),make('p',e.情节与判断),make('small',`原文索引（回-段-字符偏移）：${e.候选ID}`,'muted'));$('list').append(row);}
+}
+$('person').addEventListener('change',render);$('chapter').addEventListener('change',render);$('clear').addEventListener('click',()=>{$('person').value='';$('chapter').value='';active='*';render();});render();
+</script></body></html>

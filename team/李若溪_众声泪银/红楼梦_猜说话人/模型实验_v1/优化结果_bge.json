@@ -1,0 +1,54 @@
+{
+  "train": 2195,
+  "dev": 425,
+  "classes": 22,
+  "labels": "v3 rule labels; test not accessed",
+  "model_meta": {
+    "revision": "75c43b069aac4d136ba6bc1122f995fedcfd2781",
+    "sha256": {
+      "model_quantized.onnx": "15b717c382bcb518ba457b93ea6850ede7f4f1cd8937454aa06972366cd19bcc",
+      "tokenizer.json": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26"
+    },
+    "tokens": 256,
+    "pooling": "CLS + L2"
+  },
+  "by_model": {
+    "bge_logreg": {
+      "best_macro": {
+        "model": "bge_logreg",
+        "features": "bge_cls_512_quantized",
+        "C": 16.0,
+        "alpha": 0.0,
+        "macro_f1": 0.12071702916398706,
+        "top1": 0.20705882352941177,
+        "top5": 0.5858823529411765
+      },
+      "best_top1": {
+        "model": "bge_logreg",
+        "features": "bge_cls_512_quantized",
+        "C": 0.25,
+        "alpha": 0.25,
+        "macro_f1": 0.03649932548793952,
+        "top1": 0.2776470588235294,
+        "top5": 0.6141176470588235
+      },
+      "by_length": {
+        "<10": {
+          "n": 73,
+          "top1": 0.1917808219178082,
+          "top5": 0.5616438356164384
+        },
+        "10–29": {
+          "n": 214,
+          "top1": 0.22429906542056074,
+          "top5": 0.5934579439252337
+        },
+        ">=30": {
+          "n": 138,
+          "top1": 0.18840579710144928,
+          "top5": 0.5869565217391305
+        }
+      }
+    }
+  }
+}

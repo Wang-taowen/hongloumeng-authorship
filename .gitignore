@@ -17,3 +17,15 @@ models/
 *_log*.txt
 *_log_*.txt
 dbg.py
+src/_*
+# 组员交付中的大体积中间表：站点只消费摘要与冻结结果，原文表留在本地
+team/李若溪_众声泪银/红楼梦_猜说话人/数据准备/*
+!team/李若溪_众声泪银/红楼梦_猜说话人/数据准备/抽取统计.json
+!team/李若溪_众声泪银/红楼梦_猜说话人/数据准备/对白规则统计.json
+!team/李若溪_众声泪银/红楼梦_猜说话人/数据准备/补标统计_v2.json
+!team/李若溪_众声泪银/红楼梦_猜说话人/数据准备/上下文补标统计_v3.json
+team/熊吉彬_人情网络/data/wide/
+team/熊吉彬_人情网络/data/continuation/
+team/熊吉彬_人情网络/data/events.jsonl
+team/熊吉彬_人情网络/data/comment_units.jsonl
+team/熊吉彬_人情网络/figures/

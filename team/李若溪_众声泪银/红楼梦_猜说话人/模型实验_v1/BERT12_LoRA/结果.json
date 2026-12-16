@@ -1,0 +1,106 @@
+{
+  "config": {
+    "model": "google-bert/bert-base-chinese",
+    "revision": "8f23c25b06e129b6c986331a13d8d025a92cf0ea",
+    "adapted_layers": 12,
+    "targets": [
+      "query",
+      "value"
+    ],
+    "rank": 8,
+    "lora_alpha": 16,
+    "trainable_parameters": 311830,
+    "train": 2195,
+    "dev": 425,
+    "seed": 20261116,
+    "train_epochs": 4,
+    "weight_exponent": 0.25,
+    "batch_size": 16,
+    "device": "mps",
+    "adapter_lr": 0.0002,
+    "head_lr": 0.0005,
+    "max_tokens": 128,
+    "pooling": "masked mean",
+    "test": "not accessed"
+  },
+  "best_top1": {
+    "epoch": 1,
+    "loss": 2.938300609588623,
+    "macro_f1": 0.034838048273507845,
+    "top1": 0.24,
+    "top5": 0.6047058823529412,
+    "predicted_baoyu": 253,
+    "recalled": {
+      "薛寶釵": 0,
+      "林黛玉": 0,
+      "賈探春": 0
+    }
+  },
+  "best_macro": {
+    "epoch": 4,
+    "loss": 2.3869776725769043,
+    "macro_f1": 0.06995045292545853,
+    "top1": 0.21411764705882352,
+    "top5": 0.6094117647058823,
+    "predicted_baoyu": 190,
+    "recalled": {
+      "薛寶釵": 2,
+      "林黛玉": 4,
+      "賈探春": 0
+    }
+  },
+  "by_epoch": [
+    {
+      "epoch": 1,
+      "loss": 2.938300609588623,
+      "macro_f1": 0.034838048273507845,
+      "top1": 0.24,
+      "top5": 0.6047058823529412,
+      "predicted_baoyu": 253,
+      "recalled": {
+        "薛寶釵": 0,
+        "林黛玉": 0,
+        "賈探春": 0
+      }
+    },
+    {
+      "epoch": 2,
+      "loss": 2.71840763092041,
+      "macro_f1": 0.06212719123934815,
+      "top1": 0.21176470588235294,
+      "top5": 0.6188235294117647,
+      "predicted_baoyu": 225,
+      "recalled": {
+        "薛寶釵": 2,
+        "林黛玉": 6,
+        "賈探春": 0
+      }
+    },
+    {
+      "epoch": 3,
+      "loss": 2.5089426040649414,
+      "macro_f1": 0.06218418190898544,
+      "top1": 0.2164705882352941,
+      "top5": 0.6329411764705882,
+      "predicted_baoyu": 217,
+      "recalled": {
+        "薛寶釵": 1,
+        "林黛玉": 6,
+        "賈探春": 0
+      }
+    },
+    {
+      "epoch": 4,
+      "loss": 2.3869776725769043,
+      "macro_f1": 0.06995045292545853,
+      "top1": 0.21411764705882352,
+      "top5": 0.6094117647058823,
+      "predicted_baoyu": 190,
+      "recalled": {
+        "薛寶釵": 2,
+        "林黛玉": 4,
+        "賈探春": 0
+      }
+    }
+  ]
+}

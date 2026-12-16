@@ -1,0 +1,28 @@
+{
+  "候选数": 531,
+  "已复核": 531,
+  "待复核": 0,
+  "人物事件数": 246,
+  "场景数": 158,
+  "可定位事件数": 143,
+  "已用节点数": 18,
+  "候选判定": {
+    "verse": 37,
+    "unrealized": 21,
+    "event_evidence": 400,
+    "uncertain": 5,
+    "dream": 5,
+    "personification": 2,
+    "reference": 12,
+    "continuation": 3,
+    "negated": 4,
+    "generalization": 18,
+    "figurative": 1,
+    "place_name": 1,
+    "legend": 1,
+    "embedded_story": 1,
+    "laughter": 1,
+    "fake": 18,
+    "physiological": 1
+  }
+}

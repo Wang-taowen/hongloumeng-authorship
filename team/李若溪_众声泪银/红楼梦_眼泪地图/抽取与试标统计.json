@@ -1,0 +1,23 @@
+{
+  "chapters_scanned": 80,
+  "chapters_with_candidates": 68,
+  "candidates": 531,
+  "reviewed": 59,
+  "pending": 472,
+  "pilot_chapters": [
+    29,
+    30,
+    34
+  ],
+  "pilot_status": {
+    "event_evidence": 49,
+    "unrealized": 4,
+    "negated": 1,
+    "dream": 1,
+    "generalization": 2,
+    "verse": 2
+  },
+  "pilot_events": 20,
+  "pilot_scenes": 14,
+  "plottable_pilot_events": 10
+}

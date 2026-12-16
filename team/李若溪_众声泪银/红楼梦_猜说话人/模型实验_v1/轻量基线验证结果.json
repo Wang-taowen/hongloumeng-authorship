@@ -1,0 +1,333 @@
+{
+  "data": "dev; v3 rule labels, not the reviewed test set",
+  "sklearn": "1.6.1",
+  "features": "character TF-IDF 1–3 grams; fit on training only",
+  "majority": {
+    "model": "training_frequency",
+    "macro_f1": 0.018556350017024173,
+    "top1": 0.2564705882352941,
+    "top5": 0.6188235294117647
+  },
+  "reports": {
+    "logreg": {
+      "metrics": {
+        "model": "logreg",
+        "C": 4.0,
+        "class_weight": "balanced",
+        "macro_f1": 0.10765484804939923,
+        "top1": 0.1976470588235294,
+        "top5": 0.6
+      },
+      "per_class": {
+        "史湘雲": {
+          "precision": 0.1,
+          "recall": 0.14285714285714285,
+          "f1-score": 0.11764705882352941,
+          "support": 14.0
+        },
+        "尤氏": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 5.0
+        },
+        "平兒": {
+          "precision": 0.2916666666666667,
+          "recall": 0.7,
+          "f1-score": 0.4117647058823529,
+          "support": 10.0
+        },
+        "晴雯": {
+          "precision": 0.2222222222222222,
+          "recall": 0.14285714285714285,
+          "f1-score": 0.17391304347826086,
+          "support": 14.0
+        },
+        "李紈": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 13.0
+        },
+        "林黛玉": {
+          "precision": 0.08620689655172414,
+          "recall": 0.21739130434782608,
+          "f1-score": 0.12345679012345678,
+          "support": 23.0
+        },
+        "王夫人": {
+          "precision": 0.15,
+          "recall": 0.17647058823529413,
+          "f1-score": 0.16216216216216217,
+          "support": 17.0
+        },
+        "王熙鳳": {
+          "precision": 0.2641509433962264,
+          "recall": 0.27450980392156865,
+          "f1-score": 0.2692307692307692,
+          "support": 51.0
+        },
+        "紫鵑": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 4.0
+        },
+        "茗煙": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 4.0
+        },
+        "薛姨媽": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 6.0
+        },
+        "薛寶釵": {
+          "precision": 0.12903225806451613,
+          "recall": 0.11428571428571428,
+          "f1-score": 0.12121212121212122,
+          "support": 35.0
+        },
+        "薛蟠": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 10.0
+        },
+        "襲人": {
+          "precision": 0.22727272727272727,
+          "recall": 0.45454545454545453,
+          "f1-score": 0.30303030303030304,
+          "support": 11.0
+        },
+        "賈寶玉": {
+          "precision": 0.38571428571428573,
+          "recall": 0.24770642201834864,
+          "f1-score": 0.3016759776536313,
+          "support": 109.0
+        },
+        "賈探春": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 17.0
+        },
+        "賈政": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 4.0
+        },
+        "賈母": {
+          "precision": 0.23333333333333334,
+          "recall": 0.3111111111111111,
+          "f1-score": 0.26666666666666666,
+          "support": 45.0
+        },
+        "賈珍": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 9.0
+        },
+        "賈璉": {
+          "precision": 0.125,
+          "recall": 0.1111111111111111,
+          "f1-score": 0.11764705882352941,
+          "support": 9.0
+        },
+        "鴛鴦": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 4.0
+        },
+        "麝月": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 11.0
+        },
+        "accuracy": 0.1976470588235294,
+        "macro avg": {
+          "precision": 0.10066360605553192,
+          "recall": 0.13149299069503245,
+          "f1-score": 0.10765484804939923,
+          "support": 425.0
+        },
+        "weighted avg": {
+          "precision": 0.20262640161597692,
+          "recall": 0.1976470588235294,
+          "f1-score": 0.1906912548725394,
+          "support": 425.0
+        }
+      }
+    },
+    "linear_svm": {
+      "metrics": {
+        "model": "linear_svm",
+        "C": 0.25,
+        "class_weight": "balanced",
+        "macro_f1": 0.10413783058555595,
+        "top1": 0.1623529411764706,
+        "top5": 0.5011764705882353
+      },
+      "per_class": {
+        "史湘雲": {
+          "precision": 0.09090909090909091,
+          "recall": 0.14285714285714285,
+          "f1-score": 0.1111111111111111,
+          "support": 14.0
+        },
+        "尤氏": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 5.0
+        },
+        "平兒": {
+          "precision": 0.2,
+          "recall": 0.7,
+          "f1-score": 0.3111111111111111,
+          "support": 10.0
+        },
+        "晴雯": {
+          "precision": 0.14285714285714285,
+          "recall": 0.21428571428571427,
+          "f1-score": 0.17142857142857143,
+          "support": 14.0
+        },
+        "李紈": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 13.0
+        },
+        "林黛玉": {
+          "precision": 0.1111111111111111,
+          "recall": 0.17391304347826086,
+          "f1-score": 0.13559322033898305,
+          "support": 23.0
+        },
+        "王夫人": {
+          "precision": 0.09523809523809523,
+          "recall": 0.11764705882352941,
+          "f1-score": 0.10526315789473684,
+          "support": 17.0
+        },
+        "王熙鳳": {
+          "precision": 0.38461538461538464,
+          "recall": 0.19607843137254902,
+          "f1-score": 0.2597402597402597,
+          "support": 51.0
+        },
+        "紫鵑": {
+          "precision": 0.07142857142857142,
+          "recall": 0.25,
+          "f1-score": 0.1111111111111111,
+          "support": 4.0
+        },
+        "茗煙": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 4.0
+        },
+        "薛姨媽": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 6.0
+        },
+        "薛寶釵": {
+          "precision": 0.13043478260869565,
+          "recall": 0.08571428571428572,
+          "f1-score": 0.10344827586206896,
+          "support": 35.0
+        },
+        "薛蟠": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 10.0
+        },
+        "襲人": {
+          "precision": 0.13333333333333333,
+          "recall": 0.18181818181818182,
+          "f1-score": 0.15384615384615385,
+          "support": 11.0
+        },
+        "賈寶玉": {
+          "precision": 0.45454545454545453,
+          "recall": 0.1834862385321101,
+          "f1-score": 0.26143790849673204,
+          "support": 109.0
+        },
+        "賈探春": {
+          "precision": 0.09090909090909091,
+          "recall": 0.058823529411764705,
+          "f1-score": 0.07142857142857142,
+          "support": 17.0
+        },
+        "賈政": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 4.0
+        },
+        "賈母": {
+          "precision": 0.3142857142857143,
+          "recall": 0.24444444444444444,
+          "f1-score": 0.275,
+          "support": 45.0
+        },
+        "賈珍": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 9.0
+        },
+        "賈璉": {
+          "precision": 0.11764705882352941,
+          "recall": 0.2222222222222222,
+          "f1-score": 0.15384615384615385,
+          "support": 9.0
+        },
+        "鴛鴦": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 4.0
+        },
+        "麝月": {
+          "precision": 0.05263157894736842,
+          "recall": 0.09090909090909091,
+          "f1-score": 0.06666666666666667,
+          "support": 11.0
+        },
+        "accuracy": 0.1623529411764706,
+        "macro avg": {
+          "precision": 0.10863392770966286,
+          "recall": 0.13009997199405893,
+          "f1-score": 0.10413783058555595,
+          "support": 425.0
+        },
+        "weighted avg": {
+          "precision": 0.2405925895011751,
+          "recall": 0.1623529411764706,
+          "f1-score": 0.17690104921348196,
+          "support": 425.0
+        }
+      }
+    }
+  },
+  "top1_overlap": {
+    "both_right": 61,
+    "logreg_only": 23,
+    "svm_only": 8,
+    "both_wrong": 333
+  }
+}

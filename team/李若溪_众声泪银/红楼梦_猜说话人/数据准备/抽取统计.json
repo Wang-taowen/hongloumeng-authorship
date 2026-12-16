@@ -1,0 +1,570 @@
+{
+  "totals": {
+    "candidates": 7765,
+    "suspect_candidates": 10,
+    "anomalies": 326,
+    "skipped_comment_paragraphs": 2
+  },
+  "chapters": [
+    {
+      "chapter": 1,
+      "candidates": 50,
+      "suspect_candidates": 0,
+      "anomalies": 1,
+      "skipped_comment_paragraphs": 2
+    },
+    {
+      "chapter": 2,
+      "candidates": 43,
+      "suspect_candidates": 1,
+      "anomalies": 2,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 3,
+      "candidates": 83,
+      "suspect_candidates": 1,
+      "anomalies": 1,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 4,
+      "candidates": 37,
+      "suspect_candidates": 0,
+      "anomalies": 0,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 5,
+      "candidates": 57,
+      "suspect_candidates": 0,
+      "anomalies": 0,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 6,
+      "candidates": 87,
+      "suspect_candidates": 0,
+      "anomalies": 2,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 7,
+      "candidates": 108,
+      "suspect_candidates": 0,
+      "anomalies": 0,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 8,
+      "candidates": 104,
+      "suspect_candidates": 0,
+      "anomalies": 4,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 9,
+      "candidates": 57,
+      "suspect_candidates": 0,
+      "anomalies": 4,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 10,
+      "candidates": 38,
+      "suspect_candidates": 0,
+      "anomalies": 0,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 11,
+      "candidates": 93,
+      "suspect_candidates": 0,
+      "anomalies": 4,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 12,
+      "candidates": 61,
+      "suspect_candidates": 0,
+      "anomalies": 0,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 13,
+      "candidates": 50,
+      "suspect_candidates": 0,
+      "anomalies": 4,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 14,
+      "candidates": 50,
+      "suspect_candidates": 0,
+      "anomalies": 1,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 15,
+      "candidates": 56,
+      "suspect_candidates": 0,
+      "anomalies": 0,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 16,
+      "candidates": 84,
+      "suspect_candidates": 0,
+      "anomalies": 0,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 17,
+      "candidates": 143,
+      "suspect_candidates": 0,
+      "anomalies": 5,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 18,
+      "candidates": 114,
+      "suspect_candidates": 0,
+      "anomalies": 4,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 19,
+      "candidates": 141,
+      "suspect_candidates": 0,
+      "anomalies": 18,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 20,
+      "candidates": 83,
+      "suspect_candidates": 0,
+      "anomalies": 0,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 21,
+      "candidates": 101,
+      "suspect_candidates": 0,
+      "anomalies": 13,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 22,
+      "candidates": 89,
+      "suspect_candidates": 1,
+      "anomalies": 9,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 23,
+      "candidates": 64,
+      "suspect_candidates": 0,
+      "anomalies": 4,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 24,
+      "candidates": 107,
+      "suspect_candidates": 0,
+      "anomalies": 8,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 25,
+      "candidates": 95,
+      "suspect_candidates": 0,
+      "anomalies": 6,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 26,
+      "candidates": 127,
+      "suspect_candidates": 0,
+      "anomalies": 7,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 27,
+      "candidates": 76,
+      "suspect_candidates": 0,
+      "anomalies": 3,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 28,
+      "candidates": 194,
+      "suspect_candidates": 0,
+      "anomalies": 10,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 29,
+      "candidates": 114,
+      "suspect_candidates": 0,
+      "anomalies": 11,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 30,
+      "candidates": 86,
+      "suspect_candidates": 1,
+      "anomalies": 7,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 31,
+      "candidates": 138,
+      "suspect_candidates": 0,
+      "anomalies": 4,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 32,
+      "candidates": 95,
+      "suspect_candidates": 0,
+      "anomalies": 9,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 33,
+      "candidates": 64,
+      "suspect_candidates": 0,
+      "anomalies": 4,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 34,
+      "candidates": 98,
+      "suspect_candidates": 0,
+      "anomalies": 4,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 35,
+      "candidates": 147,
+      "suspect_candidates": 0,
+      "anomalies": 2,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 36,
+      "candidates": 90,
+      "suspect_candidates": 0,
+      "anomalies": 2,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 37,
+      "candidates": 158,
+      "suspect_candidates": 0,
+      "anomalies": 10,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 38,
+      "candidates": 80,
+      "suspect_candidates": 0,
+      "anomalies": 4,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 39,
+      "candidates": 109,
+      "suspect_candidates": 0,
+      "anomalies": 6,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 40,
+      "candidates": 186,
+      "suspect_candidates": 0,
+      "anomalies": 3,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 41,
+      "candidates": 97,
+      "suspect_candidates": 0,
+      "anomalies": 0,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 42,
+      "candidates": 101,
+      "suspect_candidates": 0,
+      "anomalies": 6,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 43,
+      "candidates": 114,
+      "suspect_candidates": 0,
+      "anomalies": 1,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 44,
+      "candidates": 88,
+      "suspect_candidates": 0,
+      "anomalies": 7,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 45,
+      "candidates": 88,
+      "suspect_candidates": 1,
+      "anomalies": 2,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 46,
+      "candidates": 104,
+      "suspect_candidates": 0,
+      "anomalies": 0,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 47,
+      "candidates": 115,
+      "suspect_candidates": 0,
+      "anomalies": 2,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 48,
+      "candidates": 79,
+      "suspect_candidates": 0,
+      "anomalies": 2,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 49,
+      "candidates": 100,
+      "suspect_candidates": 0,
+      "anomalies": 5,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 50,
+      "candidates": 129,
+      "suspect_candidates": 0,
+      "anomalies": 2,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 51,
+      "candidates": 99,
+      "suspect_candidates": 0,
+      "anomalies": 0,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 52,
+      "candidates": 131,
+      "suspect_candidates": 2,
+      "anomalies": 4,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 53,
+      "candidates": 75,
+      "suspect_candidates": 0,
+      "anomalies": 0,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 54,
+      "candidates": 145,
+      "suspect_candidates": 1,
+      "anomalies": 2,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 55,
+      "candidates": 82,
+      "suspect_candidates": 0,
+      "anomalies": 0,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 56,
+      "candidates": 119,
+      "suspect_candidates": 0,
+      "anomalies": 0,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 57,
+      "candidates": 137,
+      "suspect_candidates": 0,
+      "anomalies": 4,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 58,
+      "candidates": 72,
+      "suspect_candidates": 0,
+      "anomalies": 0,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 59,
+      "candidates": 63,
+      "suspect_candidates": 0,
+      "anomalies": 0,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 60,
+      "candidates": 96,
+      "suspect_candidates": 0,
+      "anomalies": 0,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 61,
+      "candidates": 63,
+      "suspect_candidates": 0,
+      "anomalies": 4,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 62,
+      "candidates": 168,
+      "suspect_candidates": 0,
+      "anomalies": 11,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 63,
+      "candidates": 186,
+      "suspect_candidates": 1,
+      "anomalies": 20,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 64,
+      "candidates": 87,
+      "suspect_candidates": 0,
+      "anomalies": 2,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 65,
+      "candidates": 61,
+      "suspect_candidates": 0,
+      "anomalies": 2,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 66,
+      "candidates": 59,
+      "suspect_candidates": 0,
+      "anomalies": 2,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 67,
+      "candidates": 155,
+      "suspect_candidates": 0,
+      "anomalies": 4,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 68,
+      "candidates": 57,
+      "suspect_candidates": 0,
+      "anomalies": 5,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 69,
+      "candidates": 68,
+      "suspect_candidates": 0,
+      "anomalies": 8,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 70,
+      "candidates": 84,
+      "suspect_candidates": 0,
+      "anomalies": 0,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 71,
+      "candidates": 98,
+      "suspect_candidates": 0,
+      "anomalies": 4,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 72,
+      "candidates": 102,
+      "suspect_candidates": 0,
+      "anomalies": 6,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 73,
+      "candidates": 81,
+      "suspect_candidates": 0,
+      "anomalies": 6,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 74,
+      "candidates": 126,
+      "suspect_candidates": 0,
+      "anomalies": 6,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 75,
+      "candidates": 140,
+      "suspect_candidates": 0,
+      "anomalies": 4,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 76,
+      "candidates": 111,
+      "suspect_candidates": 0,
+      "anomalies": 1,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 77,
+      "candidates": 109,
+      "suspect_candidates": 0,
+      "anomalies": 4,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 78,
+      "candidates": 98,
+      "suspect_candidates": 1,
+      "anomalies": 6,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 79,
+      "candidates": 44,
+      "suspect_candidates": 0,
+      "anomalies": 2,
+      "skipped_comment_paragraphs": 0
+    },
+    {
+      "chapter": 80,
+      "candidates": 77,
+      "suspect_candidates": 0,
+      "anomalies": 16,
+      "skipped_comment_paragraphs": 0
+    }
+  ]
+}

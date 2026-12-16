@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>这话是谁说的？｜红楼梦</title>
+<style>
+:root{color-scheme:light;--paper:#f4efe3;--card:#fffcf4;--ink:#292520;--muted:#625950;--line:#d9ccba;--red:#8c382f;--green:#365941}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,sans-serif}main{width:min(100% - 32px,760px);margin:auto;padding:clamp(24px,6vw,68px) 0 24px}.serif,h1,blockquote,h2{font-family:"Songti SC","Noto Serif CJK SC","SimSun",serif}h1{font-size:clamp(36px,8vw,68px);line-height:1.06;margin:14px 0 16px;letter-spacing:.025em}.tag{font-size:13px;font-weight:700;letter-spacing:.18em;color:var(--red)}header p{color:var(--muted);margin:0 0 26px}.panel{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--red);padding:clamp(17px,4.5vw,36px);box-shadow:0 10px 38px #553e1710}.head-row,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.head-row{font-size:14px;color:var(--muted)}input{accent-color:var(--red);width:16px;height:16px;vertical-align:middle;margin:0 6px 2px 0}progress{appearance:none;border:0;width:100%;height:4px;margin:12px 0 0;background:#e9dfd1;display:block}progress::-webkit-progress-bar{background:#e9dfd1}progress::-webkit-progress-value{background:var(--red)}progress::-moz-progress-bar{background:var(--red)}blockquote{margin:26px 0;color:var(--ink);font-size:clamp(22px,4.6vw,32px);line-height:1.6;font-weight:600}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}button{font:inherit;cursor:pointer;background:transparent;color:var(--ink);border:1px solid #aa9783;border-radius:4px;padding:9px 12px;min-height:44px}button:hover:not(:disabled){border-color:var(--red);background:#f3e5db}button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--red);outline-offset:3px}button:disabled{cursor:default;opacity:1;color:var(--muted)}button.correct{background:#e9efe6;border-color:var(--green);color:var(--green);font-weight:700}button.wrong{background:#f7e8e3;border-color:var(--red);color:var(--red);text-decoration:line-through}button.primary{background:var(--red);border-color:var(--red);color:white}button.primary:hover:not(:disabled){background:#6f2e28;color:white}.reveal{margin-top:24px;border-top:1px solid var(--line);padding-top:14px}.reveal p{margin:6px 0}.evidence{padding:10px 14px;background:#f5efe3;border-left:2px solid #c8b397}.controls{justify-content:flex-end;margin-top:16px}.muted,footer,small{color:var(--muted)}footer{margin-top:18px;font-size:14px}summary{cursor:pointer}a{color:var(--red)}h2{margin:0 0 8px}table{border-collapse:collapse;width:100%;font-size:14px;margin:15px 0}td,th{text-align:left;padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:top}th:last-child,td:last-child{text-align:right;white-space:nowrap}[hidden]{display:none!important}@media(max-width:370px){.choices{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="tag">《红楼梦》· 卷一 / 听其言</div><h1>这话是谁说的？</h1><p>只听对白，在王熙凤、林黛玉、贾宝玉之间选一个。选完再看原文。</p></header>
+<noscript>这页需要启用 JavaScript 才能答题。</noscript>
+<section class="panel" aria-label="猜说话人">
+<div id="game">
+<div class="head-row"><span id="position"></span><label><input type="checkbox" id="mask">遮住部分名字和称呼</label></div>
+<progress id="progress" aria-label="已答题数"></progress>
+<blockquote id="quote" class="serif" tabindex="-1"></blockquote>
+<div class="choices" id="choices" role="group" aria-label="选择说话人"></div>
+<div class="reveal" id="reveal" hidden>
+<p><strong id="feedback" tabindex="-1"></strong></p>
+<p id="source"></p>
+<p class="evidence serif" id="evidence"></p>
+<p class="muted" id="clue"></p>
+<div class="controls"><button id="next" class="primary">下一句</button></div>
+</div>
+</div>
+<div id="result" hidden>
+<h2 id="score" tabindex="-1"></h2>
+<p class="muted">这是本轮选编题的得分，不代表你能认出全书的说话人。</p>
+<table><thead><tr><th scope="col">实际说话人</th><th scope="col">你的答案</th><th scope="col">结果</th></tr></thead><tbody id="review"></tbody></table>
+<button id="restart" class="primary">再玩一轮</button>
+</div>
+</section>
+<footer><details><summary>题目从哪里来？</summary><p>首批 12 条对白，三人各 4 条。来自本项目保存的<a href="https://zh.wikisource.org/wiki/紅樓夢" target="_blank" rel="noopener noreferrer">维基文库《红楼梦》</a>前八十回语料（页面说明：以庚辰本为底本，有配入文本）。题面保留语料字形；开启遮盖时，仅将选定的人名或称呼替换为「▧」。揭晓栏展示带说话提示的语料片段，并列出可回查的句号。不是每题都有可遮盖的词。</p><p>这是人工选题，不是随机抽样，也还没有用来训练或评估分类模型。</p></details></footer>
+</main>
+<script id="question-data" type="application/json">
+[
+{"sid":"006-018-02","who":"wang-xifeng","cue":"平兒回了，鳳姐道","text":"我這裏陪客呢，晚上再來回。若有很要緊的，你就帶進來現辦。","mask":[],"clue":"这句话先把普通的事推到晚上，再为急事留了个例外。"},
+{"sid":"045-014-06","who":"lin-daiyu","cue":"黛玉笑道","text":"我不要他。戴上那個，成個畫兒上畫的和戲上扮的漁婆了。","mask":[],"clue":"她没有评价斗笠好不好，只拿自己戴上后的样子打趣。"},
+{"sid":"003-023-10","who":"jia-baoyu","cue":"寶玉笑道","text":"雖然未曾見過他，然我看著面善，心裏就算是舊相識，今日只作遠別重逢，亦未為不可。","mask":[],"clue":"初次见面，他却说成了远别重逢。"},
+{"sid":"029-002-02","who":"lin-daiyu","cue":"林黛玉搖著頭兒笑道","text":"不敢，是我失了手。因為寶姐姐要看呆雁，我比給他看，不想失了手。","mask":["寶姐姐"],"clue":"两次说「失了手」像在道歉，夹在中间的「呆雁」却是在打趣宝玉。"},
+{"sid":"041-002-22","who":"wang-xifeng","cue":"鳳姐笑道","text":"姥姥要吃什麼，說出名兒來，我搛了喂你。","mask":["姥姥"],"clue":"不是吩咐别人夹菜，她说的是「我搛了喂你」。"},
+{"sid":"032-004-06","who":"jia-baoyu","cue":"寶玉笑道","text":"說話忘了情，不覺的動了手，也就顧不的死活。","mask":[],"clue":"他刚伸手替黛玉拭泪，被她避开。这一句是接她的责怪说的。"},
+{"sid":"062-026-19","who":"lin-daiyu","cue":"黛玉道","text":"要這樣才好，咱們家里也太花費了。我雖不管事，心里每常閒了，替你們一算計，出的多進的少，如今若不省儉，必致後手不接。","mask":[],"clue":"「我雖不管事」后面跟的却是一笔收支账。这是黛玉的判断，不是实际的金额记录。"},
+{"sid":"035-015-07","who":"jia-baoyu","cue":"寶玉道","text":"寶姐姐也算疼你了。明兒寶姐姐出閣，少不得是你跟去了。","mask":["寶姐姐"],"clue":"他跟莺儿闲谈，说起宝钗出嫁后莺儿也会跟着去。"},
+{"sid":"045-006-10","who":"wang-xifeng","cue":"鳳姐笑道","text":"別人不知道，我是一定去的。先說下，我是沒有賀禮的，也不知道放賞，吃完了一走，可別笑話。","mask":[],"clue":"先爽快答应赴席，再把不送礼、不放赏说在前头。"},
+{"sid":"020-011-06","who":"lin-daiyu","cue":"林黛玉啐道","text":"我難道為叫你疏他？我成了個什麼人了呢！我為的是我的心。","mask":[],"clue":"连续两次反问之后，她用一句直陈把话落在「我的心」上。"},
+{"sid":"062-026-37","who":"jia-baoyu","cue":"寶玉拉了他起來，笑道","text":"咱們晚上家里再吃，回來我叫襲人姐姐帶了你桌上吃飯，何如？","mask":["襲人姐姐"],"clue":"说的是饭怎么安排，末尾还问了对方一句「何如」。"},
+{"sid":"003-010-14","who":"wang-xifeng","cue":"這熙鳳聽了，忙轉悲為喜道","text":"正是呢！我一見了妹妹，一心都在他身上了，又是喜歡，又是傷心，竟忘記了老祖宗。該打，該打！","mask":["妹妹","老祖宗"],"clue":"贾母请她别再提伤心事，她马上接话，最后拿「該打，該打」自责解围。"}
+]
+</script>
+<script>
+'use strict';
+const people = {'wang-xifeng':'王熙凤','lin-daiyu':'林黛玉','jia-baoyu':'贾宝玉'};
+const bank = JSON.parse(document.getElementById('question-data').textContent);
+const $ = id => document.getElementById(id);
+let order = bank.slice(), answers = [], cursor = 0;
+function render(focus = false){
+  const q = order[cursor];
+  $('game').hidden = false; $('result').hidden = true; $('reveal').hidden = true;
+  $('position').textContent = `第 ${cursor + 1} / ${order.length} 题`;
+  $('progress').max = order.length; $('progress').value = answers.length;
+  $('mask').disabled = false;
+  drawQuote();
+  const choices = Object.entries(people).map(([id,name]) => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = name; b.dataset.person = id;
+    b.addEventListener('click', () => answer(id)); return b;
+  });
+  $('choices').replaceChildren(...choices);
+  if (focus) $('quote').focus();
+}
+function drawQuote(){
+  const q = order[cursor];
+  let text = q.text;
+  if ($('mask').checked) for (const word of q.mask) text = text.split(word).join('▧');
+  $('quote').textContent = `「${text}」`;
+}
+function answer(id){
+  if (answers.length !== cursor) return;
+  const q = order[cursor], right = q.who === id, ch = Number(q.sid.split('-')[0]);
+  answers.push({q,id,right,masked:$('mask').checked && q.mask.length > 0});
+  $('progress').value = answers.length;
+  $('mask').disabled = true;
+  for (const b of $('choices').children){
+    b.disabled = true;
+    if (b.dataset.person === q.who) b.classList.add('correct');
+    else if (b.dataset.person === id) b.classList.add('wrong');
+  }
+  $('feedback').textContent = right ? `猜对了，是${people[q.who]}。` : `你选了${people[id]}，原文里说这话的是${people[q.who]}。`;
+  $('source').textContent = `第 ${ch} 回 · 语料句号 ${q.sid}`;
+  $('evidence').textContent = `${q.cue}：「${q.text}」`;
+  $('clue').textContent = q.clue;
+  $('next').textContent = cursor + 1 === order.length ? '查看本轮结果' : '下一句';
+  $('reveal').hidden = false;
+  $('feedback').focus();
+  document.dispatchEvent(new CustomEvent('speaker-revealed',{detail:{personId:q.who, chapter:ch, sid:q.sid}}));
+}
+function finish(){
+  $('game').hidden = true; $('result').hidden = false;
+  $('score').textContent = `本轮猜对 ${answers.filter(a=>a.right).length} / ${order.length} 题`;
+  $('review').replaceChildren(...answers.map(({q,id,right,masked}) => {
+    const tr = document.createElement('tr');
+    for(const value of [`${people[q.who]} · 第 ${Number(q.sid.slice(0,3))} 回${masked?'（遮盖）':''}`,people[id],right?'猜对':'猜错']){
+      const td = document.createElement('td'); td.textContent = value; tr.append(td);
+    }
+    return tr;
+  }));
+  $('score').focus();
+}
+$('mask').addEventListener('change',drawQuote);
+$('next').addEventListener('click',()=>{if (answers.length !== cursor + 1) return; if (cursor + 1 === order.length) finish(); else {cursor++;render(true);}});
+$('restart').addEventListener('click',()=>{
+  order = bank.slice();
+  for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
+  cursor = 0; answers = []; $('mask').checked = false; render(true);
+});
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{
+  "review": "AI contextual review; no independent human sign-off",
+  "frame": "all rule-attributed holdout candidates already selected into test; not all held-out dialogue",
+  "candidates": 592,
+  "scored": 588,
+  "exclusions": {
+    "joint": 4
+  },
+  "prior_review_disagreements": [],
+  "metrics": {
+    "频次": {
+      "top1_hits": 91,
+      "top1": 0.15476190476190477,
+      "top5_hits": 301,
+      "top5": 0.5119047619047619,
+      "macro_f1": 0.012183692596063729,
+      "baoyu_guesses": 588
+    },
+    "TFIDF": {
+      "top1_hits": 126,
+      "top1": 0.21428571428571427,
+      "top5_hits": 327,
+      "top5": 0.5561224489795918,
+      "macro_f1": 0.06372198214499754,
+      "baoyu_guesses": 382
+    },
+    "常用表达": {
+      "top1_hits": 128,
+      "top1": 0.21768707482993196,
+      "top5_hits": 326,
+      "top5": 0.5544217687074829,
+      "macro_f1": 0.06549738644572117,
+      "baoyu_guesses": 379
+    }
+  },
+  "wrong_to_right": 2,
+  "right_to_wrong": 0,
+  "chapter_bootstrap_95pct_top1_difference": [
+    0.0,
+    0.007407682162875038
+  ],
+  "paired_itemwise_exact_p": 0.5
+}

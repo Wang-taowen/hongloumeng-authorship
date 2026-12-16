@@ -1,0 +1,61 @@
+{
+  "model": "google-bert/bert-base-chinese",
+  "revision": "8f23c25b06e129b6c986331a13d8d025a92cf0ea",
+  "mode": "frozen encoder, no fine-tuning",
+  "clip_tokens": 128,
+  "C": 16,
+  "alpha": 0.5,
+  "device": "mps",
+  "dev": 425,
+  "test": "not accessed",
+  "results": [
+    {
+      "pooling": "cls",
+      "variant": "原训练",
+      "train": 2195,
+      "macro_f1": 0.08926524507901577,
+      "top1": 0.18588235294117647,
+      "top5": 0.571764705882353,
+      "predicted_baoyu": 119,
+      "薛寶釵": 3,
+      "林黛玉": 1,
+      "賈探春": 0
+    },
+    {
+      "pooling": "cls",
+      "variant": "定向补标",
+      "train": 2289,
+      "macro_f1": 0.08793163382100584,
+      "top1": 0.18352941176470589,
+      "top5": 0.5741176470588235,
+      "predicted_baoyu": 107,
+      "薛寶釵": 5,
+      "林黛玉": 1,
+      "賈探春": 1
+    },
+    {
+      "pooling": "mean",
+      "variant": "原训练",
+      "train": 2195,
+      "macro_f1": 0.1002054008668683,
+      "top1": 0.16470588235294117,
+      "top5": 0.5764705882352941,
+      "predicted_baoyu": 113,
+      "薛寶釵": 0,
+      "林黛玉": 1,
+      "賈探春": 2
+    },
+    {
+      "pooling": "mean",
+      "variant": "定向补标",
+      "train": 2289,
+      "macro_f1": 0.11134440210542601,
+      "top1": 0.17176470588235293,
+      "top5": 0.5858823529411765,
+      "predicted_baoyu": 101,
+      "薛寶釵": 4,
+      "林黛玉": 3,
+      "賈探春": 2
+    }
+  ]
+}

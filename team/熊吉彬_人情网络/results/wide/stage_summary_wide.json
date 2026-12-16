@@ -1,0 +1,250 @@
+{
+  "n_characters": 80,
+  "n_core": 30,
+  "n_extended": 50,
+  "n_text_units": 1828,
+  "n_comment_units": 4054,
+  "n_incidence_edges": 1540,
+  "n_anchor_located": 2872,
+  "n_events": 4735,
+  "n_events_all": 6854,
+  "n_events_group": 651,
+  "n_events_self": 810,
+  "n_events_unresolved": 82,
+  "n_events_external": 576,
+  "n_events_needs_llm": 49,
+  "n_events_needs_llm_raw": 3155,
+  "llm_stats": {
+    "keep": 3572,
+    "fix": 3073,
+    "unclear": 49,
+    "missing": 0,
+    "invalid": 0,
+    "fix_empty": 23,
+    "external": 576,
+    "new_people": 1448,
+    "new_group": 401,
+    "self": 808,
+    "multi_recipient_events": 126,
+    "multi_recipient_edges": 240,
+    "kept_none": 33,
+    "layer": "v3.1_full_llm"
+  },
+  "recipient_rules": {
+    "turn_prev_speaker": 2663,
+    "llm_fix": 2657,
+    "llm_external": 576,
+    "turn_inherit": 273,
+    "explicit_address": 220,
+    "group_pronoun": 164,
+    "unique_partner": 72,
+    "target_explicit": 58,
+    "vocative": 32,
+    "no_evidence": 31,
+    "llm_unclear": 26,
+    "llm_fix_unparsed": 23,
+    "group_explicit": 17,
+    "target_pronoun": 13,
+    "ba_construction": 8,
+    "second_person_unique": 7,
+    "vocative_role": 4,
+    "group_vocative": 3,
+    "target_absent": 2,
+    "self_reference": 2,
+    "passive": 2,
+    "target_group": 1
+  },
+  "recipient_confidence": {
+    "low": 658,
+    "high": 2958,
+    "medium": 3238
+  },
+  "events_by_type": {
+    "對話": 4407,
+    "贈予/傳話": 140,
+    "幫助/合作": 47,
+    "衝突": 141
+  },
+  "n_units_with_events": 892,
+  "n_scenes": 124,
+  "scenes_by_type": {
+    "宴飲/聚會": 50,
+    "責罰/管束": 13,
+    "疾病/醫治": 14,
+    "出行/離別": 11,
+    "死亡/喪葬": 6,
+    "省親/典禮": 7,
+    "婚配/提親": 10,
+    "詩社/創作": 11,
+    "偷竊/欺騙": 2
+  },
+  "n_scene_participations": 564,
+  "scene_size_mean": 4.548,
+  "scene_size_max": 14,
+  "narrative_edges_book": 411,
+  "proj_edges": {
+    "direct": 337,
+    "jaccard": 337,
+    "cosine": 337
+  },
+  "isolates_narrative": [
+    "張華"
+  ],
+  "isolates_comment": [
+    "寶蟾",
+    "藕官",
+    "雪雁",
+    "柳五兒",
+    "彩霞",
+    "王善保家的",
+    "林之孝家的",
+    "馬道婆",
+    "板兒",
+    "馮紫英",
+    "興兒",
+    "王太醫"
+  ],
+  "top_pairs": [
+    {
+      "pair": [
+        "baoyu",
+        "daiyu"
+      ],
+      "n": 317
+    },
+    {
+      "pair": [
+        "baoyu",
+        "xiren"
+      ],
+      "n": 239
+    },
+    {
+      "pair": [
+        "jiamu",
+        "xifeng"
+      ],
+      "n": 127
+    },
+    {
+      "pair": [
+        "baoyu",
+        "qingwen"
+      ],
+      "n": 111
+    },
+    {
+      "pair": [
+        "baochai",
+        "baoyu"
+      ],
+      "n": 93
+    },
+    {
+      "pair": [
+        "pinger",
+        "xifeng"
+      ],
+      "n": 84
+    },
+    {
+      "pair": [
+        "daiyu",
+        "xiangyun"
+      ],
+      "n": 82
+    },
+    {
+      "pair": [
+        "baochai",
+        "daiyu"
+      ],
+      "n": 81
+    },
+    {
+      "pair": [
+        "jialian",
+        "xifeng"
+      ],
+      "n": 72
+    },
+    {
+      "pair": [
+        "baoyu",
+        "xiangyun"
+      ],
+      "n": 69
+    },
+    {
+      "pair": [
+        "wangfuren",
+        "xifeng"
+      ],
+      "n": 65
+    },
+    {
+      "pair": [
+        "baoyu",
+        "sheyue"
+      ],
+      "n": 64
+    },
+    {
+      "pair": [
+        "baoyu",
+        "mingyan"
+      ],
+      "n": 63
+    },
+    {
+      "pair": [
+        "baoyu",
+        "jiazheng"
+      ],
+      "n": 61
+    },
+    {
+      "pair": [
+        "xifeng",
+        "youshi"
+      ],
+      "n": 58
+    },
+    {
+      "pair": [
+        "jiamu",
+        "wangfuren"
+      ],
+      "n": 57
+    },
+    {
+      "pair": [
+        "baoyu",
+        "jiamu"
+      ],
+      "n": 54
+    },
+    {
+      "pair": [
+        "baochai",
+        "xiangyun"
+      ],
+      "n": 49
+    },
+    {
+      "pair": [
+        "baoyu",
+        "wangfuren"
+      ],
+      "n": 48
+    },
+    {
+      "pair": [
+        "baochai",
+        "xiren"
+      ],
+      "n": 48
+    }
+  ],
+  "seed": 20261212
+}

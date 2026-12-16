@@ -1,0 +1,16 @@
+source_id,relation,link_id,relation_note
+006-021-211,same_fund_different_transfer,ch006-liu-silver,同一包银子先拨为制衣用，后交给刘姥姥；有两段流向，不是两笔独立拨款。
+006-022-30,same_fund_different_transfer,ch006-liu-silver,再次提起给刘姥姥的二十两；核实与实际交付同一笔。
+006-022-165,same_fund_different_transfer,ch006-liu-silver,实际给刘姥姥的银子；另有一吊铜钱作车资。
+064-031-443,conflicting_reports,zhanghua-engagement,第64回叙述退婚给二十两；与第68、69回的十两不一致，不选择其中一个作为确定金额。
+068-008-81,conflicting_reports,zhanghua-engagement,第68回叙述张华父亲得十两；同一退婚事项，不另算一次支付。
+069-002-1145,conflicting_reports,zhanghua-engagement,第69回尤二姐向贾母陈述母亲给十两；同一退婚事项，不另算一次支付。
+044-014-309,cross_chapter_repeat,baoer-funeral,第44回初叙承诺二百两；未证明付款。
+064-031-179,cross_chapter_repeat,baoer-funeral,第64回回述同一承诺。
+054-003-679,cross_chapter_repeat,xiren-funeral,凤姐述同一笔四十两。
+054-004-263,cross_chapter_repeat,xiren-funeral,袭人自述四十两。
+055-006-297,cross_chapter_repeat,xiren-funeral,李纨回述先例，不是新增支付。
+055-011-577,cross_chapter_repeat,school-allowance,原先的入塾八两定额。
+055-011-654,cross_chapter_repeat,school-allowance,仍是同一定额。
+055-011-666,cross_chapter_repeat,school-allowance,宣布裁撤同一定额。
+056-002-127,cross_chapter_repeat,school-allowance,回指原八两入塾开支。

@@ -12,6 +12,7 @@ import report as classic
 import deep_report as deep
 from deep_report import tbl
 import hero, hero_scene
+import team_data, team_li, team_xiong, team_join, team_ui
 
 MAIN_HTML = os.path.join(ROOT, "红楼梦癸酉本程高本文体测量报告.html")
 DEEP_HTML = os.path.join(ROOT, "深度模型补充报告.html")
@@ -69,6 +70,11 @@ ALIAS = {
 }
 
 
+QUIP.update(team_li.QUIP)
+QUIP.update(team_xiong.QUIP)
+ALIAS.update(team_li.ALIAS)
+ALIAS.update(team_xiong.ALIAS)
+
 QUOTES = "“”‘’「」『』«»"
 
 
@@ -120,7 +126,7 @@ def sectionize(body, kind):
         attrs, title = m.group(1), m.group(2).strip()
         idm = re.search(r"id=['\"]([^'\"]+)['\"]", attrs)
         sid = idm.group(1) if idm else ""
-        nm = re.match(r"^([SD]?\d+[a-z]?)\.\s*(.*)$", title, re.S)
+        nm = re.match(r"^([A-Z]?\d+[a-z]?)\.\s*(.*)$", title, re.S)
         no, txt = (nm.group(1), nm.group(2)) if nm else ("", title)
         if not sid:
             sid = f"{kind}{no}"
@@ -446,6 +452,10 @@ header{background:#fff;color:#000}
 }
 """
 
+CSS += team_ui.CSS + """
+@media print{.lab-ctl,.sp-pager,.nw-tip{display:none}.vol{break-inside:avoid}}
+"""
+
 JS = """
 (function(){
   var bar=document.getElementById('bar'),top=document.getElementById('top');
@@ -463,7 +473,7 @@ JS = """
   var links=[].slice.call(document.querySelectorAll('nav .links a'));
   var targets=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
   function act(){var y=scrollY+120,k=0;
-    targets.forEach(function(t,i){if(t&&t.offsetTop<=y)k=i});
+    targets.forEach(function(t,i){if(t&&t.getBoundingClientRect().top+scrollY<=y)k=i});
     links.forEach(function(a,i){a.classList.toggle('on',i===k)});}
   addEventListener('scroll',act,{passive:true});act();
   var ex=document.getElementById('expand'),co=document.getElementById('collapse');
@@ -505,12 +515,16 @@ def main():
     deep_figures.main()
     print("生成深度补充报告…", flush=True)
     deep.main()
+    print("重绘组员图表（卷一／卷二）…", flush=True)
+    import team_figures
+    team_figures.main()
+    D = team_data.load_all()
 
     body_m = split_html(MAIN_HTML)
     body_m = strip_tag_block(body_m, r"<h1>", "</h1>")
     body_m = strip_tag_block(body_m, r"<div class='toc'>", "</div>")
     body_d = label_deep(strip_tag_block(split_html(DEEP_HTML), r"<h1>", "</h1>"))
-    html = dequote(render(stats(), body_m, body_d, appendix(), build_gate()))
+    html = dequote(render(stats(), body_m, body_d, appendix(), build_gate(), D))
     open(OUT, "w", encoding="utf-8").write(html)
     md = os.path.join(ROOT, "结论摘要.md")
     if os.path.exists(md):
@@ -526,10 +540,12 @@ def build_gate():
     return hero_scene.scene(d, css)
 
 
-def render(S, body_m, body_d, app, gate=""):
+def render(S, body_m, body_d, app, gate="", D=None):
     g, lcs, ts, lm, cls, ct = S["g"], S["lcs"], S["ts"], S["lm"], S["cls"], S["ct"]
     sec_m = sectionize(body_m, "m")
     sec_d = sectionize(body_d, "d")
+    sec_l = sectionize(team_li.body(D), "l")
+    sec_x = sectionize(team_xiong.body(D), "x")
     sd = lm["ppl"]["small-scratch"]
     if S["n_cka"] == len(cls["cka"]):
         cka_clause = f"{S['n_cka']}/{len(cls['cka'])} 个模型的内在表征也同向。"
@@ -550,7 +566,15 @@ def render(S, body_m, body_d, app, gate=""):
              ("d3", "主线：作者语言模型困惑度"), ("d4", "探针 + 微调 + CKA"), ("d4b", "逐层探针 + 逐层CKA"),
              ("d5", "对比学习作者验证"), ("d5b", "现代大模型污染审计"), ("d6", "一致性与诚实局限"),
              ("d7", "复现"), ("d8", "附录：全部原始数值")]
-    opts = "".join(f"<option value='#{k}'>{k.upper()}　{t}</option>" for k, t in toc_m + toc_d)
+    toc_l = [(k, team_li.ALIAS[k]) for k in sorted(team_li.ALIAS, key=lambda s: int(s[1:]))]
+    toc_x = [(k, team_xiong.ALIAS[k]) for k in sorted(team_xiong.ALIAS, key=lambda s: int(s[1:]))]
+    opts = "".join(f"<option value='#{k}'>{k.upper()}　{t}</option>"
+                   for k, t in toc_l + toc_x + toc_m + toc_d)
+    n_sec = (sec_l.count("<section") + sec_x.count("<section")
+             + sec_m.count("<section") + sec_d.count("<section") + 1)
+    n_wang_sec = sec_m.count("<section") + sec_d.count("<section") + 1
+    n_team_fig = len([f for f in os.listdir(FIGURES) if f.startswith("t") and f.endswith(".png")])
+    n_wang_fig = S["nfig"] - n_team_fig
 
     def who(c, tag, name, desc):
         r = g.loc[name]
@@ -561,14 +585,44 @@ def render(S, body_m, body_d, app, gate=""):
 
     H = [f"<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'>"
          f"<meta name='viewport' content='width=device-width,initial-scale=1'>"
-         f"<title>谁更像曹雪芹？癸酉本与程高本完整分析</title><style>{CSS}</style></head><body>",
+         f"<title>字里行间的指纹 · 红楼梦文本挖掘三人合卷</title><style>{CSS}</style></head><body>",
          gate,
          "<div id='bar'></div>",
-         "<nav><div class='wrap'><span class='brand'><i></i>續書疑雲</span>"
-         "<div class='links'><a href='#gate'>宝鉴</a><a href='#top-quick'>开卷三问</a><a href='#part1'>字里行间</a>"
-         "<a href='#part2'>换眼细读</a><a href='#part3'>底牌尽摊</a></div>"
+         "<nav><div class='wrap'><span class='brand'><i></i>三人合卷</span>"
+         "<div class='links'><a href='#gate'>宝鉴</a><a href='#home'>合卷</a>"
+         "<a href='#vol1'>卷一 · 众声泪银</a><a href='#vol2'>卷二 · 人情网络</a>"
+         "<a href='#vol3'>卷三 · 续书疑云</a><a href='#finale'>卷终合案</a></div>"
          f"<select id='jump'><option value=''>翻到任意一节…</option>{opts}</select>"
          "</div></nav>",
+         "<div id='home'></div>",
+         team_join.header(n_sec, S["nfig"], 13, 14, n_wang_sec),
+         team_join.crew(D, n_wang_sec, n_wang_fig),
+         team_join.guide3(),
+         team_join.rules(D),
+         "<div class='wrap'>" + team_join.vol(
+             "vol1", "壹", "众声泪银", "李若溪", team_join.LI_C,
+             "谁在说话、谁在流泪、银子流向何处。这一卷把叙述切成可数的事件："
+             "说话人从规则抽取到十八个模型逐一对质，眼泪与银子逐条判定再成表。"
+             "难处不藏：识别准确率远低于直觉，判定靠 AI 复核而非人工金标。",
+             [("节", "L1–L13"), ("图", "7"), ("底本", "前八十回"),
+              ("留出", f"{D['sp']['hold']['scored']} 题"), ("模型", "18")]) + "</div>",
+         sec_l,
+         "<div class='wrap'>" + team_join.vol(
+             "vol2", "贰", "人情网络", "熊吉彬", team_join.XG_C,
+             "正文里谁跟谁往来，脂批又偏爱谁。两张网叠起来看落差：秦可卿在高处，薛姨妈在低处。"
+             "五套事件层先立口径，再谈置换、校正、社群、守门闸；后四十回对照与动力学拓展一并摊开，"
+             "负结果照实说。",
+             [("节", "X1–X14"), ("图", "10"), ("人物", f"{D['net']['stage']['n_characters']}"),
+              ("正文边", f"{D['net']['stage']['narrative_edges_book']}"),
+              ("脂批", f"{D['net']['stage']['n_comment_units']:,}")]) + "</div>",
+         sec_x,
+         "<div class='wrap'>" + team_join.vol(
+             "vol3", "叁", "续书疑云", "王韬雯", team_join.WANG_C,
+             "压轴一问：癸酉本与程高本，哪个更像曹雪芹真迹。老派文体测量与机器学习取下一枚枚指纹，"
+             "再请神经网络逐字细读，最后追问现代大模型是不是早背过这部书。"
+             "三幕正文，一字不删。",
+             [("节", f"S1–S21 · D0–D8"), ("图", f"{n_wang_fig}"), ("回", "148"),
+              ("文体指纹", f"{S['n指标']}"), ("统计对质", f"{S['n检验']}")]) + "</div>",
          "<header><div class='wrap'><div class='seal'>真跡<br>之辨</div>"
          "<div class='eyebrow'>红楼梦续书公案 · 字里行间的指纹</div>"
          "<h1 class='title'>谁更像<em>曹雪芹</em>？</h1>"
@@ -580,8 +634,8 @@ def render(S, body_m, body_d, app, gate=""):
          f"<span class='chip'><b>{int(g['sum'].sum()):,}</b> 汉字</span>"
          f"<span class='chip'><b>{S['n指标']}</b> 枚文体指纹</span>"
          f"<span class='chip'><b>{S['n检验']}</b> 次统计对质</span>"
-         f"<span class='chip'><b>{S['nfig']}</b> 张图</span>"
-         f"<span class='chip'><b>{sec_m.count(chr(60)+'section')+sec_d.count(chr(60)+'section')+1}</b> 节 · 一字不删</span></div>"
+         f"<span class='chip'><b>{n_wang_fig}</b> 张图</span>"
+         f"<span class='chip'><b>{n_wang_sec}</b> 节 · 一字不删</span></div>"
          "</div></header>",
          "<div class='wrap'><div class='crew'>",
          who(BLUE, "尺子 · 底本", "脂本前80", "庚辰本系统，雪芹生前定稿的前八十回。往后一切“像不像”，都拿它作尺。"),
@@ -687,15 +741,23 @@ def render(S, body_m, body_d, app, gate=""):
              "<div class='sec-tt'><h2>底牌尽摊</h2><div class='orig'>D8. 附录：全部原始数值</div></div></div>"
              "<p class='quip'>深一路的全部底数，逐项可核；折叠块点开即见，无一字删节。</p>"
              "<div class='sec-body'>" + app + "</div></section>")
-    H.append("<footer><b>卷终。</b>一切判词以程序算出的数字为准；解说与数字相左时，从数字。<br>"
-             f"生成于 {datetime.datetime.now():%Y-%m-%d %H:%M} ｜ 语料：脂本前八十回（庚辰本底本）＋"
-             "程高本后四十回（程甲本底本）＋癸酉本后二十八回，共一百四十八回 ｜ "
-             "训练与掩码困惑度在租用的 GPU 上完成，探针、表征相似度、对比学习、逐层与大模型审计在本地以全精度完成。<br>"
+    H.append("</div>")
+
+    # 卷终合案
+    H.append(team_join.finale(D, S))
+    H.append("<div class='wrap'><footer><b>卷终。</b>三人合卷，各自成案；一切判词以程序算出的数字为准，"
+             "解说与数字相左时，从数字。<br>"
+             "署名：卷一《众声泪银》李若溪 ｜ 卷二《人情网络》熊吉彬 ｜ 卷三《续书疑云》王韬雯。<br>"
+             f"生成于 {datetime.datetime.now():%Y-%m-%d %H:%M} ｜ 两套底本：卷一、卷二共用维基文库前八十回"
+             f"（庚辰本底本，{D['corpus']['li']['n_ch']} 回／{D['corpus']['li']['han']:,} 汉字）；"
+             "卷三用脂本前八十回＋程高本后四十回（程甲本底本）＋癸酉本后二十八回，共一百四十八回。"
+             "跨卷数字不可相加。<br>"
+             "卷三训练与掩码困惑度在租用的 GPU 上完成，探针、表征相似度、对比学习、逐层与大模型审计在本地以全精度完成；"
+             "卷一、卷二的抽取、建模、置换与审计在本地完成，标注复核由 Qoder 辅助。<br>"
              f"本版覆盖：探针/CKA/对比 {len(cls['probe'])}/4 底模、逐层 {len(load_deep('layers.json'))}/4 底模；"
              + ("小模型全量微调与LLM记忆审计均已落地，全部为全量计算，无抽样。<br>"
                 if len(cls['probe']) == 4 else "其余底模仍在本地计算，完成后刷新为全量版。<br>")
-             + "此页自包含：图皆内嵌，无外部依赖，可离线展读，亦可付梓打印。</footer>")
-    H.append("</div>")
+             + "此页自包含：图皆内嵌，交互台数据内嵌，无外部依赖，可离线展读，亦可付梓打印。</footer></div>")
     H.append("<div id='lb'><img alt='放大图'/></div><button id='top' title='回到顶部'>↑</button>")
     H.append(f"<script>{JS}</script></body></html>")
 

@@ -1,0 +1,17 @@
+{
+  "revision": "0aa0527ff4170f29e1dfd3eb6ef60dc67e1bf75c",
+  "weight_sha256": "3e04f7477f55dffce2a2fbc4d0ba35068415162a9e92e3d5cc74a49781ba4eb0",
+  "epochs": 5,
+  "device": "mps",
+  "lr": 4e-05,
+  "alpha": 0.5,
+  "max_tokens": 128,
+  "best": {
+    "epoch": 4,
+    "train_loss": 2.612035792806874,
+    "macro_f1": 0.093455088521678,
+    "top1": 0.2376470588235294,
+    "top5": 0.5952941176470589
+  },
+  "test": "not accessed"
+}
