@@ -335,7 +335,7 @@ transition:transform .95s cubic-bezier(.4,.1,.2,1);box-shadow:0 0 0 rgba(34,38,4
 .w-leaf.wr{right:0;transform-origin:right center;border-left-width:7px}
 #gate.open .wl{transform:rotateY(-104deg);box-shadow:18px 10px 34px rgba(34,38,46,.28)}
 #gate.open .wr{transform:rotateY(104deg);box-shadow:-18px 10px 34px rgba(34,38,46,.28)}
-.w-latch{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%);z-index:6;width:22px;height:66px;
+.w-latch{position:absolute;left:50%;top:18%;transform:translate(-50%,-50%);z-index:6;width:22px;height:66px;
 background:#22262E;color:#FBF7F0;border:1px solid rgba(251,247,240,.5);cursor:pointer;
 writing-mode:vertical-rl;font-size:13px;letter-spacing:3px;display:flex;align-items:center;justify-content:center;
 transition:transform .4s ease,opacity .4s ease}
@@ -346,22 +346,21 @@ transition:transform .4s ease,opacity .4s ease}
 align-items:flex-end;z-index:5}
 .w-tag{appearance:none;border:1px solid #22262E;border-top:6px solid var(--c);background:#FBF7F0;color:#22262E;
 font-family:inherit;font-size:15px;letter-spacing:4px;padding:14px 11px 16px;cursor:pointer;
-writing-mode:vertical-rl;display:flex;align-items:center;gap:10px;
+writing-mode:vertical-rl;display:flex;align-items:center;justify-content:flex-start;gap:10px;height:292px;
 box-shadow:0 8px 22px rgba(34,38,46,.18);transition:transform .3s ease,border-top-color .3s ease,opacity .7s ease}
 .w-tag i{width:11px;height:11px;background:var(--c);flex:none;transition:background .3s ease}
 .w-tag.t1{--c:#2E5A63;--cl:#3E7A85}
 .w-tag.t2{--c:#B8863B;--cl:#D19E4F}
 .w-tag.t3{--c:#B5342A;--cl:#D24A3E}
-.w-tag.lead{transform:translateY(-7px) scale(1.05);z-index:2;box-shadow:0 14px 30px rgba(34,38,46,.24)}
+.w-tag.lead{z-index:2}
 .w-tag:hover{transform:translateY(-11px);border-top-color:var(--cl)}
 .w-tag:hover i{background:var(--cl)}
-.w-tag.lead:hover{transform:translateY(-15px) scale(1.05)}
 #gate.push .w-tag{transform:translateY(-36px);opacity:0}
 #wGust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
 #wSkip{position:absolute;top:18px;right:18px;z-index:9;font-family:inherit;font-size:13px;letter-spacing:3px;
 padding:8px 15px;border:1px solid #22262E;border-radius:0;background:transparent;color:#22262E;cursor:pointer;transition:.25s}
 #wSkip:hover{background:#22262E;color:#FBF7F0}
-@media (max-width:640px){.w-win{border-width:10px}.w-tag{font-size:13px;letter-spacing:3px;padding:10px 8px 12px}
+@media (max-width:640px){.w-win{border-width:10px}.w-tag{font-size:13px;letter-spacing:3px;padding:10px 8px 12px;height:248px}
 .w-head h1{letter-spacing:8px}}
 @media (prefers-reduced-motion:reduce){.w-cue{animation:none}
 .w-leaf,.w-wall,.w-tag,.w-latch{transition-duration:.15s}}
@@ -2698,7 +2697,7 @@ if(location.hash==='#went'){gate.classList.add('open');enter(true);}
 <div class='tw'><table class='data'><tr><th>组</th><th>原文PPL</th><th>打乱PPL</th><th>原文/打乱</th><th>计入token数</th><th>续写完全命中率</th><th>平均最长公共前缀占比</th><th>背诵样本数</th></tr><tr><td>脂本前80</td><td>67.62</td><td>2655.3</td><td>0.025</td><td>18750</td><td>0.0</td><td>0.0073</td><td>30</td></tr><tr><td>程高后40</td><td>101.22</td><td>2318.23</td><td>0.044</td><td>18750</td><td>0.0</td><td>0.0024</td><td>30</td></tr><tr><td>癸酉后28</td><td>107.41</td><td>2971.29</td><td>0.036</td><td>18750</td><td>0.0</td><td>0.002</td><td>28</td></tr></table></div></div></details></div></section>
 </div>
 <div class='wrap' id='finale'><div class='block'><div class='blockhead'><h2>卷终合案</h2><div class='rule'></div></div><p class='blocksub'>三卷各自成案，此处合起来看：它们互相印证了什么，又互相限制了什么。</p><div class='tw'><table class='data'><tr><th>卷</th><th>问</th><th>核心数字</th><th>判词</th></tr><tr><td><b>卷一 · 众声泪银</b></td><td>谁在说、谁在哭、钱去哪了</td><td>说话人首选 21.43%、前五 55.61%（588 题）；眼泪 246 事件／158 场景／143 可上图；银子 209 项、23 笔可计金额</td><td class='small'>识别之难远超直觉；描述统计可成表，判定须声明复核口径</td></tr><tr><td><b>卷二 · 人情网络</b></td><td>正文的网与脂批的网差在哪里</td><td>核心层 ρ=0.7506（1000 次置换无一更极端）；宽 v3.1 六群共识 Q=0.2636；后四十回社群 ARI=0.1014</td><td class='small'>落差显著但边界不稳；结构差异不能单独识别作者</td></tr><tr><td><b>卷三 · 续书疑云</b></td><td>癸酉本与程高本哪个更像真迹</td><td>12/12 套特征笔性同向；整段重合 118 段；极大效应癸 35 项／程 11 项</td><td class='small'>笔性程高胜、故事癸酉胜；真迹之问证据不支持癸酉</td></tr></table></div><div class='blockhead' style='margin-top:34px'><h2>交叉印证</h2><div class='rule'></div></div><div class='verdicts'><div class='vc' style='--c:#B8863B'><div class='q'>一 · 后四十回不是同一个整体</div><div class='win'><div class='medal'>合</div><div><h3>两卷同向</h3><span>结构一路与笔性一路</span></div></div><p>卷二从关系结构看：81–120 与 1–80 的社群 ARI 仅 0.1014，共同边 166 条，冲突占比从 1–20 带的 0.0318 跌到 81–100 的 0.0100。卷三从笔性看：程高本更近脂本，癸酉本露今人口吻。<b>两卷问的不是同一件事，却都拒绝把后四十回当作一个整体来读</b>——续书内部有断层，续书之间更有分别。</p></div><div class='vc' style='--c:#2E5A63'><div class='q'>二 · 谁在说，与说给谁</div><div class='win'><div class='medal' style='background:#6B7280'>辨</div><div><h3>不可横向比</h3><span>两个任务，两种难度</span></div></div><p>卷一判谁在说：首选 21.43%。卷二判说给谁：v3.1 冻结评估 strict 84.36%。后者有上下文与规则可依（上一说话人、明确称呼、回合继承），前者几乎无锚。<b>两个准确率不可横向相比</b>；而卷二盲审 invalid 18.5% 恰恰说明，说话人与事件成立性仍是卷一撞上的那堵墙。</p></div><div class='vc' style='--c:#B5342A'><div class='q'>三 · 描述统计与建模的分工</div><div class='win'><div class='medal' style='background:#B8863B'>承</div><div><h3>事件层是共同地基</h3><span>眼泪、银子、四类互动</span></div></div><p>卷一的眼泪 246 事件与银子 209 项账目，与卷二的贈予/傳話、幫助/合作两类事件，做的是同一件事：把叙述切成可数的事件。卷二给这些事件加了权重与零模型（贈予 1.4、幫助 1.8、衝突 1.5、對話 1.0），卷一则停在判定与描述。<b>前者是后者的自然延伸</b>，而卷三的文体指纹又建立在同一批汉字之上——三卷共用一个地基：先切事件，再谈数字。</p></div></div><div class='blockhead' style='margin-top:34px'><h2>共同的方法学教训</h2><div class='rule'></div></div><div class='guide'><div><div class='n'>壹</div><h4>先立口径</h4><p>五套事件层、两套底本、两种计分框。口径不先写死，数字便会被误读成互相矛盾。三卷都在正文开头立口径表。</p></div><div><div class='n'>贰</div><h4>零模型与守门闸</h4><p>置换、自助、机会校正、版本守门闸——不是为了显得严谨，而是为了知道哪些结论经得起重抽样，哪些只是噪声。卷二 v2→v3.1 未过闸，便明说旧群结论不得移植。</p></div><div><div class='n'>叁</div><h4>负结果也是结果</h4><p>DMD 三段皆输给均值、CKA 方向相反、说话人识别远低于预期。把这些写进正文而不是藏进附录，是这一份作业最值钱的部分。</p></div></div><div class='blockhead' style='margin-top:34px'><h2>共同的局限</h2><div class='rule'></div></div><div class='warn'><b>三卷共享的软肋，一次说尽：</b>① 标注皆无独立人工金标，卷二为单标注者、参照同族 LLM；② 无公开逐对人物关系或作者归属金标数据集，评判标准自建；③ 规则抽取不等于专家理解，权重与阈值之后仍可能再优化；④ 两套语料来源不同，跨卷数字不可相加；⑤ 雪芹后文原稿从未现世，卷三的一切像都只是像前八十回而已；⑥ 卷二后四十回差异同时含续作者文风与程甲本编辑层，不能单独识别作者。</div><div class='blockhead' style='margin-top:34px'><h2>重跑入口</h2><div class='rule'></div></div><div class='tw'><table class='data'><tr><th>卷</th><th>入口</th><th>说明</th></tr><tr><td>卷一</td><td>team/李若溪_众声泪银/模型实验_v1/</td><td class='small'>README 与完整留出测试口径.md 载明划分种子 20261116、计分框与复核声明；眼泪地图与银子账本各有抽取统计与判定明细。</td></tr><tr><td>卷二</td><td>team/熊吉彬_人情网络/scripts/</td><td class='small'>二十一份报告与 results／wide 下全部 JSON、CSV；守门闸、置换、自助、Mantel 的种子与次数皆在文件内。</td></tr><tr><td>卷三</td><td>src/full_report.py（本仓库）</td><td class='small'>python src/full_report.py 一键重绘全部图表并重生本页；重跑法子详见 S21 与 D7，全部底数见 D8。</td></tr></table></div></div></div>
-<div class='wrap'><footer><b>卷终。</b>三人合卷，各自成案；一切判词以程序算出的数字为准，解说与数字相左时，从数字。<br>署名：卷一《众声泪银》李若溪 ｜ 卷二《人情网络》熊吉彬 ｜ 卷三《续书疑云》王韬雯。<br>生成于 2026-12-16 13:20 ｜ 两套底本：卷一、卷二共用维基文库前八十回（庚辰本底本，80 回／495,673 汉字）；卷三用脂本前八十回＋程高本后四十回（程甲本底本）＋癸酉本后二十八回，共一百四十八回。跨卷数字不可相加。<br>卷三训练与掩码困惑度在租用的 GPU 上完成，探针、表征相似度、对比学习、逐层与大模型审计在本地以全精度完成；卷一、卷二的抽取、建模、置换与审计在本地完成，标注复核由 Qoder 辅助。<br>本版覆盖：探针/CKA/对比 4/4 底模、逐层 4/4 底模；小模型全量微调与LLM记忆审计均已落地，全部为全量计算，无抽样。<br>此页自包含：图皆内嵌，交互台数据内嵌，无外部依赖，可离线展读，亦可付梓打印。</footer></div>
+<div class='wrap'><footer><b>卷终。</b>三人合卷，各自成案；一切判词以程序算出的数字为准，解说与数字相左时，从数字。<br>署名：卷一《众声泪银》李若溪 ｜ 卷二《人情网络》熊吉彬 ｜ 卷三《续书疑云》王韬雯。<br>生成于 2026-12-16 14:00 ｜ 两套底本：卷一、卷二共用维基文库前八十回（庚辰本底本，80 回／495,673 汉字）；卷三用脂本前八十回＋程高本后四十回（程甲本底本）＋癸酉本后二十八回，共一百四十八回。跨卷数字不可相加。<br>卷三训练与掩码困惑度在租用的 GPU 上完成，探针、表征相似度、对比学习、逐层与大模型审计在本地以全精度完成；卷一、卷二的抽取、建模、置换与审计在本地完成，标注复核由 Qoder 辅助。<br>本版覆盖：探针/CKA/对比 4/4 底模、逐层 4/4 底模；小模型全量微调与LLM记忆审计均已落地，全部为全量计算，无抽样。<br>此页自包含：图皆内嵌，交互台数据内嵌，无外部依赖，可离线展读，亦可付梓打印。</footer></div>
 <div id='lb'><img alt='放大图'/></div><button id='top' title='回到顶部'>↑</button>
 <script>
 (function(){
