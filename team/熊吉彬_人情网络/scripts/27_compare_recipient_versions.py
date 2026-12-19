@@ -3,11 +3,14 @@
 
 对照对象
 --------
-1. v2（旧口径，冻结）            -> v3.1（全量 LLM 复核，当前）
-   results/wide/recipient_v2_v31_compare.json
-2. v3.0（规则+生产合并，冻结）   -> v3.1（全量 LLM 复核，当前）
-   results/wide/recipient_v3_v31_compare.json
-（历史的 v2 -> v3.0 结果保留在 recipient_v2_v3_compare.json。）
+基线（全部冻结，只读）分别与当前层（relation_model/，现行层）对照：
+1. v2（旧口径）          -> 当前层   results/wide/recipient_v2_v31_compare.json
+2. v3.0（规则+生产合并） -> 当前层   results/wide/recipient_v3_v31_compare.json
+3. v3.1（全量 LLM 复核） -> 当前层   results/wide/recipient_v31_v32_compare.json
+   （仅当 relation_model_v31_frozen/ 存在时生成；当前层为 v3.1 时跳过该行）
+当前层标签自动判定：data/wide/annotation/speaker_v32.jsonl 存在时为 v32，
+否则为 v31。历史对照结果保留在 recipient_v2_v3_compare*.json 与
+recipient_v31_v32_compare_v31ref.json。
 
 指标
 ----
@@ -29,9 +32,11 @@ from lib_honglou import RESULTS, read_csv, write_json  # noqa: E402
 
 BASE_V2 = RESULTS / "wide" / "relation_model_v2_frozen"
 BASE_V3 = RESULTS / "wide" / "relation_model_v3_frozen"
+BASE_V31 = RESULTS / "wide" / "relation_model_v31_frozen"
 CUR = RESULTS / "wide" / "relation_model"
 OUT_V2_V31 = RESULTS / "wide" / "recipient_v2_v31_compare.json"
 OUT_V3_V31 = RESULTS / "wide" / "recipient_v3_v31_compare.json"
+OUT_V31_V32 = RESULTS / "wide" / "recipient_v31_v32_compare.json"
 
 SPEARMAN_GATE = 0.8
 ARI_GATE = 0.7
@@ -214,14 +219,21 @@ def compare(base_dir, cur_dir, base_label, cur_label, base_rel, cur_rel):
 
 
 def main():
+    data_wide = Path(__file__).resolve().parents[1] / "data" / "wide"
+    cur_label = "v32" if (data_wide / "annotation" / "speaker_v32.jsonl").exists() \
+        else "v31"
     jobs = [
-        (BASE_V2, CUR, "v2", "v31",
+        (BASE_V2, CUR, "v2", cur_label,
          "results/wide/relation_model_v2_frozen", "results/wide/relation_model",
          OUT_V2_V31),
-        (BASE_V3, CUR, "v3", "v31",
+        (BASE_V3, CUR, "v3", cur_label,
          "results/wide/relation_model_v3_frozen", "results/wide/relation_model",
          OUT_V3_V31),
     ]
+    if cur_label == "v32" and BASE_V31.exists():
+        jobs.append((BASE_V31, CUR, "v31", "v32",
+                     "results/wide/relation_model_v31_frozen",
+                     "results/wide/relation_model", OUT_V31_V32))
     for base_dir, cur_dir, bl, cl, brel, crel, out in jobs:
         rec = compare(base_dir, cur_dir, bl, cl, brel, crel)
         write_json(out, rec)

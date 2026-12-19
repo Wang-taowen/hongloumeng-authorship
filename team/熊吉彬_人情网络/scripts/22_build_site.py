@@ -1,15 +1,17 @@
 # -*- coding: utf-8 -*-
-"""把 MGKS Explorer 与多维分析页融合为单文件站点 figures/site.html。
+"""把 MGKS Explorer、多维分析页与带符号网络页融合为单文件站点 figures/site.html。
 
 结构：
 - 总览首页（KPI、社群缩略网络、模块地图、方法链、边界）
 - 正文图谱 / 双视角 / 动力学 / 谱系 / 反事实 / 验证（来自 mgks_explorer.html）
-- 关系强度 v3 / 后四十回 / 脂批分层 / 外部研究（来自 analysis_v2.html）
+- 关系强度 / 后四十回 / 脂批分层 / 外部研究（来自 analysis_v2.html）
+- 带符号网络：敌友双属性 + Heider 平衡 + LLM 边极性（来自 signed_network.html）
 
 实现要点：
-- 保留两个原页面的 DOM 与脚本，脚本各自 IIFE 隔离；
-- 分析页 CSS 全部作用域到 #suite-analysis，避免与 Explorer 的全局样式冲突；
-- 统一路由：#home / #graph / #dual / … / #rel / #cont / #layers / #lit。
+- 保留三个原页面的 DOM 与脚本，脚本各自 IIFE 隔离；
+- 分析页 CSS 作用域到 #suite-analysis、带符号网络 CSS 作用域到 #suite-signed，
+  避免与 Explorer 的全局样式冲突（另加泄漏重置）；
+- 统一路由：#home / #graph / #dual / … / #rel / #cont / #layers / #lit / #signed。
 """
 import re
 from pathlib import Path
@@ -127,23 +129,36 @@ def build():
         + "\nwindow.ANALYSIS = { activate: activate, data: DATA };\n})();"
     )
 
+    signed = read("signed_network.html")
+    sg_css = scope_css(extract_style(signed), "#suite-signed")
+    sg_main = re.search(r'<body>([\s\S]*?)<script id="sdata"', signed).group(1)
+    sg_json = re.search(
+        r'<script id="sdata" type="application/json">([\s\S]*?)</script>', signed
+    ).group(1)
+    sg_script = re.search(r"<script>\n([\s\S]*?)</script>\s*</body>", signed).group(1)
+
     html = (
         SHELL.replace("__EX_CSS__", ex_css)
         .replace("__AN_CSS__", an_css)
+        .replace("__SG_CSS__", sg_css)
         .replace("__SHELL_CSS__", SHELL_CSS)
         .replace("__SITE_JS__", SITE_JS)
         .replace("__EX_MAIN__", ex_main)
         .replace("__EX_TOOLTIP__", ex_tooltip)
         .replace("__AN_MAIN__", an_main)
+        .replace("__SG_MAIN__", sg_main)
         .replace("__MGKS_JSON__", mgks_json)
+        .replace("__SG_JSON__", sg_json)
         .replace("__EX_SCRIPT__", ex_script)
         .replace("__AN_SCRIPT__", an_script)
+        .replace("__SG_SCRIPT__", sg_script)
     )
     out = FIG / "site.html"
     out.write_text(html, encoding="utf-8")
     print("wrote", out, f"{out.stat().st_size/1024:.1f} KB")
-    print("explorer main chars", len(ex_main), "| analysis main chars", len(an_main))
-    print("scoped analysis css chars", len(an_css))
+    print("explorer main chars", len(ex_main), "| analysis main chars", len(an_main),
+          "| signed main chars", len(sg_main))
+    print("scoped analysis css chars", len(an_css), "| scoped signed css chars", len(sg_css))
 
 
 # ---------------------------------------------------------------- 站点模板
@@ -160,6 +175,9 @@ __EX_CSS__
 __AN_CSS__
 </style>
 <style>
+__SG_CSS__
+</style>
+<style>
 __SHELL_CSS__
 </style>
 </head>
@@ -173,7 +191,7 @@ __SHELL_CSS__
         <h1 class="site-title">红楼梦社会网络研究台</h1>
         <div class="site-sub">HONGLOUMENG SOCIAL NETWORK LAB · 正文 × 脂批 × 续书</div>
       </div>
-      <div class="site-head-meta">80 人 · 5,141 事件 · 4,054 条批语 · seed 20261212</div>
+      <div class="site-head-meta">80 人 · 4,953 事件 · 4,054 条批语 · seed 20261212</div>
     </div>
     <nav class="site-nav" id="site-nav">
       <button data-view="home" class="active">总览</button>
@@ -186,10 +204,12 @@ __SHELL_CSS__
       <button data-view="counterfactual">反事实</button>
       <button data-view="validation">验证</button>
       <span class="grp"></span>
-      <button data-view="rel">关系强度 v3</button>
+      <button data-view="rel">关系强度</button>
       <button data-view="cont">后四十回</button>
       <button data-view="layers">脂批分层</button>
       <button data-view="lit">外部研究</button>
+      <span class="grp"></span>
+      <button data-view="signed">带符号网络</button>
     </nav>
   </div>
 </div>
@@ -217,11 +237,11 @@ __SHELL_CSS__
 
   <section class="site-kpis">
     <div class="site-kpi"><div class="k">人物固定表</div><div class="v" id="kpi-chars">80</div><div class="s">30 核心 + 50 扩展</div></div>
-    <div class="site-kpi"><div class="k">二元事件</div><div class="v" id="kpi-events">5,141</div><div class="s" id="kpi-events-sub">對話 4,822 · 衝突 134 · 贈予/傳話 143 · 幫助/合作 42</div></div>
-    <div class="site-kpi"><div class="k">关系对 / 边</div><div class="v" id="kpi-pairs">439</div><div class="s">单元去重后的书级边</div></div>
+    <div class="site-kpi"><div class="k">二元事件</div><div class="v" id="kpi-events">4,953</div><div class="s" id="kpi-events-sub">對話 4,610 · 衝突 154 · 贈予/傳話 140 · 幫助/合作 49</div></div>
+    <div class="site-kpi"><div class="k">关系对 / 边</div><div class="v" id="kpi-pairs">401</div><div class="s">单元去重后的书级边</div></div>
     <div class="site-kpi"><div class="k">脂批</div><div class="v">4,054</div><div class="s">甲戌 / 庚辰 / 蒙府 / 其他</div></div>
-    <div class="site-kpi"><div class="k">共识社群</div><div class="v" id="kpi-groups">5</div><div class="s" id="kpi-groups-sub">模块度 0.2589 · 置换 p=0.002</div></div>
-    <div class="site-kpi"><div class="k">续书 81–120 事件</div><div class="v" id="kpi-cont">2,290</div><div class="s" id="kpi-cont-sub">62 / 80 人活跃 · 不并入前八十回</div></div>
+    <div class="site-kpi"><div class="k">共识社群</div><div class="v" id="kpi-groups">7</div><div class="s" id="kpi-groups-sub">模块度 0.2736 · 置换 p=0.002</div></div>
+    <div class="site-kpi"><div class="k">续书 81–120 事件</div><div class="v" id="kpi-cont">2,389</div><div class="s" id="kpi-cont-sub">62 / 80 人活跃 · 不并入前八十回</div></div>
   </section>
 
   <div class="site-section-head"><span class="no">00 · RESEARCH LOGIC</span><h2>问题、主张与证据等级</h2><div class="line"></div></div>
@@ -229,28 +249,28 @@ __SHELL_CSS__
   <section class="site-logic-grid">
     <button class="site-mod site-claim" data-goto="dual">
       <span class="no">主张 1 · 主结果</span><h3>双视角共享核心，但关注分配不同</h3>
-      <p>正文度与批语关注的百分位相关 ρ=0.7506（p&lt;0.001），机会校正后 0.5754（p=0.0009）；两层边集 Jaccard 仅 0.2736。</p>
-      <span class="metric">ρ 0.7506 → 校正 0.5754</span><span class="go">看双视角对照 →</span>
+      <p>正文度与批语关注的百分位相关：核心 30 人 ρ=0.7506（p&lt;0.001）、机会校正后 0.5754；宽口径 66 人 ρ=0.6509（校正 p=0.001）；两层边集 Jaccard 仅 0.2736。</p>
+      <span class="metric">ρ 0.7506 / 0.6509 → 校正 0.5754</span><span class="go">看双视角对照 →</span>
     </button>
     <button class="site-mod site-claim" data-goto="rel">
       <span class="no">主张 2 · 稳健性 + 负结果</span><h3>关系排序稳定，但不主张“真实强度”</h3>
-      <p>类型加权 AUC 0.7804，综合分 0.7807（基本持平，无实质增益）；奇偶回拆分 ρ=0.6134；30-seed 共识 5 群，模块度 0.2589（p=0.002）。</p>
-      <span class="metric">AUC 0.7804 / 0.7807 · 5 群</span><span class="go">看关系强度 v3 →</span>
+      <p>类型加权 AUC 0.7442，综合分 0.7416（基本持平，无实质增益）；奇偶回拆分 ρ=0.5384；30-seed 共识 7 群，模块度 0.2736（p=0.002）。</p>
+      <span class="metric">AUC 0.7442 / 0.7416 · 7 群</span><span class="go">看关系强度 →</span>
     </button>
     <button class="site-mod site-claim" data-goto="cont">
       <span class="no">主张 3 · 探索 / 边界</span><h3>时间与版本层：方向可用，幅度克制</h3>
-      <p>严格回测只支持方向（命中 0.71，水平 ρ≈0）；脂批同回目带内相关低至 0.15；81–120 独立层社群 ARI 0.1014。</p>
-      <span class="metric">方向 0.71 · ARI 0.1014</span><span class="go">看后四十回与分层 →</span>
+      <p>严格回测只支持方向（命中 0.708，水平 ρ≈0）；脂批同回目带内相关低至 0.15；81–120 独立层社群 ARI 0.1286。</p>
+      <span class="metric">方向 0.708 · ARI 0.1286</span><span class="go">看后四十回与分层 →</span>
     </button>
   </section>
   <div class="site-grade"><b>证据等级</b><span><i class="dot main"></i>主结果：可复现且通过置换/CI</span><span><i class="dot robust"></i>稳健性：多口径方向一致</span><span><i class="dot neg"></i>负结果：未超过基线或明确不成立</span><span><i class="dot exp"></i>探索：小样本/描述性，不作因果</span></div>
-  <div class="site-evidence"><b>证据底座</b><span>人工审计 46 条 52.2%（加权 63.8%）</span><span>受话判定 v3 评估 179 条 75.4%（加权 81.7%）</span><span>LLM 预标注 200 条 69.0%（κ 0.695）</span><span>别名 99/100</span><span>场景 22/24</span></div>
+  <div class="site-evidence"><b>证据底座</b><span>人工审计 46 条 52.2%（加权 63.8%）</span><span>受话判定 v3.2 评估 179 条 strict 78.8%（selective 91.2%）</span><span>随机盲审 160 条 98.12%</span><span>LLM 预标注 200 条 69.0%（κ 0.695）</span><span>别名 99/100 · 场景 22/24</span></div>
 
   <div class="site-section-head"><span class="no">01 · NARRATIVE &amp; COMMENTARY</span><h2>图文双视角</h2><div class="line"></div></div>
   <section class="site-mod-grid two">
     <button class="site-mod" data-goto="graph">
       <span class="no">GRAPH</span><h3>正文图谱</h3>
-      <p>80 人、439 边的事件网络。点击人物进入自我网络，点连边查看“为什么相连”的原文证据；支持 5 回窗口与场景超边。</p>
+      <p>80 人、401 边的事件网络。点击人物进入自我网络，点连边查看“为什么相连”的原文证据；支持 5 回窗口与场景超边。</p>
       <span class="metric">ego · 5 回窗口 · 场景超边</span><span class="go">进入 →</span>
     </button>
     <button class="site-mod" data-goto="dual">
@@ -274,8 +294,8 @@ __SHELL_CSS__
     </button>
     <button class="site-mod" data-goto="counterfactual">
       <span class="no">INTERVENTION</span><h3>反事实</h3>
-      <p>人物与事件干预的回溯验证：方向命中 71%、水平 ρ≈0；只用于方向性推理，不用于幅度预测。</p>
-      <span class="metric">回溯 · 方向 71%</span><span class="go">进入 →</span>
+      <p>人物与事件干预的回溯验证：方向命中 0.708、水平 ρ≈0；只用于方向性推理，不用于幅度预测。</p>
+      <span class="metric">回溯 · 方向 0.708</span><span class="go">进入 →</span>
     </button>
     <button class="site-mod" data-goto="validation">
       <span class="no">VALIDATION</span><h3>验证</h3>
@@ -287,24 +307,29 @@ __SHELL_CSS__
   <div class="site-section-head"><span class="no">03 · MULTI-ANALYSIS</span><h2>多维分析</h2><div class="line"></div></div>
   <section class="site-mod-grid">
     <button class="site-mod" data-goto="rel">
-      <span class="no">RELATION V3</span><h3>关系强度 v3</h3>
-      <p>受话判定 v3（target/hearer 分开、LLM 终审）之上：单元去重、类型加权、重力残差、持续性、多样性、场景与互惠合成；新增跨社群弱连接桥接清单。</p>
-      <span class="metric">AUC 0.7804 / 0.7807 · 5 群 · 桥接 Top8</span><span class="go">进入 →</span>
+      <span class="no">RELATION</span><h3>关系强度</h3>
+      <p>受话判定 v3.2（协议化 LLM 全量复核）之上：单元去重、类型加权、重力残差、持续性、多样性、场景与互惠合成；新增跨社群弱连接桥接清单。</p>
+      <span class="metric">AUC 0.7442 / 0.7416 · 7 群 · 桥接 Top8</span><span class="go">进入 →</span>
     </button>
     <button class="site-mod" data-goto="cont">
       <span class="no">CONTINUATION</span><h3>后四十回</h3>
-      <p>程甲本 81–120 作为独立层：2,290 事件、281 边、62 人活跃；社群 ARI 0.1014，大观园圈解体；绝不与前八十回合并。</p>
-      <span class="metric">度秩 ρ 0.5344 · ARI 0.1014</span><span class="go">进入 →</span>
+      <p>程甲本 81–120 作为独立层（v3.2c）：2,389 事件、244 边、62 人活跃；社群 ARI 0.1286，大观园圈解体；绝不与前八十回合并。</p>
+      <span class="metric">度秩 ρ 0.5383 · ARI 0.1286</span><span class="go">进入 →</span>
     </button>
     <button class="site-mod" data-goto="layers">
       <span class="no">COMMENT LAYERS</span><h3>脂批分层</h3>
       <p>版本层（甲戌/庚辰/蒙府）、批型层（双行/侧批/眉批/回前）与同回目带控制；Beta-Binomial 收缩端点。</p>
-      <span class="metric">版本 ρ 0.52–0.76 · 带内控制</span><span class="go">进入 →</span>
+      <span class="metric">版本 ρ 0.52–0.90 · 带内控制</span><span class="go">进入 →</span>
     </button>
     <button class="site-mod" data-goto="lit">
       <span class="no">EXTERNAL</span><h3>外部研究</h3>
       <p>Fan &amp; Li 2022、陈蕾等 2015、潘欣源 2015、Granovetter 1973：能用什么、不能用什么，以及无金标边界。</p>
       <span class="metric">4 项参照 · 无金标</span><span class="go">进入 →</span>
+    </button>
+    <button class="site-mod" data-goto="signed">
+      <span class="no">SIGNED</span><h3>带符号网络</h3>
+      <p>每条边拆成正向/负向事件两通道：401 对 = 319 纯正 / 8 纯负 / 74 混合；2,703 三角 92.12% 符合 Heider 平衡（p=0.002）；112 对边 LLM 读原文复核极性，与规则层 2-way 一致 80.3%。</p>
+      <span class="metric">平衡 92.12% · 极性 80.3% · 分歧 15</span><span class="go">进入 →</span>
     </button>
   </section>
 
@@ -317,7 +342,7 @@ __SHELL_CSS__
     <div class="site-step"><b>验证与分层</b><span>拆分稳定性、时序 AUC、置换、共识社群、版本/批型分层</span></div>
   </section>
 
-  <div class="site-note"><b>读图边界：</b>没有公开的逐对人物关系金标，所有强度都是“可复核的排序”，不是真实关系潜变量；后四十回的差异同时含作者与底本因素，因此独立呈现；脂批的“甲戌/庚辰/蒙府”是抄本来源，不是写作年代；综合分与纯类型加权基线基本持平（0.7807 vs 0.7804），页面如实保留这一结果；全站（正文图谱、双视角、动力学、谱系、反事实、验证、关系强度、后四十回）均已基于受话判定 v3 事件重算；正文图谱沿用 MGKS 基线社群标签，关系强度页使用 30-seed 共识社群，两处口径不同。受话判定 v3 相对 v2 的边权 Spearman 0.8697、社群 ARI 0.3479——主干稳定，社群边界有重组。</div>
+  <div class="site-note"><b>读图边界：</b>没有公开的逐对人物关系金标，所有强度都是“可复核的排序”，不是真实关系潜变量；后四十回的差异同时含作者与底本因素，因此独立呈现（v3.2c 层，绝不合并）；脂批的“甲戌/庚辰/蒙府”是抄本来源，不是写作年代；综合分与纯类型加权基线基本持平（0.7416 vs 0.7442），页面如实保留这一负结果；带符号网络的规则符号是事件类型初值（多数定号），LLM 极性是第二通道且两者均非人工金标，敌对数高的人物同时是友好事件大户，不读作“坏人”；全站（正文图谱、双视角、动力学、谱系、反事实、验证、关系强度、后四十回、带符号网络）均已基于受话判定 v3.2 事件重算（协议化 LLM 全量复核，needs_llm 0）；正文图谱沿用 MGKS 基线社群标签，关系强度页使用 30-seed 共识社群，两处口径不同。事件层相对上一轮（v3.1→v3.2）结构守门：边权 Spearman 0.9384、社群 ARI 0.7419 通过；对更早基线（v2 / v3.0）社群边界持续重组（ARI 0.3869 / 0.6262），版本演进见研究总结附录 A。</div>
 </div>
 
 <div id="suite-explorer" class="suite-module">
@@ -332,10 +357,15 @@ __AN_MAIN__
 </main>
 </div>
 
+<div id="suite-signed" class="suite-module">
+__SG_MAIN__
+</div>
+
 <div class="site-footer">
   <div class="site-foot-in">
-    <div>《红楼梦》社会网络研究台 · 单文件离线页面 · 由 scripts/22_build_site.py 融合 mgks_explorer.html 与 analysis_v2.html · seed 20261212</div>
+    <div>《红楼梦》社会网络研究台 · 单文件离线页面 · 由 scripts/22_build_site.py 融合 mgks_explorer.html、analysis_v2.html 与 signed_network.html · seed 20261212</div>
     <div class="site-foot-links">
+      <a href="../报告/研究总结_目标方法结果与价值.md">研究总结</a>
       <a href="../报告/关系强度_v2_多分量模型.md">关系强度多分量模型报告</a>
       <a href="../报告/后四十回模式对照.md">后四十回模式对照</a>
       <a href="../报告/脂批分层与NCAG稳健性.md">脂批分层</a>
@@ -345,6 +375,7 @@ __AN_MAIN__
       <a href="../报告/LLM预标注_200条事件.md">LLM 预标注</a>
       <a href="../README.md">README</a>
       <a href="annotation_events.html">200 条事件标注</a>
+      <a href="signed_network.html">带符号网络独立页</a>
       <a href="mgks_explorer.html">旧版 Explorer</a>
       <a href="analysis_v2.html">旧版分析页</a>
     </div>
@@ -357,6 +388,10 @@ __EX_SCRIPT__
 </script>
 <script>
 __AN_SCRIPT__
+</script>
+<script id="sdata" type="application/json">__SG_JSON__</script>
+<script>
+__SG_SCRIPT__
 </script>
 <script>
 __SITE_JS__
@@ -386,6 +421,12 @@ SHELL_CSS = r"""
 #suite-explorer header,#suite-explorer footer{display:none!important}
 /* Explorer 的 .seg 是分段控件，分析页的 .seg 是堆叠条段：重置冲突属性 */
 #suite-analysis .seg{border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}
+/* Signed 模块：隔离 Explorer 全局样式泄漏（sticky header / 竖排 legend / 大写 sub / card 阴影） */
+#suite-signed header{position:static;z-index:auto;background:none;backdrop-filter:none;border-bottom:none}
+#suite-signed .legend{flex-direction:row}
+#suite-signed .sub{text-transform:none}
+#suite-signed .card{box-shadow:none}
+#suite-signed .note{margin:0}
 
 /* ===================== 首页 ===================== */
 .site-home{max-width:1480px;margin:0 auto;padding:34px 26px 80px}
@@ -455,18 +496,22 @@ SITE_JS = r"""
   "use strict";
   var EXPLORER = ["graph","dual","dynamics","spectral","counterfactual","validation"];
   var ANALYSIS = ["rel","cont","layers","lit"];
+  var SIGNED = ["signed"];
   var nav = document.getElementById("site-nav");
   var home = document.getElementById("site-home");
   var ex = document.getElementById("suite-explorer");
   var an = document.getElementById("suite-analysis");
+  var sg = document.getElementById("suite-signed");
 
   function route(view, push){
     if(!view) view = "home";
     var inEx = EXPLORER.indexOf(view) >= 0;
     var inAn = ANALYSIS.indexOf(view) >= 0;
+    var inSg = SIGNED.indexOf(view) >= 0;
     home.style.display = view === "home" ? "" : "none";
     ex.classList.toggle("active", inEx);
     an.classList.toggle("active", inAn);
+    sg.classList.toggle("active", inSg);
     var btns = nav.querySelectorAll("button[data-view]");
     for(var i=0;i<btns.length;i++){
       btns[i].classList.toggle("active", btns[i].dataset.view === view);
@@ -495,7 +540,7 @@ SITE_JS = r"""
   });
 
   var boot = (location.hash || "").replace("#", "");
-  if(EXPLORER.indexOf(boot) < 0 && ANALYSIS.indexOf(boot) < 0) boot = "home";
+  if(EXPLORER.indexOf(boot) < 0 && ANALYSIS.indexOf(boot) < 0 && SIGNED.indexOf(boot) < 0) boot = "home";
   route(boot, false);
 
   /* ---------------- 首页：社群缩略网络 ---------------- */

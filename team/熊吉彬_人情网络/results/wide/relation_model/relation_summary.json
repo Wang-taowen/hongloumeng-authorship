@@ -1,7 +1,7 @@
 {
   "meta": {
-    "n_pairs": 411,
-    "n_events": 4735,
+    "n_pairs": 401,
+    "n_events": 4953,
     "formula": "relation_strength = log1p(type_weighted) × (0.35 + 0.30·spec01 + 0.10·persist01 + 0.10·diversity01 + 0.10·scene01 + 0.05·mutuality)",
     "type_weights": {
       "對話": 1.0,
@@ -16,562 +16,594 @@
   },
   "concentration": {
     "raw_events": {
-      "gini": 0.6691,
-      "top10_share": 0.2693,
-      "top20_share": 0.389
+      "gini": 0.6654,
+      "top10_share": 0.2742,
+      "top20_share": 0.3893
     },
     "type_weighted": {
-      "gini": 0.621,
-      "top10_share": 0.2612,
-      "top20_share": 0.3784
+      "gini": 0.6263,
+      "top10_share": 0.2678,
+      "top20_share": 0.3854
     },
     "relation_strength": {
-      "gini": 0.3477,
-      "top10_share": 0.0807,
-      "top20_share": 0.145
+      "gini": 0.326,
+      "top10_share": 0.0763,
+      "top20_share": 0.1383
     }
   },
   "stability": {
     "odd_even": {
-      "n_common_pairs": 134,
-      "spearman_raw_events": 0.5029,
+      "n_common_pairs": 137,
+      "spearman_raw_events": 0.4825,
       "top20_overlap_raw_events": 10,
-      "spearman_type_weighted": 0.5412,
-      "top20_overlap_type_weighted": 11,
-      "spearman_spec01": 0.571,
+      "spearman_type_weighted": 0.5522,
+      "top20_overlap_type_weighted": 13,
+      "spearman_spec01": 0.5524,
       "top20_overlap_spec01": 6,
-      "spearman_relation_strength": 0.5389,
-      "top20_overlap_relation_strength": 12
+      "spearman_relation_strength": 0.5384,
+      "top20_overlap_relation_strength": 11
     },
     "half_40": {
-      "n_common_pairs": 99,
-      "spearman_raw_events": 0.5537,
-      "top20_overlap_raw_events": 11,
-      "spearman_type_weighted": 0.5185,
+      "n_common_pairs": 100,
+      "spearman_raw_events": 0.529,
+      "top20_overlap_raw_events": 10,
+      "spearman_type_weighted": 0.5033,
       "top20_overlap_type_weighted": 11,
-      "spearman_spec01": 0.557,
-      "top20_overlap_spec01": 9,
-      "spearman_relation_strength": 0.4934,
-      "top20_overlap_relation_strength": 11
+      "spearman_spec01": 0.5725,
+      "top20_overlap_spec01": 6,
+      "spearman_relation_strength": 0.4885,
+      "top20_overlap_relation_strength": 12
     }
   },
   "temporal_holdout": {
-    "n_pos": 81,
-    "n_neg": 223,
-    "auc_raw_events": 0.7347,
-    "auc_type_weighted": 0.7396,
-    "auc_spec01": 0.5797,
-    "auc_relation_strength": 0.7385
+    "n_pos": 82,
+    "n_neg": 220,
+    "auc_raw_events": 0.7362,
+    "auc_type_weighted": 0.7442,
+    "auc_spec01": 0.5565,
+    "auc_relation_strength": 0.7416
   },
   "communities": {
     "relation_strength": {
       "tag": "relation_strength",
       "n_nodes": 80,
-      "n_edges": 411,
+      "n_edges": 401,
       "louvain": {
-        "n_communities": 6,
+        "n_communities": 8,
         "sizes": [
-          22,
-          19,
-          16,
-          12,
-          10,
+          25,
+          18,
+          18,
+          11,
+          4,
+          2,
+          1,
           1
         ],
-        "modularity": 0.2627
+        "modularity": 0.2743
       },
       "merged_min4": {
         "n_communities": 5,
         "sizes": [
-          22,
-          20,
-          16,
-          12,
-          10
+          27,
+          18,
+          18,
+          11,
+          6
         ],
-        "modularity": 0.2627
+        "modularity": 0.2725
       },
       "consensus": {
-        "n_communities": 6,
+        "n_communities": 7,
         "sizes": [
-          23,
+          27,
           18,
-          17,
+          16,
           11,
-          10,
+          6,
+          1,
           1
         ],
-        "modularity": 0.2636,
+        "modularity": 0.2736,
         "n_runs": 30,
-        "pairwise_ari_mean": 0.5255,
-        "pairwise_ari_min": 0.2392,
-        "medoid_mean_ari": 0.6033,
-        "medoid_index": 1
+        "pairwise_ari_mean": 0.5461,
+        "pairwise_ari_min": 0.2452,
+        "medoid_mean_ari": 0.6444,
+        "medoid_index": 11
       },
       "significance": {
-        "observed_modularity": 0.2636,
-        "null_mean": 0.2197,
-        "null_sd": 0.0162,
+        "observed_modularity": 0.2736,
+        "null_mean": 0.23,
+        "null_sd": 0.0154,
+        "p_weight_perm": 0.002,
+        "n_perm": 1000
+      },
+      "resolution_sweep": [
+        {
+          "resolution": 0.6,
+          "n_communities": 5,
+          "sizes": [
+            60,
+            16,
+            2,
+            1,
+            1
+          ],
+          "modularity": 0.1197
+        },
+        {
+          "resolution": 0.8,
+          "n_communities": 7,
+          "sizes": [
+            35,
+            30,
+            7,
+            4,
+            2,
+            1,
+            1
+          ],
+          "modularity": 0.2383
+        },
+        {
+          "resolution": 1.0,
+          "n_communities": 8,
+          "sizes": [
+            25,
+            18,
+            18,
+            11,
+            4,
+            2,
+            1,
+            1
+          ],
+          "modularity": 0.2743
+        },
+        {
+          "resolution": 1.2,
+          "n_communities": 9,
+          "sizes": [
+            18,
+            18,
+            14,
+            11,
+            10,
+            5,
+            2,
+            1,
+            1
+          ],
+          "modularity": 0.2602
+        },
+        {
+          "resolution": 1.5,
+          "n_communities": 9,
+          "sizes": [
+            17,
+            16,
+            14,
+            11,
+            10,
+            8,
+            2,
+            1,
+            1
+          ],
+          "modularity": 0.2675
+        },
+        {
+          "resolution": 2.0,
+          "n_communities": 15,
+          "sizes": [
+            10,
+            9,
+            8,
+            8,
+            7,
+            6,
+            6,
+            5,
+            5,
+            5,
+            4,
+            3,
+            2,
+            1,
+            1
+          ],
+          "modularity": 0.202
+        }
+      ],
+      "ari_vs_baseline": 0.4681,
+      "nmi_vs_baseline": 0.5602
+    },
+    "type_weighted": {
+      "tag": "type_weighted",
+      "n_nodes": 80,
+      "n_edges": 401,
+      "louvain": {
+        "n_communities": 7,
+        "sizes": [
+          35,
+          25,
+          9,
+          7,
+          2,
+          1,
+          1
+        ],
+        "modularity": 0.3102
+      },
+      "merged_min4": {
+        "n_communities": 4,
+        "sizes": [
+          37,
+          27,
+          9,
+          7
+        ],
+        "modularity": 0.3086
+      },
+      "consensus": {
+        "n_communities": 7,
+        "sizes": [
+          32,
+          23,
+          14,
+          7,
+          2,
+          1,
+          1
+        ],
+        "modularity": 0.3111,
+        "n_runs": 30,
+        "pairwise_ari_mean": 0.8485,
+        "pairwise_ari_min": 0.5851,
+        "medoid_mean_ari": 0.8958,
+        "medoid_index": 5
+      },
+      "significance": {
+        "observed_modularity": 0.3111,
+        "null_mean": 0.174,
+        "null_sd": 0.0503,
         "p_weight_perm": 0.005,
         "n_perm": 1000
       },
       "resolution_sweep": [
         {
           "resolution": 0.6,
-          "n_communities": 4,
+          "n_communities": 5,
           "sizes": [
-            40,
-            37,
+            47,
+            29,
             2,
+            1,
             1
           ],
-          "modularity": 0.2235
+          "modularity": 0.2849
         },
         {
           "resolution": 0.8,
-          "n_communities": 5,
+          "n_communities": 6,
           "sizes": [
-            35,
-            24,
-            18,
+            44,
+            25,
+            7,
             2,
+            1,
             1
           ],
-          "modularity": 0.243
+          "modularity": 0.3024
         },
         {
           "resolution": 1.0,
-          "n_communities": 6,
+          "n_communities": 7,
           "sizes": [
-            22,
-            19,
-            16,
-            12,
-            10,
+            35,
+            25,
+            9,
+            7,
+            2,
+            1,
             1
           ],
-          "modularity": 0.2627
+          "modularity": 0.3102
         },
         {
           "resolution": 1.2,
-          "n_communities": 7,
+          "n_communities": 8,
           "sizes": [
-            18,
-            17,
-            14,
-            14,
-            9,
-            7,
+            29,
+            19,
+            11,
+            8,
+            6,
+            5,
+            1,
             1
           ],
-          "modularity": 0.2532
+          "modularity": 0.3034
         },
         {
           "resolution": 1.5,
-          "n_communities": 9,
+          "n_communities": 10,
           "sizes": [
-            18,
-            14,
-            11,
-            9,
-            7,
-            7,
+            21,
+            12,
+            10,
+            10,
+            10,
             7,
             6,
+            2,
+            1,
             1
           ],
-          "modularity": 0.2401
+          "modularity": 0.2455
         },
         {
           "resolution": 2.0,
           "n_communities": 13,
           "sizes": [
-            10,
-            10,
-            9,
-            8,
-            8,
-            7,
-            6,
-            5,
-            4,
-            4,
-            4,
-            4,
-            1
-          ],
-          "modularity": 0.196
-        }
-      ],
-      "ari_vs_baseline": 0.4932,
-      "nmi_vs_baseline": 0.5889
-    },
-    "type_weighted": {
-      "tag": "type_weighted",
-      "n_nodes": 80,
-      "n_edges": 411,
-      "louvain": {
-        "n_communities": 5,
-        "sizes": [
-          36,
-          26,
-          15,
-          2,
-          1
-        ],
-        "modularity": 0.2973
-      },
-      "merged_min4": {
-        "n_communities": 3,
-        "sizes": [
-          36,
-          29,
-          15
-        ],
-        "modularity": 0.2955
-      },
-      "consensus": {
-        "n_communities": 6,
-        "sizes": [
-          29,
-          26,
-          15,
-          7,
-          2,
-          1
-        ],
-        "modularity": 0.3043,
-        "n_runs": 30,
-        "pairwise_ari_mean": 0.853,
-        "pairwise_ari_min": 0.6162,
-        "medoid_mean_ari": 0.9069,
-        "medoid_index": 1
-      },
-      "significance": {
-        "observed_modularity": 0.3043,
-        "null_mean": 0.1905,
-        "null_sd": 0.0498,
-        "p_weight_perm": 0.014,
-        "n_perm": 1000
-      },
-      "resolution_sweep": [
-        {
-          "resolution": 0.6,
-          "n_communities": 4,
-          "sizes": [
-            39,
-            38,
-            2,
-            1
-          ],
-          "modularity": 0.2798
-        },
-        {
-          "resolution": 0.8,
-          "n_communities": 6,
-          "sizes": [
-            30,
-            29,
-            12,
-            6,
-            2,
-            1
-          ],
-          "modularity": 0.2999
-        },
-        {
-          "resolution": 1.0,
-          "n_communities": 5,
-          "sizes": [
-            36,
-            26,
             15,
-            2,
-            1
-          ],
-          "modularity": 0.2973
-        },
-        {
-          "resolution": 1.2,
-          "n_communities": 7,
-          "sizes": [
-            30,
-            19,
+            10,
             10,
             8,
             7,
-            5,
-            1
-          ],
-          "modularity": 0.2982
-        },
-        {
-          "resolution": 1.5,
-          "n_communities": 8,
-          "sizes": [
-            23,
-            14,
-            11,
-            9,
-            9,
-            7,
-            6,
-            1
-          ],
-          "modularity": 0.2546
-        },
-        {
-          "resolution": 2.0,
-          "n_communities": 12,
-          "sizes": [
-            12,
-            11,
-            10,
-            9,
-            9,
             7,
             6,
             5,
             5,
             3,
             2,
+            1,
             1
           ],
-          "modularity": 0.2038
+          "modularity": 0.2155
         }
       ],
-      "ari_vs_baseline": 0.8044,
-      "nmi_vs_baseline": 0.7815
+      "ari_vs_baseline": 0.7129,
+      "nmi_vs_baseline": 0.7373
     },
     "specificity": {
       "tag": "specificity",
       "n_nodes": 80,
-      "n_edges": 411,
+      "n_edges": 401,
       "louvain": {
-        "n_communities": 6,
+        "n_communities": 7,
         "sizes": [
-          19,
-          17,
-          16,
+          22,
+          18,
           14,
-          13,
+          14,
+          10,
+          1,
           1
         ],
-        "modularity": 0.2854
+        "modularity": 0.3082
       },
       "merged_min4": {
         "n_communities": 5,
         "sizes": [
-          19,
-          17,
-          16,
-          15,
-          13
+          24,
+          18,
+          14,
+          14,
+          10
         ],
-        "modularity": 0.2854
+        "modularity": 0.3082
       },
       "consensus": {
         "n_communities": 7,
         "sizes": [
+          21,
           19,
-          17,
           15,
-          13,
-          9,
-          6,
+          15,
+          8,
+          1,
           1
         ],
-        "modularity": 0.2821,
+        "modularity": 0.2997,
         "n_runs": 30,
-        "pairwise_ari_mean": 0.4572,
-        "pairwise_ari_min": 0.1983,
-        "medoid_mean_ari": 0.5481,
-        "medoid_index": 6
+        "pairwise_ari_mean": 0.5496,
+        "pairwise_ari_min": 0.2523,
+        "medoid_mean_ari": 0.6302,
+        "medoid_index": 7
       },
       "significance": {
-        "observed_modularity": 0.2821,
-        "null_mean": 0.2391,
-        "null_sd": 0.0052,
+        "observed_modularity": 0.2997,
+        "null_mean": 0.2533,
+        "null_sd": 0.0058,
         "p_weight_perm": 0.001,
         "n_perm": 1000
       },
       "resolution_sweep": [
         {
           "resolution": 0.6,
-          "n_communities": 4,
+          "n_communities": 5,
           "sizes": [
-            44,
-            33,
+            46,
+            30,
             2,
+            1,
             1
           ],
-          "modularity": 0.2132
+          "modularity": 0.2286
         },
         {
           "resolution": 0.8,
-          "n_communities": 4,
+          "n_communities": 7,
           "sizes": [
-            35,
-            29,
-            15,
+            36,
+            18,
+            13,
+            9,
+            2,
+            1,
             1
           ],
-          "modularity": 0.2524
+          "modularity": 0.2792
         },
         {
           "resolution": 1.0,
-          "n_communities": 6,
+          "n_communities": 7,
           "sizes": [
-            19,
-            17,
-            16,
+            22,
+            18,
             14,
-            13,
+            14,
+            10,
+            1,
             1
           ],
-          "modularity": 0.2854
+          "modularity": 0.3082
         },
         {
           "resolution": 1.2,
-          "n_communities": 7,
+          "n_communities": 10,
           "sizes": [
-            19,
-            15,
+            16,
+            13,
             13,
             12,
-            11,
-            9,
+            8,
+            8,
+            5,
+            3,
+            1,
             1
           ],
-          "modularity": 0.2755
+          "modularity": 0.2813
         },
         {
           "resolution": 1.5,
           "n_communities": 12,
           "sizes": [
             12,
+            12,
             10,
             9,
-            9,
             8,
-            7,
-            7,
+            8,
             6,
             5,
+            5,
             3,
-            3,
+            1,
             1
           ],
-          "modularity": 0.2437
+          "modularity": 0.2641
         },
         {
           "resolution": 2.0,
           "n_communities": 14,
           "sizes": [
-            10,
-            10,
+            11,
+            11,
+            9,
+            8,
             7,
             7,
             6,
             6,
-            6,
-            5,
-            5,
-            5,
             4,
-            4,
-            4,
+            3,
+            3,
+            3,
+            1,
             1
           ],
-          "modularity": 0.2285
+          "modularity": 0.2537
         }
       ],
-      "ari_vs_baseline": 0.3559,
-      "nmi_vs_baseline": 0.5166
+      "ari_vs_baseline": 0.3541,
+      "nmi_vs_baseline": 0.4718
     }
   },
   "community_labels": {
     "relation_strength": [
-      0,
-      4,
-      4,
-      1,
-      1,
-      1,
-      0,
-      0,
-      3,
-      4,
-      3,
-      3,
-      3,
-      3,
-      4,
-      3,
-      1,
-      2,
-      1,
-      1,
-      4,
-      4,
-      4,
-      1,
-      2,
-      2,
-      0,
-      3,
-      4,
-      1,
-      1,
-      1,
-      1,
-      0,
-      1,
-      2,
-      1,
-      2,
-      2,
-      2,
-      4,
-      4,
-      1,
-      1,
-      0,
-      4,
-      4,
-      1,
-      0,
-      0,
-      0,
-      4,
-      3,
-      4,
-      4,
-      0,
-      0,
-      0,
-      1,
-      0,
-      2,
-      0,
-      3,
-      1,
-      3,
-      1,
-      0,
-      2,
-      3,
-      2,
-      4,
-      4,
-      1,
       5,
       0,
       0,
       1,
       1,
       1,
-      0
+      5,
+      5,
+      4,
+      0,
+      4,
+      4,
+      1,
+      4,
+      0,
+      4,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      2,
+      2,
+      3,
+      4,
+      0,
+      1,
+      1,
+      1,
+      1,
+      5,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      0,
+      0,
+      1,
+      1,
+      5,
+      0,
+      0,
+      1,
+      5,
+      5,
+      1,
+      0,
+      4,
+      0,
+      0,
+      5,
+      5,
+      5,
+      4,
+      5,
+      2,
+      5,
+      4,
+      1,
+      4,
+      1,
+      5,
+      2,
+      4,
+      1,
+      0,
+      0,
+      0,
+      6,
+      5,
+      5,
+      1,
+      1,
+      1,
+      5
     ],
     "type_weighted": [
       0,
@@ -584,70 +616,70 @@
       0,
       1,
       0,
-      2,
-      2,
-      1,
-      2,
-      0,
-      1,
-      1,
-      2,
-      1,
-      1,
-      0,
-      3,
-      3,
-      1,
-      2,
-      2,
-      0,
-      1,
-      0,
-      1,
-      1,
-      1,
-      1,
-      0,
-      1,
-      2,
-      1,
-      2,
-      4,
-      4,
-      0,
-      0,
-      1,
-      1,
-      0,
-      3,
-      3,
-      1,
-      0,
-      0,
-      1,
-      0,
-      2,
-      0,
-      0,
-      0,
-      0,
-      2,
-      1,
-      0,
-      2,
-      2,
-      1,
-      1,
-      2,
-      1,
-      0,
-      2,
-      1,
-      2,
-      3,
-      3,
-      3,
       5,
+      5,
+      1,
+      5,
+      0,
+      1,
+      1,
+      5,
+      1,
+      1,
+      0,
+      2,
+      2,
+      1,
+      5,
+      5,
+      3,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      5,
+      1,
+      5,
+      4,
+      4,
+      0,
+      0,
+      1,
+      1,
+      0,
+      2,
+      2,
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      5,
+      1,
+      0,
+      5,
+      5,
+      1,
+      1,
+      5,
+      1,
+      0,
+      5,
+      1,
+      5,
+      2,
+      2,
+      2,
+      6,
       0,
       0,
       1,
@@ -656,174 +688,175 @@
       0
     ],
     "specificity": [
+      5,
+      3,
+      3,
       4,
+      4,
+      0,
+      5,
+      5,
+      5,
       3,
       3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      4,
       0,
-      0,
+      4,
+      4,
       1,
       1,
+      1,
       4,
-      5,
-      3,
-      5,
-      5,
-      5,
-      5,
-      3,
-      5,
+      0,
       0,
       2,
+      3,
+      5,
+      4,
       0,
-      5,
-      3,
-      3,
-      3,
-      5,
-      1,
-      1,
+      4,
       4,
       5,
-      3,
-      0,
-      0,
-      0,
+      4,
       0,
       4,
       0,
-      2,
-      0,
-      2,
-      2,
-      2,
-      3,
-      3,
       0,
       0,
-      4,
-      3,
-      3,
-      0,
-      4,
-      1,
-      0,
-      3,
-      5,
       3,
       3,
       4,
       4,
       5,
       1,
+      1,
       4,
-      1,
-      1,
+      5,
+      5,
+      4,
+      5,
+      3,
+      5,
+      5,
       5,
       5,
       5,
       0,
-      4,
-      1,
       5,
-      2,
-      3,
+      0,
+      0,
       3,
       0,
+      5,
+      4,
+      5,
+      0,
+      3,
+      0,
+      1,
+      1,
+      1,
       6,
+      5,
+      5,
       4,
       4,
-      0,
-      0,
-      0,
-      4
+      4,
+      5
     ]
   },
   "type_layers": {
     "對話": {
-      "n_edges": 389,
-      "n_communities": 6,
+      "n_edges": 377,
+      "n_communities": 9,
       "sizes": [
-        30,
-        26,
-        16,
-        5,
-        2,
+        27,
+        22,
+        12,
+        7,
+        6,
+        3,
+        1,
+        1,
         1
       ],
-      "modularity": 0.3019,
+      "modularity": 0.3133,
       "top_edges": [
         {
           "pair": [
             "賈寶玉",
             "林黛玉"
           ],
-          "weight": 136.53
+          "weight": 195.1
         },
         {
           "pair": [
             "賈寶玉",
             "襲人"
           ],
-          "weight": 101.41
+          "weight": 145.93
         },
         {
           "pair": [
             "賈母",
             "王熙鳳"
           ],
-          "weight": 61.85
+          "weight": 88.82
         },
         {
           "pair": [
             "薛寶釵",
             "賈寶玉"
           ],
-          "weight": 55.58
+          "weight": 72.13
         },
         {
           "pair": [
             "賈寶玉",
             "晴雯"
           ],
-          "weight": 48.15
+          "weight": 65.68
         },
         {
           "pair": [
             "林黛玉",
             "史湘雲"
           ],
-          "weight": 44.44
-        },
-        {
-          "pair": [
-            "平兒",
-            "王熙鳳"
-          ],
-          "weight": 43.54
+          "weight": 60.52
         },
         {
           "pair": [
             "薛寶釵",
             "林黛玉"
           ],
-          "weight": 39.35
+          "weight": 57.37
+        },
+        {
+          "pair": [
+            "平兒",
+            "王熙鳳"
+          ],
+          "weight": 55.09
         }
       ]
     },
     "衝突": {
-      "n_edges": 77,
-      "n_communities": 36,
+      "n_edges": 82,
+      "n_communities": 34,
       "sizes": [
-        17,
-        12,
-        7,
-        7,
+        14,
+        13,
+        11,
+        6,
         4,
         2,
         2,
-        1,
-        1,
-        1,
+        2,
         1,
         1,
         1,
@@ -851,28 +884,49 @@
         1,
         1
       ],
-      "modularity": 0.5357,
+      "modularity": 0.5645,
       "top_edges": [
+        {
+          "pair": [
+            "賈寶玉",
+            "襲人"
+          ],
+          "weight": 16.04
+        },
         {
           "pair": [
             "賈寶玉",
             "林黛玉"
           ],
-          "weight": 12.0
+          "weight": 15.0
         },
         {
           "pair": [
             "賈寶玉",
             "賈政"
           ],
-          "weight": 9.9
+          "weight": 13.5
         },
         {
           "pair": [
-            "賈寶玉",
-            "襲人"
+            "平兒",
+            "王熙鳳"
           ],
-          "weight": 7.82
+          "weight": 6.0
+        },
+        {
+          "pair": [
+            "王熙鳳",
+            "尤氏"
+          ],
+          "weight": 5.54
+        },
+        {
+          "pair": [
+            "板兒",
+            "劉姥姥"
+          ],
+          "weight": 4.5
         },
         {
           "pair": [
@@ -883,43 +937,26 @@
         },
         {
           "pair": [
-            "板兒",
-            "劉姥姥"
-          ],
-          "weight": 3.9
-        },
-        {
-          "pair": [
-            "平兒",
-            "王熙鳳"
-          ],
-          "weight": 3.9
-        },
-        {
-          "pair": [
             "賈璉",
             "王熙鳳"
           ],
-          "weight": 3.9
-        },
-        {
-          "pair": [
-            "平兒",
-            "鴛鴦"
-          ],
-          "weight": 3.2
+          "weight": 4.5
         }
       ]
     },
     "贈予/傳話": {
-      "n_edges": 88,
-      "n_communities": 30,
+      "n_edges": 82,
+      "n_communities": 34,
       "sizes": [
-        17,
+        15,
         13,
-        13,
-        8,
+        12,
+        6,
         4,
+        2,
+        1,
+        1,
+        1,
         1,
         1,
         1,
@@ -946,7 +983,7 @@
         1,
         1
       ],
-      "modularity": 0.4209,
+      "modularity": 0.436,
       "top_edges": [
         {
           "pair": [
@@ -957,6 +994,34 @@
         },
         {
           "pair": [
+            "賈母",
+            "王夫人"
+          ],
+          "weight": 7.0
+        },
+        {
+          "pair": [
+            "賈寶玉",
+            "晴雯"
+          ],
+          "weight": 6.09
+        },
+        {
+          "pair": [
+            "平兒",
+            "王熙鳳"
+          ],
+          "weight": 5.6
+        },
+        {
+          "pair": [
+            "賈寶玉",
+            "賈政"
+          ],
+          "weight": 5.6
+        },
+        {
+          "pair": [
             "賈寶玉",
             "王夫人"
           ],
@@ -964,60 +1029,31 @@
         },
         {
           "pair": [
-            "賈母",
-            "王夫人"
-          ],
-          "weight": 4.48
-        },
-        {
-          "pair": [
-            "賈寶玉",
-            "晴雯"
-          ],
-          "weight": 4.31
-        },
-        {
-          "pair": [
-            "王夫人",
-            "王熙鳳"
-          ],
-          "weight": 4.2
-        },
-        {
-          "pair": [
             "賈寶玉",
             "襲人"
           ],
-          "weight": 4.2
+          "weight": 4.69
         },
         {
           "pair": [
-            "林黛玉",
-            "香菱"
-          ],
-          "weight": 4.2
-        },
-        {
-          "pair": [
-            "賈璉",
-            "賈赦"
+            "賈寶玉",
+            "賈母"
           ],
           "weight": 4.2
         }
       ]
     },
     "幫助/合作": {
-      "n_edges": 33,
-      "n_communities": 56,
+      "n_edges": 34,
+      "n_communities": 55,
       "sizes": [
         8,
         7,
-        7,
-        4,
+        6,
+        5,
         2,
         2,
-        1,
-        1,
+        2,
         1,
         1,
         1,
@@ -1067,7 +1103,7 @@
         1,
         1
       ],
-      "modularity": 0.5337,
+      "modularity": 0.5279,
       "top_edges": [
         {
           "pair": [
@@ -1085,6 +1121,20 @@
         },
         {
           "pair": [
+            "平兒",
+            "王熙鳳"
+          ],
+          "weight": 4.22
+        },
+        {
+          "pair": [
+            "賈母",
+            "王熙鳳"
+          ],
+          "weight": 3.6
+        },
+        {
+          "pair": [
             "賈寶玉",
             "賈母"
           ],
@@ -1092,38 +1142,24 @@
         },
         {
           "pair": [
+            "賈寶玉",
+            "麝月"
+          ],
+          "weight": 3.6
+        },
+        {
+          "pair": [
             "賈母",
-            "王夫人"
+            "賈政"
           ],
           "weight": 3.6
-        },
-        {
-          "pair": [
-            "林黛玉",
-            "紫鵑"
-          ],
-          "weight": 3.6
-        },
-        {
-          "pair": [
-            "平兒",
-            "王熙鳳"
-          ],
-          "weight": 3.5
         },
         {
           "pair": [
             "王夫人",
             "賈迎春"
           ],
-          "weight": 1.94
-        },
-        {
-          "pair": [
-            "賈母",
-            "王熙鳳"
-          ],
-          "weight": 1.8
+          "weight": 2.42
         }
       ]
     }
@@ -1134,60 +1170,60 @@
         "賈寶玉",
         "林黛玉"
       ],
-      "raw_events": 317,
-      "type_weighted": 160.93,
-      "spec01": 0.723,
-      "persist": 38,
+      "raw_events": 342,
+      "type_weighted": 222.5,
+      "spec01": 0.725,
+      "persist": 37,
       "scene_shared": 22,
-      "relation_strength": 4.217
+      "relation_strength": 4.461
     },
     {
       "pair": [
         "賈寶玉",
         "襲人"
       ],
-      "raw_events": 239,
-      "type_weighted": 126.03,
-      "spec01": 0.744,
+      "raw_events": 257,
+      "type_weighted": 179.26,
+      "spec01": 0.748,
       "persist": 32,
       "scene_shared": 8,
-      "relation_strength": 3.927
+      "relation_strength": 4.206
     },
     {
       "pair": [
         "賈母",
         "王熙鳳"
       ],
-      "raw_events": 127,
-      "type_weighted": 65.89,
-      "spec01": 0.687,
+      "raw_events": 138,
+      "type_weighted": 93.82,
+      "spec01": 0.703,
       "persist": 25,
       "scene_shared": 20,
-      "relation_strength": 3.294
+      "relation_strength": 3.57
     },
     {
       "pair": [
         "平兒",
         "王熙鳳"
       ],
-      "raw_events": 84,
-      "type_weighted": 55.07,
-      "spec01": 0.765,
-      "persist": 17,
+      "raw_events": 86,
+      "type_weighted": 70.91,
+      "spec01": 0.756,
+      "persist": 19,
       "scene_shared": 4,
-      "relation_strength": 3.156
+      "relation_strength": 3.352
     },
     {
       "pair": [
-        "薛寶釵",
-        "賈寶玉"
+        "賈寶玉",
+        "晴雯"
       ],
-      "raw_events": 93,
-      "type_weighted": 61.48,
-      "spec01": 0.584,
-      "persist": 22,
-      "scene_shared": 17,
-      "relation_strength": 3.092
+      "raw_events": 119,
+      "type_weighted": 73.26,
+      "spec01": 0.741,
+      "persist": 17,
+      "scene_shared": 4,
+      "relation_strength": 3.273
     },
     {
       "pair": [
@@ -1195,119 +1231,119 @@
         "史湘雲"
       ],
       "raw_events": 82,
-      "type_weighted": 46.84,
-      "spec01": 0.803,
-      "persist": 11,
+      "type_weighted": 63.52,
+      "spec01": 0.808,
+      "persist": 12,
       "scene_shared": 12,
-      "relation_strength": 3.023
+      "relation_strength": 3.273
+    },
+    {
+      "pair": [
+        "薛寶釵",
+        "賈寶玉"
+      ],
+      "raw_events": 98,
+      "type_weighted": 78.03,
+      "spec01": 0.569,
+      "persist": 23,
+      "scene_shared": 17,
+      "relation_strength": 3.221
     },
     {
       "pair": [
         "賈母",
         "王夫人"
       ],
-      "raw_events": 57,
-      "type_weighted": 36.48,
-      "spec01": 0.731,
-      "persist": 17,
-      "scene_shared": 29,
-      "relation_strength": 3.002
-    },
-    {
-      "pair": [
-        "賈寶玉",
-        "晴雯"
-      ],
-      "raw_events": 111,
-      "type_weighted": 53.36,
+      "raw_events": 52,
+      "type_weighted": 45.08,
       "spec01": 0.733,
-      "persist": 16,
-      "scene_shared": 4,
-      "relation_strength": 2.999
-    },
-    {
-      "pair": [
-        "王夫人",
-        "王熙鳳"
-      ],
-      "raw_events": 65,
-      "type_weighted": 36.88,
-      "spec01": 0.678,
-      "persist": 19,
-      "scene_shared": 20,
-      "relation_strength": 2.897
-    },
-    {
-      "pair": [
-        "賈寶玉",
-        "賈政"
-      ],
-      "raw_events": 61,
-      "type_weighted": 40.27,
-      "spec01": 0.704,
-      "persist": 7,
-      "scene_shared": 8,
-      "relation_strength": 2.848
+      "persist": 14,
+      "scene_shared": 29,
+      "relation_strength": 3.143
     },
     {
       "pair": [
         "薛寶釵",
         "林黛玉"
       ],
-      "raw_events": 81,
-      "type_weighted": 40.25,
-      "spec01": 0.672,
-      "persist": 23,
+      "raw_events": 90,
+      "type_weighted": 58.87,
+      "spec01": 0.692,
+      "persist": 22,
       "scene_shared": 17,
-      "relation_strength": 2.818
+      "relation_strength": 3.138
     },
     {
       "pair": [
         "賈寶玉",
-        "麝月"
+        "賈政"
       ],
-      "raw_events": 64,
-      "type_weighted": 37.22,
-      "spec01": 0.753,
-      "persist": 11,
-      "scene_shared": 2,
-      "relation_strength": 2.705
+      "raw_events": 56,
+      "type_weighted": 53.17,
+      "spec01": 0.698,
+      "persist": 7,
+      "scene_shared": 8,
+      "relation_strength": 3.061
+    },
+    {
+      "pair": [
+        "王夫人",
+        "王熙鳳"
+      ],
+      "raw_events": 73,
+      "type_weighted": 48.47,
+      "spec01": 0.683,
+      "persist": 20,
+      "scene_shared": 20,
+      "relation_strength": 3.06
     },
     {
       "pair": [
         "王熙鳳",
         "尤氏"
       ],
-      "raw_events": 58,
-      "type_weighted": 31.34,
-      "spec01": 0.734,
-      "persist": 8,
+      "raw_events": 59,
+      "type_weighted": 46.0,
+      "spec01": 0.757,
+      "persist": 9,
       "scene_shared": 9,
-      "relation_strength": 2.677
+      "relation_strength": 3.045
+    },
+    {
+      "pair": [
+        "賈寶玉",
+        "麝月"
+      ],
+      "raw_events": 65,
+      "type_weighted": 51.59,
+      "spec01": 0.761,
+      "persist": 12,
+      "scene_shared": 2,
+      "relation_strength": 2.964
     },
     {
       "pair": [
         "賈璉",
         "王熙鳳"
       ],
-      "raw_events": 72,
-      "type_weighted": 32.59,
-      "spec01": 0.727,
+      "raw_events": 73,
+      "type_weighted": 45.75,
+      "spec01": 0.736,
       "persist": 9,
       "scene_shared": 10,
-      "relation_strength": 2.672
+      "relation_strength": 2.941
     },
     {
       "pair": [
         "賈母",
         "薛姨媽"
       ],
-      "raw_events": 45,
-      "type_weighted": 28.29,
-      "spec01": 0.787,
-      "persist": 13,
+      "raw_events": 51,
+      "type_weighted": 40.12,
+      "spec01": 0.801,
+      "persist": 14,
       "scene_shared": 9,
-      "relation_strength": 2.651
+      "relation_strength": 2.903
     }
   ],
   "top_raw": [
@@ -1316,72 +1352,84 @@
         "賈寶玉",
         "林黛玉"
       ],
-      "raw_events": 317,
-      "type_weighted": 160.93,
-      "spec01": 0.723,
-      "persist": 38,
+      "raw_events": 342,
+      "type_weighted": 222.5,
+      "spec01": 0.725,
+      "persist": 37,
       "scene_shared": 22,
-      "relation_strength": 4.217
+      "relation_strength": 4.461
     },
     {
       "pair": [
         "賈寶玉",
         "襲人"
       ],
-      "raw_events": 239,
-      "type_weighted": 126.03,
-      "spec01": 0.744,
+      "raw_events": 257,
+      "type_weighted": 179.26,
+      "spec01": 0.748,
       "persist": 32,
       "scene_shared": 8,
-      "relation_strength": 3.927
+      "relation_strength": 4.206
     },
     {
       "pair": [
         "賈母",
         "王熙鳳"
       ],
-      "raw_events": 127,
-      "type_weighted": 65.89,
-      "spec01": 0.687,
+      "raw_events": 138,
+      "type_weighted": 93.82,
+      "spec01": 0.703,
       "persist": 25,
       "scene_shared": 20,
-      "relation_strength": 3.294
+      "relation_strength": 3.57
     },
     {
       "pair": [
         "賈寶玉",
         "晴雯"
       ],
-      "raw_events": 111,
-      "type_weighted": 53.36,
-      "spec01": 0.733,
-      "persist": 16,
+      "raw_events": 119,
+      "type_weighted": 73.26,
+      "spec01": 0.741,
+      "persist": 17,
       "scene_shared": 4,
-      "relation_strength": 2.999
+      "relation_strength": 3.273
     },
     {
       "pair": [
         "薛寶釵",
         "賈寶玉"
       ],
-      "raw_events": 93,
-      "type_weighted": 61.48,
-      "spec01": 0.584,
+      "raw_events": 98,
+      "type_weighted": 78.03,
+      "spec01": 0.569,
+      "persist": 23,
+      "scene_shared": 17,
+      "relation_strength": 3.221
+    },
+    {
+      "pair": [
+        "薛寶釵",
+        "林黛玉"
+      ],
+      "raw_events": 90,
+      "type_weighted": 58.87,
+      "spec01": 0.692,
       "persist": 22,
       "scene_shared": 17,
-      "relation_strength": 3.092
+      "relation_strength": 3.138
     },
     {
       "pair": [
         "平兒",
         "王熙鳳"
       ],
-      "raw_events": 84,
-      "type_weighted": 55.07,
-      "spec01": 0.765,
-      "persist": 17,
+      "raw_events": 86,
+      "type_weighted": 70.91,
+      "spec01": 0.756,
+      "persist": 19,
       "scene_shared": 4,
-      "relation_strength": 3.156
+      "relation_strength": 3.352
     },
     {
       "pair": [
@@ -1389,241 +1437,157 @@
         "史湘雲"
       ],
       "raw_events": 82,
-      "type_weighted": 46.84,
-      "spec01": 0.803,
-      "persist": 11,
+      "type_weighted": 63.52,
+      "spec01": 0.808,
+      "persist": 12,
       "scene_shared": 12,
-      "relation_strength": 3.023
-    },
-    {
-      "pair": [
-        "薛寶釵",
-        "林黛玉"
-      ],
-      "raw_events": 81,
-      "type_weighted": 40.25,
-      "spec01": 0.672,
-      "persist": 23,
-      "scene_shared": 17,
-      "relation_strength": 2.818
-    },
-    {
-      "pair": [
-        "賈璉",
-        "王熙鳳"
-      ],
-      "raw_events": 72,
-      "type_weighted": 32.59,
-      "spec01": 0.727,
-      "persist": 9,
-      "scene_shared": 10,
-      "relation_strength": 2.672
-    },
-    {
-      "pair": [
-        "賈寶玉",
-        "史湘雲"
-      ],
-      "raw_events": 69,
-      "type_weighted": 30.63,
-      "spec01": 0.558,
-      "persist": 13,
-      "scene_shared": 10,
-      "relation_strength": 2.444
+      "relation_strength": 3.273
     },
     {
       "pair": [
         "王夫人",
         "王熙鳳"
       ],
-      "raw_events": 65,
-      "type_weighted": 36.88,
-      "spec01": 0.678,
-      "persist": 19,
+      "raw_events": 73,
+      "type_weighted": 48.47,
+      "spec01": 0.683,
+      "persist": 20,
       "scene_shared": 20,
-      "relation_strength": 2.897
+      "relation_strength": 3.06
+    },
+    {
+      "pair": [
+        "賈璉",
+        "王熙鳳"
+      ],
+      "raw_events": 73,
+      "type_weighted": 45.75,
+      "spec01": 0.736,
+      "persist": 9,
+      "scene_shared": 10,
+      "relation_strength": 2.941
+    },
+    {
+      "pair": [
+        "賈寶玉",
+        "史湘雲"
+      ],
+      "raw_events": 71,
+      "type_weighted": 44.24,
+      "spec01": 0.572,
+      "persist": 13,
+      "scene_shared": 10,
+      "relation_strength": 2.713
     },
     {
       "pair": [
         "賈寶玉",
         "麝月"
       ],
-      "raw_events": 64,
-      "type_weighted": 37.22,
-      "spec01": 0.753,
-      "persist": 11,
+      "raw_events": 65,
+      "type_weighted": 51.59,
+      "spec01": 0.761,
+      "persist": 12,
       "scene_shared": 2,
-      "relation_strength": 2.705
+      "relation_strength": 2.964
     },
     {
       "pair": [
         "賈寶玉",
         "茗煙"
       ],
-      "raw_events": 63,
-      "type_weighted": 24.36,
-      "spec01": 0.766,
+      "raw_events": 62,
+      "type_weighted": 35.37,
+      "spec01": 0.78,
       "persist": 8,
       "scene_shared": 1,
-      "relation_strength": 2.315
-    },
-    {
-      "pair": [
-        "賈寶玉",
-        "賈政"
-      ],
-      "raw_events": 61,
-      "type_weighted": 40.27,
-      "spec01": 0.704,
-      "persist": 7,
-      "scene_shared": 8,
-      "relation_strength": 2.848
+      "relation_strength": 2.599
     },
     {
       "pair": [
         "王熙鳳",
         "尤氏"
       ],
-      "raw_events": 58,
-      "type_weighted": 31.34,
-      "spec01": 0.734,
-      "persist": 8,
+      "raw_events": 59,
+      "type_weighted": 46.0,
+      "spec01": 0.757,
+      "persist": 9,
       "scene_shared": 9,
-      "relation_strength": 2.677
+      "relation_strength": 3.045
+    },
+    {
+      "pair": [
+        "賈寶玉",
+        "賈政"
+      ],
+      "raw_events": 56,
+      "type_weighted": 53.17,
+      "spec01": 0.698,
+      "persist": 7,
+      "scene_shared": 8,
+      "relation_strength": 3.061
     }
   ],
   "top_specific": [
     {
       "pair": [
-        "晴雯",
-        "麝月"
-      ],
-      "raw_events": 34,
-      "type_weighted": 18.03,
-      "spec01": 0.877,
-      "persist": 9,
-      "scene_shared": 0,
-      "relation_strength": 2.121
-    },
-    {
-      "pair": [
         "柳湘蓮",
         "薛蟠"
       ],
-      "raw_events": 32,
-      "type_weighted": 9.06,
-      "spec01": 0.865,
+      "raw_events": 36,
+      "type_weighted": 14.03,
+      "spec01": 0.902,
       "persist": 2,
       "scene_shared": 2,
-      "relation_strength": 1.752
+      "relation_strength": 2.064
     },
     {
       "pair": [
         "賈蓉",
         "賈珍"
       ],
-      "raw_events": 17,
-      "type_weighted": 12.35,
-      "spec01": 0.854,
+      "raw_events": 22,
+      "type_weighted": 19.53,
+      "spec01": 0.901,
       "persist": 7,
       "scene_shared": 12,
-      "relation_strength": 2.077
-    },
-    {
-      "pair": [
-        "夏金桂",
-        "香菱"
-      ],
-      "raw_events": 16,
-      "type_weighted": 7.3,
-      "spec01": 0.849,
-      "persist": 2,
-      "scene_shared": 1,
-      "relation_strength": 1.576
-    },
-    {
-      "pair": [
-        "賈璉",
-        "尤二姐"
-      ],
-      "raw_events": 24,
-      "type_weighted": 10.51,
-      "spec01": 0.845,
-      "persist": 4,
-      "scene_shared": 4,
-      "relation_strength": 1.853
+      "relation_strength": 2.401
     },
     {
       "pair": [
         "馬道婆",
         "趙姨娘"
       ],
-      "raw_events": 21,
-      "type_weighted": 6.25,
-      "spec01": 0.843,
+      "raw_events": 22,
+      "type_weighted": 9.11,
+      "spec01": 0.89,
       "persist": 1,
       "scene_shared": 0,
-      "relation_strength": 1.324
+      "relation_strength": 1.57
     },
     {
       "pair": [
-        "薛蟠",
-        "薛姨媽"
+        "晴雯",
+        "麝月"
       ],
-      "raw_events": 26,
-      "type_weighted": 12.78,
-      "spec01": 0.841,
-      "persist": 5,
-      "scene_shared": 5,
-      "relation_strength": 2.014
-    },
-    {
-      "pair": [
-        "夏金桂",
-        "薛蟠"
-      ],
-      "raw_events": 10,
-      "type_weighted": 7.05,
-      "spec01": 0.835,
-      "persist": 1,
-      "scene_shared": 2,
-      "relation_strength": 1.528
+      "raw_events": 32,
+      "type_weighted": 23.88,
+      "spec01": 0.889,
+      "persist": 8,
+      "scene_shared": 0,
+      "relation_strength": 2.348
     },
     {
       "pair": [
         "賈璉",
-        "賈蓉"
+        "尤二姐"
       ],
-      "raw_events": 22,
-      "type_weighted": 13.07,
-      "spec01": 0.827,
+      "raw_events": 26,
+      "type_weighted": 15.78,
+      "spec01": 0.881,
       "persist": 4,
-      "scene_shared": 8,
-      "relation_strength": 2.094
-    },
-    {
-      "pair": [
-        "劉姥姥",
-        "周瑞家的"
-      ],
-      "raw_events": 19,
-      "type_weighted": 9.85,
-      "spec01": 0.826,
-      "persist": 2,
-      "scene_shared": 0,
-      "relation_strength": 1.595
-    },
-    {
-      "pair": [
-        "李紈",
-        "賈探春"
-      ],
-      "raw_events": 24,
-      "type_weighted": 17.63,
-      "spec01": 0.819,
-      "persist": 9,
-      "scene_shared": 2,
-      "relation_strength": 2.218
+      "scene_shared": 4,
+      "relation_strength": 2.168
     },
     {
       "pair": [
@@ -1631,85 +1595,145 @@
         "甄士隱"
       ],
       "raw_events": 11,
-      "type_weighted": 4.95,
-      "spec01": 0.815,
+      "type_weighted": 7.59,
+      "spec01": 0.879,
       "persist": 1,
       "scene_shared": 0,
-      "relation_strength": 1.165
+      "relation_strength": 1.451
     },
     {
       "pair": [
-        "林黛玉",
-        "紫鵑"
+        "夏金桂",
+        "薛蟠"
       ],
-      "raw_events": 30,
-      "type_weighted": 22.76,
-      "spec01": 0.81,
-      "persist": 8,
+      "raw_events": 12,
+      "type_weighted": 10.16,
+      "spec01": 0.879,
+      "persist": 1,
+      "scene_shared": 2,
+      "relation_strength": 1.825
+    },
+    {
+      "pair": [
+        "薛蟠",
+        "薛姨媽"
+      ],
+      "raw_events": 32,
+      "type_weighted": 20.71,
+      "spec01": 0.877,
+      "persist": 7,
+      "scene_shared": 5,
+      "relation_strength": 2.417
+    },
+    {
+      "pair": [
+        "夏金桂",
+        "香菱"
+      ],
+      "raw_events": 15,
+      "type_weighted": 8.94,
+      "spec01": 0.871,
+      "persist": 2,
       "scene_shared": 1,
-      "relation_strength": 2.362
+      "relation_strength": 1.719
     },
     {
       "pair": [
-        "林黛玉",
-        "史湘雲"
-      ],
-      "raw_events": 82,
-      "type_weighted": 46.84,
-      "spec01": 0.803,
-      "persist": 11,
-      "scene_shared": 12,
-      "relation_strength": 3.023
-    },
-    {
-      "pair": [
-        "秦可卿",
-        "王熙鳳"
+        "劉姥姥",
+        "周瑞家的"
       ],
       "raw_events": 19,
-      "type_weighted": 10.95,
-      "spec01": 0.8,
+      "type_weighted": 14.28,
+      "spec01": 0.856,
+      "persist": 2,
+      "scene_shared": 0,
+      "relation_strength": 1.852
+    },
+    {
+      "pair": [
+        "芳官",
+        "柳五兒"
+      ],
+      "raw_events": 8,
+      "type_weighted": 6.44,
+      "spec01": 0.844,
+      "persist": 2,
+      "scene_shared": 0,
+      "relation_strength": 1.423
+    },
+    {
+      "pair": [
+        "賈璉",
+        "尤三姐"
+      ],
+      "raw_events": 10,
+      "type_weighted": 9.59,
+      "spec01": 0.828,
+      "persist": 2,
+      "scene_shared": 4,
+      "relation_strength": 1.791
+    },
+    {
+      "pair": [
+        "尤二姐",
+        "尤三姐"
+      ],
+      "raw_events": 9,
+      "type_weighted": 6.39,
+      "spec01": 0.828,
       "persist": 3,
+      "scene_shared": 3,
+      "relation_strength": 1.428
+    },
+    {
+      "pair": [
+        "柳湘蓮",
+        "尤三姐"
+      ],
+      "raw_events": 6,
+      "type_weighted": 6.25,
+      "spec01": 0.826,
+      "persist": 2,
+      "scene_shared": 1,
+      "relation_strength": 1.45
+    },
+    {
+      "pair": [
+        "李紈",
+        "賈探春"
+      ],
+      "raw_events": 22,
+      "type_weighted": 21.59,
+      "spec01": 0.826,
+      "persist": 10,
       "scene_shared": 2,
-      "relation_strength": 1.857
+      "relation_strength": 2.354
     }
   ],
   "movers": [
     {
       "pair": [
         "賈寶玉",
-        "藕官"
-      ],
-      "raw_events": 5,
-      "rank_raw": 176,
-      "rank_strength": 339,
-      "rank_change": -163,
-      "spec01": 0.524,
-      "relation_strength": 0.419
-    },
-    {
-      "pair": [
-        "賈寶玉",
         "劉姥姥"
       ],
       "raw_events": 10,
-      "rank_raw": 100,
-      "rank_strength": 262,
-      "rank_change": -162,
-      "spec01": 0.339,
-      "relation_strength": 0.63
+      "rank_raw": 109,
+      "rank_strength": 256,
+      "rank_change": -147,
+      "spec01": 0.309,
+      "relation_strength": 0.76
     },
     {
       "pair": [
-        "薛寶釵",
-        "鴛鴦"
+        "柳湘蓮",
+        "薛姨媽"
       ],
-      "raw_events": 8,
-      "rank_raw": 118,
-      "rank_strength": 261,
-      "rank_change": -143,
-      "spec01": 0.442,
-      "relation_strength": 0.633
+      "raw_events": 2,
+      "rank_raw": 315,
+      "rank_strength": 191,
+      "rank_change": 124,
+      "spec01": 0.641,
+      "relation_strength": 0.958
     },
     {
       "pair": [
@@ -1717,23 +1741,23 @@
         "鴛鴦"
       ],
       "raw_events": 8,
-      "rank_raw": 122,
-      "rank_strength": 264,
-      "rank_change": -142,
-      "spec01": 0.409,
-      "relation_strength": 0.622
+      "rank_raw": 135,
+      "rank_strength": 248,
+      "rank_change": -113,
+      "spec01": 0.399,
+      "relation_strength": 0.792
     },
     {
       "pair": [
-        "王熙鳳",
-        "邢岫煙"
+        "賈璉",
+        "鴛鴦"
       ],
-      "raw_events": 1,
-      "rank_raw": 402,
-      "rank_strength": 279,
-      "rank_change": 123,
-      "spec01": 0.554,
-      "relation_strength": 0.58
+      "raw_events": 11,
+      "rank_raw": 103,
+      "rank_strength": 214,
+      "rank_change": -111,
+      "spec01": 0.536,
+      "relation_strength": 0.886
     },
     {
       "pair": [
@@ -1741,11 +1765,35 @@
         "林之孝家的"
       ],
       "raw_events": 8,
-      "rank_raw": 119,
-      "rank_strength": 242,
-      "rank_change": -123,
-      "spec01": 0.443,
-      "relation_strength": 0.681
+      "rank_raw": 131,
+      "rank_strength": 241,
+      "rank_change": -110,
+      "spec01": 0.432,
+      "relation_strength": 0.806
+    },
+    {
+      "pair": [
+        "薛寶釵",
+        "鴛鴦"
+      ],
+      "raw_events": 8,
+      "rank_raw": 130,
+      "rank_strength": 239,
+      "rank_change": -109,
+      "spec01": 0.441,
+      "relation_strength": 0.81
+    },
+    {
+      "pair": [
+        "邢夫人",
+        "鴛鴦"
+      ],
+      "raw_events": 8,
+      "rank_raw": 144,
+      "rank_strength": 252,
+      "rank_change": -108,
+      "spec01": 0.602,
+      "relation_strength": 0.771
     },
     {
       "pair": [
@@ -1753,35 +1801,11 @@
         "王夫人"
       ],
       "raw_events": 3,
-      "rank_raw": 253,
-      "rank_strength": 131,
-      "rank_change": 122,
-      "spec01": 0.713,
-      "relation_strength": 1.129
-    },
-    {
-      "pair": [
-        "史湘雲",
-        "鴛鴦"
-      ],
-      "raw_events": 8,
-      "rank_raw": 135,
-      "rank_strength": 254,
-      "rank_change": -119,
-      "spec01": 0.496,
-      "relation_strength": 0.652
-    },
-    {
-      "pair": [
-        "賈蓉",
-        "尤氏"
-      ],
-      "raw_events": 4,
-      "rank_raw": 214,
-      "rank_strength": 97,
-      "rank_change": 117,
-      "spec01": 0.644,
-      "relation_strength": 1.28
+      "rank_raw": 254,
+      "rank_strength": 156,
+      "rank_change": 98,
+      "spec01": 0.714,
+      "relation_strength": 1.13
     },
     {
       "pair": [
@@ -1789,59 +1813,23 @@
         "小紅"
       ],
       "raw_events": 2,
-      "rank_raw": 313,
-      "rank_strength": 196,
-      "rank_change": 117,
-      "spec01": 0.673,
-      "relation_strength": 0.835
-    },
-    {
-      "pair": [
-        "賈璉",
-        "鴛鴦"
-      ],
-      "raw_events": 9,
-      "rank_raw": 111,
+      "rank_raw": 319,
       "rank_strength": 227,
-      "rank_change": -116,
-      "spec01": 0.521,
-      "relation_strength": 0.716
+      "rank_change": 92,
+      "spec01": 0.675,
+      "relation_strength": 0.835
     },
     {
       "pair": [
         "賈璉",
         "賈赦"
       ],
-      "raw_events": 3,
-      "rank_raw": 238,
-      "rank_strength": 123,
-      "rank_change": 115,
-      "spec01": 0.745,
-      "relation_strength": 1.144
-    },
-    {
-      "pair": [
-        "賈寶玉",
-        "邢岫煙"
-      ],
-      "raw_events": 8,
-      "rank_raw": 120,
-      "rank_strength": 234,
-      "rank_change": -114,
-      "spec01": 0.532,
-      "relation_strength": 0.701
-    },
-    {
-      "pair": [
-        "薛姨媽",
-        "鴛鴦"
-      ],
-      "raw_events": 8,
-      "rank_raw": 137,
-      "rank_strength": 249,
-      "rank_change": -112,
-      "spec01": 0.527,
-      "relation_strength": 0.663
+      "raw_events": 4,
+      "rank_raw": 207,
+      "rank_strength": 115,
+      "rank_change": 92,
+      "spec01": 0.767,
+      "relation_strength": 1.373
     },
     {
       "pair": [
@@ -1849,18 +1837,65 @@
         "薛姨媽"
       ],
       "raw_events": 3,
-      "rank_raw": 268,
-      "rank_strength": 156,
-      "rank_change": 112,
-      "spec01": 0.671,
-      "relation_strength": 0.931
+      "rank_raw": 274,
+      "rank_strength": 182,
+      "rank_change": 92,
+      "spec01": 0.678,
+      "relation_strength": 1.01
+    },
+    {
+      "pair": [
+        "李貴",
+        "茗煙"
+      ],
+      "raw_events": 3,
+      "rank_raw": 257,
+      "rank_strength": 171,
+      "rank_change": 86,
+      "spec01": 0.757,
+      "relation_strength": 1.052
+    },
+    {
+      "pair": [
+        "賈寶玉",
+        "邢岫煙"
+      ],
+      "raw_events": 9,
+      "rank_raw": 115,
+      "rank_strength": 201,
+      "rank_change": -86,
+      "spec01": 0.564,
+      "relation_strength": 0.919
+    },
+    {
+      "pair": [
+        "賈母",
+        "馬道婆"
+      ],
+      "raw_events": 9,
+      "rank_raw": 119,
+      "rank_strength": 203,
+      "rank_change": -84,
+      "spec01": 0.648,
+      "relation_strength": 0.909
+    },
+    {
+      "pair": [
+        "賈蓉",
+        "尤二姐"
+      ],
+      "raw_events": 2,
+      "rank_raw": 304,
+      "rank_strength": 220,
+      "rank_change": 84,
+      "spec01": 0.632,
+      "relation_strength": 0.869
     }
   ],
   "confidence": {
-    "n_events": 4735,
+    "n_events": 4953,
     "dist": {
-      "1.0": 1726,
-      "0.6": 3009
+      "1.0": 4953
     },
     "low_conf_share": 0.0,
     "low_conf_by_type": {},

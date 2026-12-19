@@ -1,12 +1,14 @@
 # -*- coding: utf-8 -*-
-"""受话人 v3.1 宽口径随机审计（LLM 盲审，非人工金标）。
+"""受话人 v3.1/v3.2 宽口径随机审计（LLM 盲审，非人工金标）。
 
 抽样：从规则层 6,694 条事件中简单随机抽 200 条（seed=20261215），
       审计对象是「源事件」——同一源事件若被拆成多条二元边，仍作为 1 条。
 盲审：只给原句/上下文/事件类型/说话人/引语，不给任何规则或 v3.1 判定；
       子 LLM 按与 v3.1 相同的口径输出 valid / recipients / external / verdict。
-比较：盲审 vs v3.1 终审层，同时用同一盲审样本对照 v3.0 生产合并层（冻结口径
-      可重放，仅用于相对比较）；报告 strict 一致率、Wilson 95% CI、分类型。
+比较：盲审 vs v3.1 终审层（冻结，可重放）与 v3.2 说话人复核层（若
+      data/wide/annotation/speaker_v32.jsonl 存在）；另对照 v3.0 生产合并层
+      （冻结口径可重放，仅用于相对比较）。
+v3.2 专属指标：盲审判「事件不成立」的行，v3.2 是否处理（剔除/修正说话人/未处理）。
 边界：同一模型族盲审，不是独立人工金标；用于发现粗粒度错误方向与覆盖率变化。
 
 用法：
@@ -24,7 +26,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 from lib_honglou import RESULTS, read_jsonl, split_sentences  # noqa: E402
 from lib_recipient_eval import ANN, WIDE, load_name_map, strip_quote  # noqa: E402
 from lib_recipient_llm import (  # noqa: E402
-    apply_judgments, apply_judgments_v31, _v31_resolve_targets, GROUP_ALIASES,
+    apply_judgments, apply_judgments_v31, apply_judgments_v32,
+    _v31_resolve_targets, GROUP_ALIASES,
 )
 from lib_recipient_llm import GROUP_ID  # noqa: E402
 from lib_honglou import write_json  # noqa: E402
@@ -282,11 +285,32 @@ def merge():
             if isinstance(x, dict) and x.get("id"):
                 outs[x["id"]] = x
     rule = read_jsonl(WIDE / "events_wide_all.jsonl")
-    final = read_jsonl(WIDE / "events_wide_final.jsonl")
+    v31_path = WIDE / "annotation" / "recipient_llm_v31.jsonl"
+    if v31_path.exists():
+        # v3.1 层从冻结判定文件重建（events_wide_final.jsonl 在 v3.2 后已是 v3.2 层）
+        final, _ = apply_judgments_v31(rule, read_jsonl(v31_path), name2cid)
+    else:
+        final = read_jsonl(WIDE / "events_wide_final.jsonl")
     prod_path = WIDE / "annotation" / "recipient_llm_prod.jsonl"
     v30, _ = apply_judgments(rule, read_jsonl(prod_path), name2cid)
     m31 = decision_map(final)
     m30 = decision_map(v30)
+
+    v32_path = WIDE / "annotation" / "speaker_v32.jsonl"
+    m32 = dropped32 = fixed32 = None
+    if v32_path.exists():
+        v32_out, _, v32_dropped = apply_judgments_v32(
+            rule, read_jsonl(v32_path), name2cid)
+        m32 = decision_map(v32_out)
+        dropped32 = {_src(d["event_id"]) for d in v32_dropped}
+        fixed32 = {}
+        for e in v32_out:
+            if e.get("actor_fixed_from"):
+                fixed32[_src(e["event_id"])] = {
+                    "from": e["actor_fixed_from"],
+                    "to": e["actor"],
+                    "to_name": name_of(e["actor"], cid2name),
+                }
 
     rows = []
     for it in items:
@@ -296,8 +320,9 @@ def merge():
         b = blind_sig(it, j, name2cid) if j else None
         d31 = m31.get(eid)
         d30 = m30.get(eid)
+        d32 = m32.get(eid) if m32 is not None else None
         status = "missing_blind"
-        same31 = same30 = None
+        same31 = same30 = same32 = None
         if b is not None:
             if b["status"] != "clear":
                 status = b["status"]
@@ -310,6 +335,10 @@ def merge():
                 else:
                     same31 = (b["sig"] == d31["sig"])
                     same30 = (b["sig"] == d30["sig"])
+                if d32 is not None:
+                    same32 = (b["sig"] == d32["sig"])
+                elif d32 is None and m32 is not None:
+                    same32 = False
         rows.append({
             "audit_id": aid, "event_id": eid, "chapter": it["chapter"],
             "event_type": it["event_type"], "subtype": it["subtype"],
@@ -330,9 +359,17 @@ def merge():
                 "external": d30["external"], "self": d30["self"],
                 "none": d30["none"], "n_events": d30["n_events"],
             },
+            "v32": None if d32 is None else {
+                "persons": sorted(d32["persons"]), "group": d32["group"],
+                "external": d32["external"], "self": d32["self"],
+                "none": d32["none"], "n_events": d32["n_events"],
+            },
+            "v32_dropped": bool(dropped32 is not None and eid in dropped32),
+            "v32_actor_fix": fixed32.get(eid) if fixed32 is not None else None,
             "blind_status": status,
             "same_v31": same31,
             "same_v30": same30,
+            "same_v32": same32,
         })
 
     evaluable = [r for r in rows if r["blind_status"] == "clear"]
@@ -369,6 +406,33 @@ def merge():
     # 只算盲审 valid 的
     valid_clear = [r for r in ev31 if r["blind"] and r["blind"].get("valid") is not False]
     k31v = sum(1 for r in valid_clear if r["same_v31"])
+
+    v32_block = None
+    if m32 is not None:
+        ev32 = [r for r in clear_b if r["v32"] is not None]
+        k32 = sum(1 for r in ev32 if r["same_v32"])
+        invalid_rows = [r for r in rows if r["blind_status"] == "invalid"]
+        handled = Counter()
+        for r in invalid_rows:
+            if r["v32_dropped"]:
+                handled["dropped_invalid"] += 1
+            elif r["v32_actor_fix"]:
+                handled["actor_fixed"] += 1
+            else:
+                handled["kept_unchanged"] += 1
+        dropped_clear = [r for r in clear_b if r["v32"] is None]
+        v32_block = {
+            "match": k32,
+            "rate": round(k32 / len(ev32), 4) if ev32 else None,
+            "ci95": wilson(k32, len(ev32)),
+            "n_evaluable": len(ev32),
+            "by_type": by_type(ev32, "same_v32"),
+            "blind_invalid_handling": dict(handled),
+            "blind_invalid_n": len(invalid_rows),
+            "blind_clear_but_dropped_in_v32": [
+                {"audit_id": r["audit_id"], "event_id": r["event_id"],
+                 "event_type": r["event_type"]} for r in dropped_clear],
+        }
     summary = {
         "seed": SEED, "n": len(rows),
         "blind_status_counts": dict(Counter(r["blind_status"] for r in rows)),
@@ -385,6 +449,7 @@ def merge():
         "v31_valid_only_n": len(valid_clear),
         "v31_by_type": by_type(ev31, "same_v31"),
         "v30_by_type": by_type(ev30, "same_v30"),
+        "v32": v32_block,
         "person_subset": {
             "n": len(person_rows),
             "match_any_overlap": p_overlap,
@@ -399,8 +464,11 @@ def merge():
         },
         "note": "LLM 盲审（同模型族、非人工金标）；样本为规则层简单随机 200 条源事件",
     }
-    OUT_JSON.write_text(json.dumps({"summary": summary, "rows": rows},
+    out_path = (RESULTS / "wide" / "annotation" / "recipient_v32_random_audit.json"
+                if m32 is not None else OUT_JSON)
+    out_path.write_text(json.dumps({"summary": summary, "rows": rows},
                                    ensure_ascii=False, indent=1), encoding="utf-8")
+    print("written ->", out_path)
     print(json.dumps(summary, ensure_ascii=False, indent=1))
     print("\n-- v3.1 mismatches --")
     for r in ev31:

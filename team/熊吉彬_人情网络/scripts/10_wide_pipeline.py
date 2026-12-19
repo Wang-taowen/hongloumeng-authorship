@@ -30,7 +30,7 @@ from recipient_rules import (  # noqa: E402
     GROUP_ID, GROUP_NAME, GROUP_TERMS, decide_dialogue, decide_typed,
     detect_joint_people, find_group_terms, is_question, quote_inner,
 )
-from lib_recipient_llm import apply_judgments, apply_judgments_v31  # noqa: E402
+from lib_recipient_llm import apply_judgments, apply_judgments_v31, apply_judgments_v32  # noqa: E402
 from lib_recipient_eval import load_name_map  # noqa: E402
 
 WIDE = DATA / "wide"
@@ -560,14 +560,21 @@ def main():
     # ---------------- 事件与场景 ----------------
     events_raw = extract_events(units, matcher)
     # LLM 复核层（可选，按优先级）：
+    #   v3.2：说话人/事件成立性全量复核（speaker_v32.jsonl，含受话重判，替代 v3.1）
     #   v3.1：全规则层 LLM 读原文（recipient_llm_v31.jsonl，6,694 条全覆盖）
     #   v3.0：仅 needs_llm 残差候选（recipient_llm_prod.jsonl，2,714 条，已冻结）
-    # 两文件都不存在时整条管线仍按纯规则运行（v2/v3 规则层可复现）。
+    # 文件都不存在时整条管线仍按纯规则运行（v2/v3 规则层可复现）。
     llm_stats = None
+    v32_path = WIDE / "annotation" / "speaker_v32.jsonl"
     v31_path = WIDE / "annotation" / "recipient_llm_v31.jsonl"
     llm_judg_path = WIDE / "annotation" / "recipient_llm_prod.jsonl"
     name2cid, _ = load_name_map()
-    if v31_path.exists():
+    if v32_path.exists():
+        judgments = read_jsonl(v32_path)
+        events_all, llm_stats, dropped = apply_judgments_v32(events_raw, judgments, name2cid)
+        llm_stats["layer"] = "v3.2_speaker_llm"
+        write_jsonl(WIDE / "events_dropped_v32.jsonl", dropped)
+    elif v31_path.exists():
         judgments = read_jsonl(v31_path)
         events_all, llm_stats = apply_judgments_v31(events_raw, judgments, name2cid)
         llm_stats["layer"] = "v3.1_full_llm"
@@ -583,10 +590,12 @@ def main():
               if e["recipient"] and e["recipient"] != GROUP_ID
               and e["recipient_kind"] in ("hearer", "target")
               and not e["exclude_from_edges"]]
-    events_group = [e for e in events_all if e["recipient_kind"] == "group"]
+    events_group = [e for e in events_all
+                    if e["recipient_kind"] in ("group", "group_actor")]
     events_self = [e for e in events_all if e["recipient_kind"] == "self"]
     events_none = [e for e in events_all if e["recipient_kind"] == "none"]
-    events_external = [e for e in events_all if e["recipient_kind"] == "external"]
+    events_external = [e for e in events_all
+                       if e["recipient_kind"] in ("external", "external_actor")]
     scenes = extract_scenes(units, matcher)
     write_jsonl(WIDE / "events_wide.jsonl", events)
     write_jsonl(WIDE / "events_wide_all.jsonl", events_raw)

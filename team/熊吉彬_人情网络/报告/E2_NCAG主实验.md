@@ -2,7 +2,7 @@
 
 - 对应脚本：`scripts/05_e2_ncag.py`
 - 结果文件：`results/e2/e2_summary.json`、`results_person.csv`、`permutation_distributions.json`、`case_details.json`
-- 图：![fig3](../figures/fig3_ncag_scatter.png) ![fig4](../figures/fig4_permutation.png) ![fig6](../figures/fig6_ncag_ci.png)
+- 图：fig3 / fig4 / fig6 已并入统一站点 [`../figures/site.html`](../figures/site.html)（原 PNG 已清理，重跑 `scripts/07_figures.py` 可再生）
 - 参数：1,000次人物对应置换 + 1,000次回目区块重抽样；随机种子 20261212
 
 ## 1. 设计

@@ -7,6 +7,11 @@
   因此同时抽取“程本 1–80”作版本控制，与现有“庚辰 1–80”对照，
   把“续书差异”与“版本差异”分开。
 - 人物表固定为现有 80 人，保证可比；未入表人物只做覆盖率/OOV 提示。
+- 事件层（v3.2 统一口径，由 scripts/32_continuation_v32.py 准备）：
+  庚辰 1–80 = 主链终审层 events_wide_final.jsonl；
+  程本 1–80 = 续书抽取事件套用主链 v3.2 判定（event_id 1:1 对齐）；
+  81–120 = 全量 LLM 复核层 events_cont_81_120_v32.jsonl。
+  规则层抽取结果（events_120.jsonl）仅保留作复现对照。
 
 输出 data/continuation/ 与 results/continuation/。
 """
@@ -192,13 +197,19 @@ def main():
     print("units:", len(units), "events:", len(events),
           Counter(e["event_type"] for e in events))
 
-    # 三个范围
-    # 三范围统一用 v3 规则层事件（120 回语料没有 LLM 终审），保证同程序可比；
-    # events_wide_all.jsonl 是 v3 规则层原始事件，edge_events 会过滤非二元事件。
+    # 三个范围（v3.2 统一口径：全部为 LLM 复核后的终审层）
+    # - 庚辰_1_80：主链 v3.2 终审层（events_wide_final.jsonl，说话人/受话全量复核）；
+    # - 程本_1_80：续书抽取事件套用主链 v3.2 判定（32_continuation_v32.py apply，
+    #   event_id 1:1 对齐，文本逐字相同）；
+    # - 程本_81_120：81–120 全量 LLM 复核层（speaker_v32c）。
+    # 规则层原始事件（events 变量 / events_wide_all.jsonl）仅作复现对照，不再进图。
     ranges = {
-        "庚辰_1_80": (set(range(1, 81)), read_jsonl(DATA / "wide" / "events_wide_all.jsonl")),
-        "程本_1_80": (set(range(1, 81)), events),
-        "程本_81_120": (set(range(81, 121)), events),
+        "庚辰_1_80": (set(range(1, 81)),
+                      read_jsonl(DATA / "wide" / "events_wide_final.jsonl")),
+        "程本_1_80": (set(range(1, 81)),
+                      read_jsonl(CONT / "events_cont_1_80_v32.jsonl")),
+        "程本_81_120": (set(range(81, 121)),
+                        read_jsonl(CONT / "events_cont_81_120_v32.jsonl")),
     }
     stats = {}
     for tag, (chs, evs) in ranges.items():
@@ -283,12 +294,14 @@ def main():
         total = sum(stats[tag]["type_mix"].values()) or 1
         type_mix[tag] = {t: round(v / total, 4) for t, v in stats[tag]["type_mix"].items()}
 
-    # 分带类型构成（20 回一带，看断层出现在哪一带）
+    # 分带类型构成（20 回一带，看断层出现在哪一带）——用 v3.2 终审层
+    band_events = (read_jsonl(DATA / "wide" / "events_wide_final.jsonl")
+                   + read_jsonl(CONT / "events_cont_81_120_v32.jsonl"))
     band_type_mix = {}
     band_defs = [("1-20", 1, 20), ("21-40", 21, 40), ("41-60", 41, 60),
                  ("61-80", 61, 80), ("81-100", 81, 100), ("101-120", 101, 120)]
     for label, lo, hi in band_defs:
-        sub = [e for e in events if lo <= e["chapter"] <= hi and edge_eligible(e)]
+        sub = [e for e in band_events if lo <= e["chapter"] <= hi and edge_eligible(e)]
         cnt = Counter(e["event_type"] for e in sub)
         total = len(sub) or 1
         band_type_mix[label] = {
@@ -359,9 +372,10 @@ def main():
         "meta": {
             "n_chapters": len(records),
             "n_units": len(units),
-            "n_events": len(events),
+            "n_events_rule": len(events),
             "characters": len(chars),
             "edition": "120回汇校本：1–80庚辰本，81–120程甲本",
+            "event_layer": "v3.2 统一口径：庚辰1–80 主链终审层 / 程本1–80 复用主链判定 / 81–120 全量 LLM 复核（speaker_v32c）",
             "seed": RANDOM_SEED,
         },
         "ranges": {

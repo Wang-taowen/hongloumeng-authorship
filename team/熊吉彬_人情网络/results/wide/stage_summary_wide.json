@@ -6,66 +6,52 @@
   "n_comment_units": 4054,
   "n_incidence_edges": 1540,
   "n_anchor_located": 2872,
-  "n_events": 4735,
-  "n_events_all": 6854,
-  "n_events_group": 651,
-  "n_events_self": 810,
-  "n_events_unresolved": 82,
-  "n_events_external": 576,
-  "n_events_needs_llm": 49,
+  "n_events": 4953,
+  "n_events_all": 6800,
+  "n_events_group": 832,
+  "n_events_self": 6,
+  "n_events_unresolved": 31,
+  "n_events_external": 978,
+  "n_events_needs_llm": 0,
   "n_events_needs_llm_raw": 3155,
   "llm_stats": {
-    "keep": 3572,
-    "fix": 3073,
-    "unclear": 49,
+    "keep": 5320,
+    "fix": 641,
+    "unclear": 0,
     "missing": 0,
-    "invalid": 0,
-    "fix_empty": 23,
-    "external": 576,
-    "new_people": 1448,
-    "new_group": 401,
-    "self": 808,
-    "multi_recipient_events": 126,
-    "multi_recipient_edges": 240,
-    "kept_none": 33,
-    "layer": "v3.1_full_llm"
+    "dropped_invalid": 49,
+    "fix_empty": 0,
+    "external": 534,
+    "new_people": 4953,
+    "new_group": 592,
+    "self": 6,
+    "multi_recipient_events": 122,
+    "multi_recipient_edges": 272,
+    "kept_none": 31,
+    "actor_fixed": 538,
+    "actor_group": 240,
+    "actor_external": 444,
+    "layer": "v3.2_speaker_llm"
   },
   "recipient_rules": {
-    "turn_prev_speaker": 2663,
-    "llm_fix": 2657,
-    "llm_external": 576,
-    "turn_inherit": 273,
-    "explicit_address": 220,
-    "group_pronoun": 164,
-    "unique_partner": 72,
-    "target_explicit": 58,
-    "vocative": 32,
-    "no_evidence": 31,
-    "llm_unclear": 26,
-    "llm_fix_unparsed": 23,
-    "group_explicit": 17,
-    "target_pronoun": 13,
-    "ba_construction": 8,
-    "second_person_unique": 7,
-    "vocative_role": 4,
-    "group_vocative": 3,
-    "target_absent": 2,
-    "self_reference": 2,
-    "passive": 2,
-    "target_group": 1
+    "llm_keep": 4939,
+    "llm_fix": 643,
+    "llm_external": 534,
+    "llm_v32_external_actor": 444,
+    "llm_v32_group_actor": 240
   },
   "recipient_confidence": {
-    "low": 658,
-    "high": 2958,
-    "medium": 3238
+    "low": 743,
+    "high": 5620,
+    "medium": 437
   },
   "events_by_type": {
-    "對話": 4407,
+    "對話": 4610,
     "贈予/傳話": 140,
-    "幫助/合作": 47,
-    "衝突": 141
+    "幫助/合作": 49,
+    "衝突": 154
   },
-  "n_units_with_events": 892,
+  "n_units_with_events": 887,
   "n_scenes": 124,
   "scenes_by_type": {
     "宴飲/聚會": 50,
@@ -81,13 +67,14 @@
   "n_scene_participations": 564,
   "scene_size_mean": 4.548,
   "scene_size_max": 14,
-  "narrative_edges_book": 411,
+  "narrative_edges_book": 401,
   "proj_edges": {
     "direct": 337,
     "jaccard": 337,
     "cosine": 337
   },
   "isolates_narrative": [
+    "巧姐",
     "張華"
   ],
   "isolates_comment": [
@@ -110,42 +97,49 @@
         "baoyu",
         "daiyu"
       ],
-      "n": 317
+      "n": 342
     },
     {
       "pair": [
         "baoyu",
         "xiren"
       ],
-      "n": 239
+      "n": 257
     },
     {
       "pair": [
         "jiamu",
         "xifeng"
       ],
-      "n": 127
+      "n": 138
     },
     {
       "pair": [
         "baoyu",
         "qingwen"
       ],
-      "n": 111
+      "n": 119
     },
     {
       "pair": [
         "baochai",
         "baoyu"
       ],
-      "n": 93
+      "n": 98
+    },
+    {
+      "pair": [
+        "baochai",
+        "daiyu"
+      ],
+      "n": 90
     },
     {
       "pair": [
         "pinger",
         "xifeng"
       ],
-      "n": 84
+      "n": 86
     },
     {
       "pair": [
@@ -156,94 +150,87 @@
     },
     {
       "pair": [
-        "baochai",
-        "daiyu"
+        "wangfuren",
+        "xifeng"
       ],
-      "n": 81
+      "n": 73
     },
     {
       "pair": [
         "jialian",
         "xifeng"
       ],
-      "n": 72
+      "n": 73
     },
     {
       "pair": [
         "baoyu",
         "xiangyun"
       ],
-      "n": 69
-    },
-    {
-      "pair": [
-        "wangfuren",
-        "xifeng"
-      ],
-      "n": 65
+      "n": 71
     },
     {
       "pair": [
         "baoyu",
         "sheyue"
       ],
-      "n": 64
+      "n": 65
     },
     {
       "pair": [
         "baoyu",
         "mingyan"
       ],
-      "n": 63
-    },
-    {
-      "pair": [
-        "baoyu",
-        "jiazheng"
-      ],
-      "n": 61
+      "n": 62
     },
     {
       "pair": [
         "xifeng",
         "youshi"
       ],
-      "n": 58
+      "n": 59
     },
     {
       "pair": [
-        "jiamu",
-        "wangfuren"
+        "baoyu",
+        "jiazheng"
       ],
-      "n": 57
+      "n": 56
     },
     {
       "pair": [
         "baoyu",
         "jiamu"
       ],
-      "n": 54
+      "n": 55
     },
     {
       "pair": [
-        "baochai",
-        "xiangyun"
-      ],
-      "n": 49
-    },
-    {
-      "pair": [
-        "baoyu",
+        "jiamu",
         "wangfuren"
       ],
-      "n": 48
+      "n": 52
+    },
+    {
+      "pair": [
+        "jiamu",
+        "xueyima"
+      ],
+      "n": 51
     },
     {
       "pair": [
         "baochai",
         "xiren"
       ],
-      "n": 48
+      "n": 50
+    },
+    {
+      "pair": [
+        "baoyu",
+        "zijuan"
+      ],
+      "n": 49
     }
   ],
   "seed": 20261212

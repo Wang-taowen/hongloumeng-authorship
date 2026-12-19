@@ -43,6 +43,9 @@ def main():
     final_path = WIDE / "events_wide_final.jsonl"
     events = read_jsonl(final_path if final_path.exists()
                         else WIDE / "events_wide_all.jsonl")
+    # 层名自动识别：v3.2（说话人复核）→ recipient_eval_v32.json；否则 v3.1
+    layer = "v3.2" if (WIDE / "annotation" / "speaker_v32.jsonl").exists() \
+        else "v3.1"
 
     idx = defaultdict(list)
     for e in events:
@@ -157,7 +160,7 @@ def main():
     both_err = [r for r in rows if r["llm_error_type"] == "说话人+受话人都错"]
 
     summary = {
-        "layer": "v3.1",
+        "layer": layer,
         "n_items": len(rows),
         "status_counts": dict(Counter(r["status"] for r in rows)),
         "evaluable_n": len(evaluable),
@@ -179,7 +182,7 @@ def main():
         "both_errors_n": len(both_err),
         "both_errors_correct_now": sum(1 for r in both_err if r["status"] == "correct"),
     }
-    (OUT / "recipient_eval_v31.json").write_text(
+    (OUT / f"recipient_eval_{'v32' if layer == 'v3.2' else 'v31'}.json").write_text(
         json.dumps({"summary": summary, "rows": rows}, ensure_ascii=False, indent=1),
         encoding="utf-8")
 
